@@ -10,6 +10,10 @@ async function play(i) {
   $("a").textContent = x.a; ca.classList.remove("off"); await wait(700); if (me !== run) return;
   $("bt").textContent = x.ok ? "Your interpreter said it right" : "Your interpreter said"; $("b").innerHTML = x.b; cb.className = "cc " + (x.ok ? "yes" : "no");
 }
+/* what this is, signed */
+const SIGNED = [[0, "Your interpreter speaks for you."], [2.67, "This app listens and writes down what they said."], [6.6, "You see if it matches what you signed."]], sv = $("sv");
+const signIt = () => { sv.currentTime = 0; sv.play().catch(() => {}); }; $("asl").onclick = () => { $("signed").showModal(); signIt(); }; $("sagain").onclick = signIt; $("sclose").onclick = () => $("signed").close(); $("signed").onclose = () => sv.pause();
+sv.ontimeupdate = () => { const t = SIGNED.findLast(([at]) => sv.currentTime >= at)[1]; if ($("sc").textContent !== t) $("sc").textContent = t; };
 $("next").onclick = () => play(now + 1); if (!calm) setTimeout(() => run || play(0), 1200);
 
 /* below the first screen */

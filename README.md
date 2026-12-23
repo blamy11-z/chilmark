@@ -20,6 +20,8 @@ A Deaf person at a hospital or in court can't tell when an interpreter softens "
 
 The signer was Sign-Speak's avatar and the voice was synthetic. No Deaf person has tested it yet, and a real room is louder.
 
+**Against the usual cheap way.** Counting shared words, on the same recordings, with its threshold tuned in its favour: on the 20 held-out lines it caught 0 wrong ones and flagged 5 right ones. The comparison step here caught 20 and flagged 2. Wrong lines share more words with the original than honest rephrasing does. Run it: `node bench/overlap.mjs`.
+
 **Why you confirm the lines at home.** Our first version read signing live during the visit and compared it straight away. It blamed a faithful interpreter in 11 of 20 lines, because a short signed line without context is hard to read. Moving the reading home, with your own yes on every word, brought that to 1 of the same 20.
 
 ## How Sign-Speak is used

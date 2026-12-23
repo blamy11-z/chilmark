@@ -1,0 +1,13 @@
+{
+ "threshold": 0.2,
+ "odd": {
+  "caught": 2,
+  "false_alarms": 0,
+  "of": 20
+ },
+ "even": {
+  "caught": 0,
+  "false_alarms": 5,
+  "of": 20
+ }
+}

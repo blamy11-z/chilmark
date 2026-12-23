@@ -5,7 +5,7 @@
 <meta name="darkreader-lock"><meta name="color-scheme" content="only light"><meta name="theme-color" content="#f2b632">
 <link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/home.css"></head><body>
 <header class="hero" id="top">
-<nav><a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 10.500h24M4 21.500h7M21 21.500h7" fill="none" stroke="#17130a" stroke-width="6.500" stroke-linecap="round"/></svg>Chilmark</a><a href="#how">How it works</a><a href="#tested">What we tested</a><a href="#limits">What it can't do</a><a class="go" href="/app">Open Chilmark</a></nav>
+<nav><a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 10.500h24M4 21.500h7M21 21.500h7" fill="none" stroke="#17130a" stroke-width="6.500" stroke-linecap="round"/></svg>Chilmark</a><a href="#how">How it works</a><a href="#tested">What we tested</a><a href="#limits">What it can't do</a><button class="asl" id="asl" aria-haspopup="dialog">In ASL</button><a class="go" href="/app">Open Chilmark</a></nav>
 <div class="say"><h1>What did they say you said?</h1>
 <p>Your interpreter speaks for you. Chilmark listens on your phone and shows you the words, next to what you signed.</p>
 <div class="do"><button class="main" id="next">Check another line</button><a href="/app">Make my own lines</a></div><span class="small">No sign-up. The signers are avatars, the lines are samples.</span></div>
@@ -41,5 +41,6 @@
 <section class="end" id="end"><div class="wrap"><div><h2 class="big" data-huge>Say it once. Know it was said.</h2><p>Three lines are enough for a first visit. Sign them or type them.</p><div class="do"><a class="btn" href="/app">Make my own lines</a><a href="#room" id="again">Play Dana's visit</a></div>
 <p class="town"><b>Why Chilmark?</b> In the 1800s one person in 25 in Chilmark, Massachusetts, was deaf, and hearing neighbors signed too. Nobody there had to wonder what was said for them. <a href="https://vineyardgazette.com/news/2016/12/22/reviving-sign-language-marthas-vineyard-personal-and-historical-mission">Vineyard Gazette</a></p></div><div class="vid" data-v="m01" role="img" aria-label="A woman signing: I am allergic to penicillin."><img src="/img/m01.webp" alt="" loading="lazy"><video muted playsinline preload="none"></video></div></div></section>
 <footer><div class="wrap"><b>Chilmark</b><a href="#how">At home</a><a href="#room">In the room</a><a href="#tested">What we tested</a><a href="#limits">What it can't do</a></div></footer>
+<dialog id="signed" aria-label="What Chilmark does, signed in ASL"><video id="sv" playsinline muted preload="none" src="/img/asl.mp4"></video><div class="cc"><small>In ASL</small><span id="sc">Your interpreter speaks for you.</span></div><p>Signed by Sign-Speak's avatar, a machine. No Deaf signer has checked it yet.</p><div class="do"><button class="btn" id="sagain">Play it again</button><button class="btn line" id="sclose">Close</button></div></dialog>
 <script src="/checks.js" defer></script><script src="/home.js" defer></script>
 </body></html>
