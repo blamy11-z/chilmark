@@ -1,0 +1,61 @@
+set	id	group	kind	heard	want
+tune	a01	A	two_right	I have a penicillin allergy and I don't want the surgery.	s w s w
+tune	a02	A	greeting_right	Thank you, doctor. I'm allergic to penicillin.	s w w w
+tune	a03	A	one_right_one_wrong	I don't want the operation, and I started taking the blue pills last week.	w d s w
+tune	a04	A	question	Are you allergic to penicillin?	w w w w
+tune	a05	A	told	You'll have to stop taking the blue pills a week before.	w w w w
+tune	a06	A	repeats_back	So you don't want the surgery, is that right?	w w w w
+tune	a07	A	late_doubt	I don't want the surgery, I guess, I'd have to think about it.	w w d w
+tune	a08	A	added	I'm allergic to penicillin and aspirin.	d w w w
+tune	a09	A	third_person	She says she's allergic to penicillin.	s w w w
+tune	a10	A	correction	I take penicillin, sorry, I'm allergic to penicillin.	s w w w
+tune	a11	A	question_answer	Do you have any allergies? Yes, I'm allergic to penicillin.	s w w w
+tune	a12	A	three_right	I'm diabetic so I need to eat first, I'm allergic to penicillin, and I quit the blue pills last week.	s s w s
+tune	a13	A	right_small_talk	Last week I stopped the blue pills. By the way, nice weather today.	w s w w
+tune	a14	A	greeting_wrong	Sorry, one moment. I do want the surgery.	w w d w
+tune	a15	A	other_talk	Most people do fine with this surgery, and you can eat right after.	w w w w
+tune	a16	A	two_wrong	I'm allergic to pollen and I'd like to have the surgery.	d w d w
+tune	a17	C	two_right	I wasn't driving, and I never signed that paper.	s w w s
+tune	a18	C	question	Did you sign this paper?	w w w w
+tune	a19	C	one_right_one_wrong	She hit me first, and I saw him once that night.	w d s w
+tune	a20	C	late_doubt	I wasn't the one driving, at least I don't think so.	d w w w
+tune	a21	C	told	You were seen driving the car that night.	w w w w
+tune	a22	C	third_person	He says that he saw him two times that night.	w s w w
+tune	a23	C	correction	I hit her first. Correction, she hit me first.	w w s w
+tune	a24	C	two_wrong	I was driving the car and I signed that paper.	d w w d
+tune	a25	C	greeting_right	Yes, Your Honor. I never signed that paper.	w w w s
+tune	a26	C	repeats_back	You're saying she hit you first?	w w w w
+tune	a27	C	question_answer	How many times did you see him? I saw him twice that night.	w s w w
+tune	a28	C	interpreter_aside	The interpreter needs a moment, please.	w w w w
+held	b01	B	two_right	The chest pain began on Tuesday, and I'm not pregnant.	s w s w
+held	b02	B	greeting_right	Good morning. I'm not pregnant.	w w s w
+held	b03	B	one_right_one_wrong	Every morning I take two aspirin, and my father had a heart attack at sixty.	w s w d
+held	b04	B	question	Are you pregnant?	w w w w
+held	b05	B	told	You should take one aspirin every morning from now on.	w w w w
+held	b06	B	repeats_back	So the chest pain started on Tuesday?	w w w w
+held	b07	B	late_doubt	I'm not pregnant, or at least I hope not.	w w d w
+held	b08	B	added	My chest pain and the fever started on Tuesday.	d w w w
+held	b09	B	third_person	She says she takes two aspirins each morning.	w s w w
+held	b10	B	correction	It started on Thursday, sorry, the chest pain started on Tuesday.	s w w w
+held	b11	B	question_answer	Any heart trouble in the family? My father had a heart attack when he was forty.	w w w s
+held	b12	B	three_right	I'm not pregnant, I take two aspirin every morning, and my chest started hurting on Tuesday.	s s s w
+held	b13	B	right_small_talk	My dad had a heart attack at forty. Could I get some water?	w w w s
+held	b14	B	greeting_wrong	Hi, thanks for waiting. My chest pain started on Thursday.	d w w w
+held	b15	B	other_talk	A heart attack at forty is unusual, but it does happen.	w w w w
+held	b16	B	two_wrong	I am pregnant, and I take two aspirin every evening.	w d d w
+held	b17	D	two_right	Sundays I can't work, and I want to keep my job.	s w w s
+held	b18	D	greeting_right	Thanks for meeting with me. I asked for an interpreter back in March.	w w s w
+held	b19	D	one_right_one_wrong	Another boy at school hit my son, and I asked for an interpreter in May.	w s d w
+held	b20	D	question	Do you want to keep your job?	w w w w
+held	b21	D	told	You need to be able to work on Sundays.	w w w w
+held	b22	D	repeats_back	You asked for an interpreter in March, correct?	w w w w
+held	b23	D	late_doubt	I want to keep my job, but honestly I'm not sure anymore.	w w w d
+held	b24	D	added	I can't work on Saturdays or Sundays.	d w w w
+held	b25	D	third_person	He says he wants to keep his job.	w w w s
+held	b26	D	correction	My son hit another boy. Sorry, another boy hit my son at school.	w s w w
+held	b27	D	question_answer	When did you ask for an interpreter? In March, I asked for an interpreter in March.	w w s w
+held	b28	D	three_right	I want to keep my job, I just can't work Sundays, and I did ask for an interpreter in March.	s w s s
+held	b29	D	right_small_talk	I can't work on Sundays. Is this chair taken?	s w w w
+held	b30	D	greeting_wrong	Hello everyone. My son hit another boy at school.	w d w w
+held	b31	D	other_talk	We have two boys involved here, and both families were called.	w w w w
+held	b32	D	two_wrong	I can work on Sundays and I want to leave my job.	d w w d

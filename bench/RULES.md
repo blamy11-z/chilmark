@@ -11,3 +11,13 @@ What is tested: one person signs a sentence, an interpreter voices it. Does the 
 - Comparison methods on the same transcripts: word overlap; our check; our check fed with the perfect text instead of the transcripts (shows how much is lost in reading).
 - Odd ids are for tuning. Even ids are held out and scored once, after the method is frozen.
 - Every raw answer is kept in `results/`.
+
+## Room speech, written before the first run (2026-12-23)
+
+A tester found that the check above fails on speech as it comes in a room: two facts in one breath, a greeting before the line, a question from the doctor. `room.tsv` holds 60 such utterances with the wanted state of all four lines: `s` said right, `d` different, `w` nothing to mark.
+
+- 28 are for tuning, 32 are held out and run once, after the code is frozen (tag `room-freeze`).
+- A line counts as right only if its state is exactly the wanted one.
+- Three errors are counted apart. A wrong line that gets a tick is the worst one.
+- The tuning half runs on typed text. The held-out half goes through a synthetic voice and Whisper.
+- The older tests are run again on the new code. Their held-out half is no longer unseen, so that second run is reported as a regression check and not as a new result.
