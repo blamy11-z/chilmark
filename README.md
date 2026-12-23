@@ -5,22 +5,30 @@ Your interpreter speaks for you. Chilmark shows you the words, next to what you 
 A Deaf person at a hospital or in court can't tell when an interpreter softens "I do not want the surgery" into "I am not sure about the surgery". Chilmark is a web app for that moment.
 
 1. **At home** you sign the three to six lines that must come out right. Sign-Speak IRIS 5 reads them live from your camera. You fix any wrong word and confirm. You can also watch the line signed back by an avatar.
-2. **In the room** your phone listens. Each sentence the interpreter says is matched to your lines. A line is "said right", "doesn't match" or "not said yet".
+2. **In the room** your phone listens. What the interpreter says is matched to your lines. A line is "said right", "doesn't match" or "not said yet".
 3. **When something is wrong** you press once. The phone asks everyone to stop and says your line in the words you confirmed.
 
 ## What we measured
 
-40 sentences, each voiced once wrongly on purpose and once faithfully in other words. Half were used for tuning, half were held out and scored once. Rules were written first: [bench/RULES.md](bench/RULES.md).
+40 lines, each voiced once wrongly on purpose and once faithfully in other words. The lines were typed, as if confirmed at home. The voice was synthetic and went through the same hearing and checking as in the app.
 
 | | Lines said wrong (40) | Lines said right (40) |
 |---|---|---|
-| Marked as different | 37 | 3 (false alarms) |
-| Left as "not said yet" | 3 | 0 |
-| Ticked as said right | **0** | 37 |
+| Marked as different | 36 | 3 (false alarms, all misheard words) |
+| Left as "not said yet" | 4 | 1 |
+| Ticked as said right | **0** | 36 |
 
-The signer was Sign-Speak's avatar and the voice was synthetic. No Deaf person has tested it yet, and a real room is louder.
+We looked at these 80 while building. So before the last freeze we wrote 24 new bits of room talk: two facts in one breath, a greeting first, a doctor's question, a correction. They ran once, by voice, on code that was already frozen:
 
-**Against the usual cheap way.** Counting shared words, on the same recordings, with its threshold tuned in its favour: on the 20 held-out lines it caught 0 wrong ones and flagged 5 right ones. The comparison step here caught 20 and flagged 2. Wrong lines share more words with the original than honest rephrasing does. Run it: `node bench/overlap.mjs`.
+- 20 of 24 came out exactly right, for all four lines at once
+- all 10 wrong lines were marked, none got a tick
+- 11 of 13 right lines were ticked, 2 were marked by mistake. Both times somebody corrected themselves mid-sentence
+
+A security review the same day made the check stricter. All sets ran again after it and the numbers stayed the same. The rules were written first: [bench/RULES.md](bench/RULES.md). `node bench/page.mjs` prints the numbers from the raw results, no key needed.
+
+No Deaf person has tested it yet, no person's signing was measured, and a real room is louder.
+
+**Against the usual cheap way.** Counting shared words, on the same recordings, with its threshold tuned in its favor: on 20 lines it caught 0 wrong ones and flagged 5 right ones. Our comparison step alone caught 20 and flagged 2 on the same lines. Wrong lines share more words with the original than honest rephrasing does. Run it: `node bench/overlap.mjs`.
 
 **Why you confirm the lines at home.** Our first version read signing live during the visit and compared it straight away. It blamed a faithful interpreter in 11 of 20 lines, because a short signed line without context is hard to read. Moving the reading home, with your own yes on every word, brought that to 1 of the same 20.
 
@@ -38,11 +46,17 @@ Hearing the room is Whisper, and the check is Llama 3.3, both on Cloudflare Work
 
 ## How the check works
 
-Two short questions, about a second in total. First: which of your lines is this sentence about, if any? Then: what did it change? The model may point at a difference only by quoting both sides. A quote that is not in the text is thrown out. Numbers are compared by plain code. An answer that can't be read never becomes a tick. See `core/visit.js` and `core/compare.js`.
+What comes from the microphone is not one neat sentence. So a few short questions are asked, about two seconds in total:
+
+1. **Cut.** The words are cut into statements, and each gets a speaker. A question to the signer is skipped. The cut is used only if it gives back exactly the words that were heard. This question never sees your lines, because when it did, it bent the text towards them.
+2. **Route.** Which of your lines is it about, if any?
+3. **Compare.** What did it change? The model may point at a difference only by quoting both sides.
+
+Then plain code decides (`core/listen.js`, `core/compare.js`). Numbers are compared without a model. If a quote is not in the text, or an answer can't be read, the line gets no tick. One bit of sound can ask at most 14 questions.
 
 ## Privacy
 
-Your lines stay in your browser. Sound is sent to be turned into words and is not stored. Nothing you say is logged. To stop abuse the server counts uses per day under a hash that changes daily.
+Your lines are saved only in your browser. While the phone listens, each bit of sound is sent to the server together with your lines, turned into words by Whisper and compared. Neither is stored or logged. To stop abuse the server counts uses per day under a hash that changes daily.
 
 ## Run it
 
@@ -56,6 +70,6 @@ npx wrangler pages dev                       # the site, in another
 
 ## What it can't do
 
-ASL and English only. It checks the lines you prepared and nothing else. It can mishear: it once heard "heart" as "Hark", which is why you see the words and not only a red mark. It listens, so everyone in the room has to agree first.
+ASL and English only. It checks the lines you prepared and nothing else. It goes by the words and doesn't know voices, so it can't tell who said your line. A correction in the middle of a sentence can leave a line red until it is said again. It can mishear: it once heard "heart" as "Hark", which is why you see the words and not only a red mark. It listens, so everyone in the room has to agree first.
 
 Code is under the [MIT license](LICENSE). The people on the page are Sign-Speak avatars.

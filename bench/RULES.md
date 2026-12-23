@@ -24,3 +24,5 @@ A tester found that the check above fails on speech as it comes in a room: two f
 
 After the first held-out run (28 of 32, `results/path/room-held.json`) the misses were read and the code was changed. So those 32 are seen now, and later runs on them are not a result.
 24 new utterances about two other visits (`fresh` in `room.tsv`) were written before the last freeze (tag `room-freeze-2`) and run once, by voice and Whisper. That run is the number on the page.
+
+That run gave 20 of 24 (`results/path/room-fresh.json`). A security review then found two ways a doubtful answer could still become a tick. Both were closed, and every set ran again: `room-fresh-after.json`, `room-held-after.json`, `*-visits-after.json`. The page shows the later runs, and for the 24 both runs gave the same counts.

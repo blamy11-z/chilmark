@@ -6,6 +6,6 @@ No sign-up and no install.
 2. **A whole visit, 1 minute, no camera needed.** Open the app, go to "In the room", press "Practice with a sample interpreter". Recorded sentences go through the real check. One of them is wrong. Press "Say it out loud", then "Back to listening", and the interpreter corrects it.
 3. **Your own signing, 1 minute.** "My lines", "Open the camera", "Sign a line". Wait for the red clock, sign one sentence, press "I'm done". Fix a word by pressing it. "See it signed" gives the line back in ASL.
 4. **A real voice, 1 minute.** With a line saved, tick the consent box, press "Start listening" and say the line in other words. Then say it wrong.
-5. **The numbers.** Every raw answer is in `results/`. `node bench/score.mjs` counts the first test, `results/path/*-visits.json` holds the whole visits shown on the page.
+5. **The numbers.** `node bench/page.mjs` prints every number on the page from the raw results, no key needed. `results/path/*-visits-after.json` and `room-fresh.json` hold what was said, what was heard, the model's answers and the verdict.
 
 Live checks have a daily limit, for each visitor and in total. If you reach it, the app says so and the practice visit still plays.

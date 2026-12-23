@@ -29,7 +29,7 @@ export function cut(heard, raw, asks = false) {
   const whole = [{ text: heard, other: false, back: false }], t = typeof raw === 'string' ? raw : JSON.stringify(raw ?? ''), a = t.indexOf('{'), b = t.lastIndexOf('}'); if (a < 0 || b < a) return whole;
   try {
     const s = JSON.parse(t.slice(a, b + 1)).statements.map((x) => ({ text: String(x.text ?? '').trim(), other: x.who === 'other' && toThem(x.text, asks), back: x.who === 'taken_back' })).filter((x) => words(x.text).length);
-    return s.length && s.flatMap((x) => words(x.text)).join(' ') === words(heard).join(' ') ? s : whole;
+    return s.length && s.length <= STATEMENTS && s.flatMap((x) => words(x.text)).join(' ') === words(heard).join(' ') ? s : whole;
   } catch { return whole; }
 }
 // "Correction, she hit me first": the word belongs to the mending, not to the fact.
@@ -37,17 +37,29 @@ const MEND = /^((sorry|correction|pardon|excuse me|i mean|no|wait|rather|actuall
 // A difference made only of small words or a greeting is not a difference: "and", "the" for "my", "Good morning, doctor".
 // A greeting is forgiven only when it was added. If "sorry" was signed and nobody said it, that stays a difference.
 const SMALL = new Set('a an the and but so also my'.split(' ')), GREET = /\b(good (morning|afternoon|evening)|hello|hi|thank you( very much)?|thanks|please|well|okay|ok|oh|yes|sorry|correction|doctor|sir|ma['’]am|madam|your honor)\b/gi;
-const THIRD = new Set("i i'm me my he she they him her them his their he's she's they're is am are".split(' ')), SAYS = /\b(he|she|they)( is|'s)? (says?|said|saying|signs?|signed|tells?|told)\b/i;
-/** True when neither side holds a fact, or when an interpreter only says "she" for "I" in a sentence that starts with "she says". */
-export function hollow(d, text) { const left = (t) => words(t).filter((w) => !SMALL.has(w)), a = left(d.signed), b = left(d.voiced.replace(GREET, ' ')); return (!a.length && !b.length) || (SAYS.test(text) && a.length > 0 && b.length > 0 && [...a, ...b].every((w) => THIRD.has(w))); }
-/** A comparison whose every quote was invented says nothing. It must not become a tick. */
+// "She says she takes two": an interpreter may say "she" for "I", but only at the start of the statement, only for the first person, and only the same she.
+const SAYS = /^[\s,.]*(he|she|they)( is|'s| are|'re)? (says?|said|saying|signs?|signed|tells?|told)\b/i, WHO = { he: ['he', 'him', 'his'], she: ['she', 'her', 'her'], they: ['they', 'them', 'their'] };
+const plain = (list) => list.flatMap((w) => ({ "i'm": ['i', 'am'], "he's": ['he', 'is'], "she's": ['she', 'is'], "they're": ['they', 'are'] })[w] || [w]);
+function sameSpeaker(d, text) {
+  const who = WHO[text.replace(GREET, ' ').match(SAYS)?.[1].toLowerCase()]; if (!who) return false; const [he, him, his] = who, be = he === 'they' ? 'are' : 'is', as = { i: he, me: him, my: his, am: be, do: he === 'they' ? 'do' : 'does', have: he === 'they' ? 'have' : 'has' };
+  const a = plain(words(d.signed)), b = plain(words(d.voiced)); return a.length > 0 && a.length === b.length && a.every((w, i) => as[w] === b[i]);
+}
+/** True when a difference holds no fact on either side, or is only the interpreter speaking of the signer as "she". A swap of who did what is never forgiven. */
+export function hollow(d, text) {
+  if (d.kind === 'reversed') return false; const left = (t) => words(t).filter((w) => !SMALL.has(w));
+  return (!left(d.signed).length && !left(d.voiced.replace(GREET, ' ')).length) || sameSpeaker(d, text);
+}
+/** "Same" needs a clean answer. If any quote was invented and nothing else is left, the answer is "unknown" and never a tick. */
 export function verdict(line, text, raw) {
-  const r = decide(line, text, raw); if (r.verdict === 'same' && r.dropped) return { ...r, verdict: 'unknown' }; if (r.verdict !== 'different') return r;
-  const differences = r.differences.filter((d) => d.by === 'rule' || !hollow(d, text)); return { ...r, differences, verdict: differences.length ? 'different' : 'same' };
+  const r = decide(line, text, raw); if (r.verdict === 'unknown') return r; const differences = r.differences.filter((d) => d.by === 'rule' || !hollow(d, text));
+  return { ...r, differences, verdict: differences.length ? 'different' : r.dropped ? 'unknown' : 'same' };
 }
 
-/** ask(messages) gives back the raw answer. Result: { heard, unread, other, hits: [{ line, said, verdict, differences }] }, verdict same | different | unknown. */
-export async function listen(lines, heard, ask) {
+/** One piece of sound may ask the model this many questions, whatever was said in it. An unanswered question never becomes a tick. */
+export const QUESTIONS = 14, STATEMENTS = 6;
+/** model(messages) gives back the raw answer. Result: { heard, unread, other, hits: [{ line, said, verdict, differences }] }, verdict same | different | unknown. */
+export async function listen(lines, heard, model) {
+  let left = QUESTIONS; const ask = async (m) => (left-- > 0 ? model(m) : '');
   const none = { heard, unread: false, other: false, hits: [] }; if (!words(heard).length) return none;
   const route = async (text) => routed(start(lines), await ask(routePrompt(lines, text))), first = route(heard); first.catch(() => {});
   const all = cut(heard, await ask(cutPrompt(heard)), lines.some((l) => /\?\s*$/.test(l))), own = all.map((s, k) => (all[k - 1]?.back ? { ...s, text: s.text.replace(MEND, '') || s.text } : s)).filter((s) => !s.other && !s.back); if (!own.length) return { ...none, other: all.some((s) => s.other) };

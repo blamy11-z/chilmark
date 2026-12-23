@@ -1,4 +1,4 @@
-import test from 'node:test'; import assert from 'node:assert/strict'; import { cut, hollow, listen, verdict } from './listen.js';
+import test from 'node:test'; import assert from 'node:assert/strict'; import { cut, hollow, listen, verdict, QUESTIONS } from './listen.js';
 const L = ['I am allergic to penicillin.', 'I do not want the surgery.', 'She hit me first.'];
 /** A fake model: answers from three small tables, and remembers what it was asked. */
 function brain({ cuts, about = {}, diff = {} }) { const seen = []; return [seen, async (m) => { const q = JSON.parse(m[1].content); if ('heard' in q) return cuts === undefined ? '' : JSON.stringify({ statements: cuts }); if ('sentence' in q) { seen.push(['route', q.sentence]); return JSON.stringify({ about: about[q.sentence] ?? [] }); } seen.push(['compare', q.voiced]); return JSON.stringify({ differences: diff[q.voiced] ?? [] }); }]; }
@@ -15,9 +15,17 @@ test('silence and an unreadable answer mark nothing', async () => { assert.deepE
 test('words without a fact are no difference, words with one are', () => {
   const h = (signed, voiced, text = '') => hollow({ signed, voiced }, text); for (const [a, b] of [['', 'and'], ['My', 'the'], ['', 'Good morning, doctor'], ['', 'Thank you']]) assert.ok(h(a, b), b);
   for (const [a, b] of [['not', ''], ['', 'not'], ['my son', 'your son'], ['sorry', ''], ['', 'good'],  ['I', 'She'], ['twice', 'once'], ['I am allergic', 'yes'], ['', 'maybe'], ['no', 'yes']]) assert.ok(!h(a, b), `${a} / ${b}`);
-  assert.ok(h('I', 'She', 'She says she takes two aspirins.')); assert.ok(!h('I do not', 'She does', 'She says she does take it.'));
+const S = 'She says she takes two aspirins.'; for (const [a, b] of [['I', 'She'], ['I am', 'she is'], ["I'm", "she's"], ['my', 'her'], ['me', 'her']]) assert.ok(h(a, b, S), `${a} / ${b}`);
+  for (const [a, b, text] of [['she', 'he', S], ['me', 'him', S], ['She hit me', 'She hit him', S], ['I', 'she', 'I take two, she says.'], ['I do not', 'She does', S]]) assert.ok(!h(a, b, text), `${a} / ${b}`);
+  assert.ok(!hollow({ kind: 'reversed', signed: 'I', voiced: 'she' }, S)); assert.ok(!hollow({ kind: 'reversed', signed: 'my', voiced: 'the' }, ''));
 });
 test('a question to the signer is skipped also without the word "you", unless the signer prepared a question', () => {
   const raw = (t) => JSON.stringify({ statements: [O(t)] }), q = 'So the chest pain started on Tuesday?'; assert.equal(cut(q, raw(q))[0].other, true); assert.equal(cut(q, raw(q), true)[0].other, false);
   for (const own of ['Could you email me the test results?', 'Do I take the injection first?', 'The report was done on Friday.']) assert.equal(cut(own, raw(own))[0].other, false, own);
+});
+test('a greeting next to an invented quote is still "unknown"', () => { const raw = JSON.stringify({ differences: [{ kind: 'added', signed: '', voiced: 'Good morning' }, { kind: 'changed', signed: 'aspirin', voiced: 'ibuprofen' }] }); assert.equal(verdict(L[0], 'Good morning, I have a penicillin allergy.', raw).verdict, 'unknown'); });
+test('one piece of sound has a limit of questions, and what is left unasked is no tick', async () => {
+  const many = Array.from({ length: 8 }, (_, i) => `Line number ${i} is about thing ${i}.`), h = 'one two three four five six seven eight nine ten eleven twelve'; let n = 0;
+  const r = await listen(many, h, async (m) => { n++; const q = JSON.parse(m[1].content); if ('heard' in q) return JSON.stringify({ statements: h.split(' ').map(I) }); if ('sentence' in q) return '{"about":[1,2,3,4,5,6,7,8]}'; return '{"differences":[]}'; }); assert.ok(n <= QUESTIONS, String(n)); assert.equal(r.hits.length, 8);
+  n = 0; const halves = 'one two three four five six'.split(' '), x = await listen(many, halves.join(' '), async (m) => { n++; const q = JSON.parse(m[1].content); if ('heard' in q) return JSON.stringify({ statements: halves.map(I) }); if ('sentence' in q) return '{"about":[1,2,3,4,5,6,7,8]}'; return '{"differences":[]}'; }); assert.equal(n, QUESTIONS); assert.equal(x.hits.filter((k) => k.verdict === 'same').length, QUESTIONS - 8); assert.equal(x.hits.filter((k) => k.verdict === 'unknown').length, 8 - (QUESTIONS - 8));
 });

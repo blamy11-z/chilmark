@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import { ask } from './local.mjs';
 import { prompt, decide, words } from '../core/compare.js';
+if (process.argv.length < 4) { console.log('node bench/score.mjs <sign> <voice> [odd|even], for example: node bench/score.mjs confirmed whisper even'); process.exit(1); }
 const [sign, voice, half = 'odd'] = process.argv.slice(2), MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
 const dir = new URL('../results/readings/', import.meta.url);
 const load = (n) => Object.assign({}, ...fs.readdirSync(dir).filter((f) => f === `${n}.json` || f.startsWith(`${n}-${half}-`)).map((f) => JSON.parse(fs.readFileSync(new URL(f, dir), 'utf8'))));

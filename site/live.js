@@ -34,10 +34,13 @@ export function readLine(stream, { onSign, onText }) {
   })();
   return { text: Promise.race([work, dropped]), finish: () => end(), cancel: () => { end(); drop(); } };
 }
-export async function openEar(onSentence, onLevel) {
+/** onTrouble('lost') when the microphone is taken away, 'silent' after ten seconds without any sound at all, 'back' when it returns. */
+export async function openEar(onSentence, onLevel, onTrouble = () => {}) {
   if (!navigator.mediaDevices?.getUserMedia) throw new Problem('This browser has no microphone access.', 'device');
   const stream = await navigator.mediaDevices.getUserMedia({ video: false, audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true } }).catch((e) => { throw denied(e, 'microphone'); });
-  const c = new AudioContext(); await c.resume(); await c.audioWorklet.addModule('/ear-worklet.js'); const n = new AudioWorkletNode(c, 'ear', { numberOfOutputs: 0 }), cut = new Sentences(c.sampleRate, (x) => onSentence(wav(x, c.sampleRate)), onLevel); let deaf = false;
-  n.port.onmessage = (e) => { if (!deaf) cut.push(e.data); }; c.createMediaStreamSource(stream).connect(n);
-  return { hush(on) { deaf = on; if (on) cut.cur = null; }, close() { deaf = true; stream.getTracks().forEach((t) => t.stop()); c.close(); } };
+  const c = new AudioContext(); await c.resume(); await c.audioWorklet.addModule('/ear-worklet.js'); const n = new AudioWorkletNode(c, 'ear', { numberOfOutputs: 0 }), cut = new Sentences(c.sampleRate, (x) => onSentence(wav(x, c.sampleRate)), onLevel); let deaf = false, closed = false, alive = Date.now(), mute = false;
+  n.port.onmessage = (e) => { if (e.data.some((v) => v > 1e-5 || v < -1e-5)) { alive = Date.now(); if (mute) { mute = false; onTrouble('back'); } } if (!deaf) cut.push(e.data); }; c.createMediaStreamSource(stream).connect(n);
+  stream.getAudioTracks()[0].onended = () => { if (!closed) onTrouble('lost'); }; c.onstatechange = () => { if (!closed && c.state !== 'running') c.resume().catch(() => {}); };
+  const watch = setInterval(() => { if (!mute && Date.now() - alive > 10000) { mute = true; onTrouble('silent'); } }, 1000);
+  return { hush(on) { deaf = on; if (on) cut.cur = null; }, /** The sentence in the middle of being said is still checked, unless everything is being erased. */ close(drop) { closed = true; clearInterval(watch); if (!drop && !deaf && cut.cur) cut.flush(); deaf = true; stream.getTracks().forEach((t) => t.stop()); c.close(); } };
 }
