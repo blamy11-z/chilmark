@@ -59,3 +59,8 @@ test('a second fact in the same breath is not held against the line, unless it u
   assert.deepEqual(await go("I don't want the surgery, it was a joke.", 'it was a joke', '{"undone":["a joke"]}'), ['different', 1]); assert.deepEqual(await go("I don't want the surgery, it was a joke.", 'it was a joke', 'hm'), ['unknown', 1]);
   assert.deepEqual(await go("I don't want the surgery and the pills.", 'and the pills'), ['different', 0]); assert.deepEqual(await go("I don't want the surgery it was dark.", 'it was dark'), ['different', 0]); assert.deepEqual(await go("I don't want the surgery, today.", 'today'), ['different', 0]);
 });
+test('"thank you" and "you know what" do not turn a correction into talk to the signer', async () => {
+  const ask = async () => '{"about":[]}', loose = async (t) => { const r = await listen(L, t, ask); return [r.other, r.loose]; };
+  for (const t of ["No, that's wrong, thank you.", 'You know what, scratch that.', "Thank you so much, but that's not right."]) assert.deepEqual(await loose(t), [false, t]);
+  for (const t of ['You should rest.', 'Do you know what day it is?', 'Thank you.']) assert.equal((await loose(t))[0], true, t);
+});

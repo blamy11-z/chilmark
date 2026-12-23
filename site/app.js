@@ -3,13 +3,13 @@ const $ = (i) => document.getElementById(i), el = (tag, text, cls) => { const e 
 const DANA = ['I am allergic to penicillin.', 'I stopped taking the blue pills last week.', 'I do not want the surgery.', 'I need to eat something first because I have diabetes.'], MAX = 8, LONG = 160, KEY = 'chilmark.lines', NOW = 'chilmark.visit', VOICE = 'chilmark.voice';
 const load = () => { try { const a = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(a) ? a.filter((x) => typeof x === 'string' && x.trim()).slice(0, MAX) : []; } catch { return []; } };
 let lines = load(), editing = -1;
-/** One visit: its own copy of the lines, so changing the list later does not rewrite what was said. */
-let visit = null, ear = null, lock = null, queue = Promise.resolve();
-const blank = () => ({ status: 'waiting', heard: '', at: '', differences: [], byHand: false, was: null }), begin = (list, sample) => (visit = { list: [...list], marks: list.map(blank), heard: [], sample, on: true, missed: 0, pending: 0, trouble: '', fresh: null });
+/** One visit: its own copy of the lines, so changing the list later does not rewrite what was said. real: the last visit that was not practice, also while a practice one is on the screen. */
+let visit = null, real = null, ear = null, lock = null, queue = Promise.resolve();
+const blank = () => ({ status: 'waiting', heard: '', at: '', differences: [], byHand: false, was: [] }), begin = (list, sample) => { visit = { list: [...list], marks: list.map(blank), heard: [], sample, on: true, missed: 0, pending: 0, trouble: '', fresh: null }; if (!sample) real = visit; return visit; };
 /** A real visit survives a reload of this tab, and goes when the tab is closed. */
-const remember = () => { if (!visit || visit.sample) return; try { const { list, marks, heard, missed } = visit; sessionStorage.setItem(NOW, JSON.stringify({ list, marks, heard: heard.slice(-40), missed })); } catch { /* it lives until the page closes */ } };
-const stored = () => { try { const v = JSON.parse(sessionStorage.getItem(NOW)); if (Array.isArray(v?.list) && v.list.length && v.marks?.length === v.list.length && Array.isArray(v.heard)) return { ...v, missed: v.missed || 0, pending: 0, sample: false, on: false, trouble: '', fresh: null }; } catch { /* nothing to bring back */ } return null; };
-visit = stored();
+const remember = () => { if (!real) return; try { const { list, marks, heard, missed, pending } = real; sessionStorage.setItem(NOW, JSON.stringify({ list, marks, heard: heard.slice(-40), missed: missed + pending })); } catch { /* it lives until the page closes */ } };
+const stored = () => { try { const v = JSON.parse(sessionStorage.getItem(NOW)); if (Array.isArray(v?.list) && v.list.length && v.marks?.length === v.list.length && Array.isArray(v.heard)) return { ...v, marks: v.marks.map((m) => ({ ...m, was: [].concat(m.was || []) })), missed: v.missed || 0, pending: 0, sample: false, on: false, trouble: '', fresh: null }; } catch { /* nothing to bring back */ } return null; };
+visit = real = stored();
 const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(lines)); } catch { /* a private window: the lines live until it closes */ } };
 const oops = (id, e) => { const o = $(id); o.hidden = !e; o.textContent = e?.message || ''; }, clock = () => new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
 
@@ -32,17 +32,17 @@ function redraw() { const n = document.querySelector('nav [data-go=room]'); n.cl
 function drawLines() {
   $('mine').replaceChildren(...lines.map((t, i) => { const li = el('li'), d = el('div'), b = (name, f) => { const x = el('button', name); x.dataset.k = `${name.split(' ')[0]}:${i}`; x.setAttribute('aria-label', `${name}: ${t}`); x.onclick = f; return x; };
     d.append(b('See it signed', () => signBack(t)), b('Change', () => { editing = i; ask(t); }), b('Remove', () => { lines.splice(i, 1); editing = -1; asking(false); oops('oops'); keep(); draw(); refocus(`row:${i}`); tell(`Removed: ${t}`); })); li.tabIndex = -1; li.dataset.k = `row:${i}`; li.append(el('b', t), d); return li; }));
-  $('none').hidden = lines.length > 0; $('foot').hidden = $('whoBox').hidden = !lines.length; $('count').textContent = lines.length === 1 ? 'One line so far.' : `${lines.length} lines.`; const full = lines.length >= MAX && editing < 0; if (!reading) $('rec').disabled = full; if (full) $('recNote').textContent = `${MAX} lines is the most. Remove one to add another.`;
+  $('none').hidden = lines.length > 0; $('foot').hidden = $('whoBox').hidden = !lines.length; $('count').textContent = (lines.length === 1 ? 'One line so far.' : `${lines.length} lines.`) + (visit?.on && !visit.sample ? ' A visit is going on. A new line joins it now, a change or a removal counts from the next one.' : ''); const full = lines.length >= MAX && editing < 0; if (!reading) $('rec').disabled = full; if (full) $('recNote').textContent = `${MAX} lines is the most. Remove one to add another.`;
 }
 $('dana').onclick = () => { lines = [...DANA]; keep(); draw(); };
 const mode = (sign) => { $('bySign').setAttribute('aria-pressed', sign); $('byType').setAttribute('aria-pressed', !sign); $('cam').hidden = $('signAct').hidden = !sign; $('typeAct').hidden = sign; asking(false); oops('oops'); if (!sign) { closeCamera(); $('typed').focus(); } };
 $('bySign').onclick = () => mode(true); $('byType').onclick = () => mode(false);
-$('typeAct').onsubmit = (e) => { e.preventDefault(); const t = $('typed').value.replace(/\s+/g, ' ').trim(); if (!t) return oops('oops', new Error('Type your line first.')); if (lines.length >= MAX && editing < 0) return oops('oops', new Error(`${MAX} lines is the most. Remove one to add another.`)); oops('oops'); ask(t); };
+$('typeAct').onsubmit = (e) => { e.preventDefault(); const t = $('typed').value.replace(/\s+/g, ' ').trim(); if (!t) return oops('oops', new Error('Type your line first.')); if (!WORDS.test(t)) return oops('oops', new Error(ENGLISH)); if (lines.length >= MAX && editing < 0) return oops('oops', new Error(`${MAX} lines is the most. Remove one to add another.`)); oops('oops'); ask(t); };
 
 /** While a line is being checked, the question takes the place of the buttons, so it is seen without scrolling. */
 function asking(on) { $('ask').hidden = !on; $('booth').classList.toggle('asking', on); }
 /** Every line passes here: the person looks at every word and says yes. */
-let draft = [];
+let draft = []; const WORDS = /[a-z0-9]/i, ENGLISH = 'Write the line in English words. Nothing else can be checked.';
 function ask(t) { t = t.replace(/\s+/g, ' ').trim(); draft = (t[0].toUpperCase() + t.slice(1)).split(' ').map((w) => ({ w })); asking(true); $('askTitle').textContent = editing < 0 ? 'Is every word right?' : 'Change any word'; $('askNote').textContent = 'Press a word to change it. Empty it to take it out.'; drawWords(); $('ask').scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); $('yes').focus({ preventScroll: true }); }
 function drawWords() {
   $('words').replaceChildren(...draft.flatMap((d, i) => { const b = el('button', d.w, d.new ? 'new' : ''); b.setAttribute('aria-label', `Change “${d.w}”`); b.onclick = () => { const f = el('input'); f.value = d.w; f.maxLength = 60; f.size = Math.max(3, d.w.length); f.setAttribute('aria-label', 'New word'); let done = false;
@@ -50,10 +50,12 @@ function drawWords() {
   $('yes').disabled = !draft.length;
 }
 $('yes').onclick = () => {
-  let t = draft.map((d) => d.w).join(' ').trim(); if (!t) return; t = t[0].toUpperCase() + t.slice(1); if (!/[.?!]$/.test(t)) t += '.'; if (t.length > LONG) return oops('oops', new Error(`That is ${t.length - LONG === 1 ? 'one character' : `${t.length - LONG} characters`} too long. Make it shorter, or split it into two lines.`));
+  let t = draft.map((d) => d.w).join(' ').trim(); if (!t) return; if (!WORDS.test(t)) return oops('oops', new Error(ENGLISH)); t = t[0].toUpperCase() + t.slice(1); if (!/[.?!]$/.test(t)) t += '.'; if (t.length > LONG) return oops('oops', new Error(`That is ${t.length - LONG === 1 ? 'one character' : `${t.length - LONG} characters`} too long. Make it shorter, or split it into two lines.`));
   if (lines.some((x, i) => i !== editing && x.toLowerCase() === t.toLowerCase())) return oops('oops', new Error('That line is already on your list.'));
-  if (editing >= 0) lines[editing] = t; else lines.push(t); editing = -1; oops('oops'); keep(); asking(false); $('typed').value = ''; draw(); const full = lines.length >= MAX; if (!full) $('recNote').textContent = 'Saved. Sign the next one, or take them to the room.'; tell('Line saved.'); (full ? document.querySelector('#foot button') : $('typeAct').hidden ? $('rec') : $('typed')).focus();
+  if (editing >= 0) lines[editing] = t; else { lines.push(t); join(t); } editing = -1; oops('oops'); keep(); asking(false); $('typed').value = ''; draw(); const full = lines.length >= MAX; if (!full) $('recNote').textContent = 'Saved. Sign the next one, or take them to the room.'; tell('Line saved.'); (full ? document.querySelector('#foot button') : $('typeAct').hidden ? $('rec') : $('typed')).focus();
 };
+/** A line saved while a visit is going on is listened for from now on. What is changed or removed stays as it is in that visit. */
+function join(t) { const v = visit; if (!v?.on || v.sample || v.list.length >= MAX || v.list.some((x) => x.toLowerCase() === t.toLowerCase())) return; v.list.push(t); v.marks.push(blank()); warm(); remember(); }
 $('no').onclick = () => { editing = -1; asking(false); oops('oops'); ($('typeAct').hidden ? $('rec') : $('typed')).focus(); };
 
 let stream = null, reading = null, tick;
@@ -79,44 +81,52 @@ $('backClose').onclick = () => $('back').close(); $('back').onclose = () => { as
 
 /* ---- in the room ---- */
 const NAME = { waiting: ['', 'Not said yet'], said: ['said', 'Said right'], different: ['no', 'Doesn’t match'], unsure: ['late', 'Not sure'] };
-/** A line that was said wrong and then put right keeps the first wording: the doctor heard both. */
-const earlier = (m) => (m.status === 'said' && m.was ? `Before that, at ${m.was.at}: “${m.was.heard}”` : ''), wasWrong = (m) => (m.status === 'different' ? { at: m.at, heard: m.heard } : m.was), UNSURE = 'More was said after it, and that could not be checked.';
+/** A line keeps every wrong wording, also after it was put right: the doctor heard them all. */
+const earlier = (m) => (m.was.length ? `Before that, ${m.was.map((x) => `at ${x.at}: “${x.heard}”`).join(', ')}` : ''), wrongs = (m, now = '') => [...m.was, ...(m.status === 'different' ? [{ at: m.at, heard: m.heard }] : [])].filter((x, i, a) => x.heard !== now && a.findIndex((y) => y.heard === x.heard) === i), UNSURE = 'More was said after it, and that could not be checked.';
 const marked = (text, words) => { const p = document.createDocumentFragment(); let rest = text; for (const w of words.filter(Boolean)) { const i = rest.toLowerCase().indexOf(w.toLowerCase()); if (i < 0) continue; p.append(rest.slice(0, i), el('mark', rest.slice(i, i + w.length))); rest = rest.slice(i + w.length); } p.append(rest); return p; };
 function drawRoom() {
   const on = Boolean(visit?.on), sample = on && visit.sample, list = on ? visit.list : lines, marks = on ? visit.marks : lines.map(blank), heard = on ? visit.heard : [], all = marks.length && marks.every((m) => m.status === 'said');
   const full = on && visit.trouble === 'limit', left = on && visit.trouble === 'left', lost = full || left || (on && visit.trouble === 'lost'), silent = on && visit.trouble === 'silent', bad = marks.filter((m) => m.status === 'different').length;
-  $('start').hidden = on; $('stopBox').hidden = !on; $('level').hidden = sample || lost; $('again').hidden = !lost || full; const old = !on && stored()?.heard.length > 0; $('resume').hidden = $('startNote').hidden = !old; $('listen').textContent = old ? 'Start a new visit' : 'Start listening'; $('stopBtn').textContent = sample ? 'End the practice' : lost ? 'End the visit' : 'Stop listening'; $('stopBtn').className = lost ? 'btn ghost' : 'btn sun'; $('listen').disabled = !lines.length;
+  $('start').hidden = on; $('stopBox').hidden = !on; $('level').hidden = sample || lost; $('again').hidden = !lost || full; const old = !on && real?.heard.length > 0; $('resume').hidden = $('startNote').hidden = !old; $('listen').textContent = old ? 'Start a new visit' : 'Start listening'; $('stopBtn').textContent = sample ? 'End the practice' : lost ? 'End the visit' : 'Stop listening'; $('stopBtn').className = lost ? 'btn ghost' : 'btn sun'; $('listen').disabled = !lines.length;
   $('roomTitle').textContent = full ? 'Today’s checks are used up.' : lost ? 'The microphone stopped.' : silent ? 'No sound is coming in.' : on ? (bad ? (bad === 1 ? 'One of them doesn’t match.' : `${bad} of them don’t match.`) : all ? 'All of them were said right.' : sample ? 'A practice visit, with Dana’s lines.' : 'Listening.') : list.length ? 'Put the phone on the table.' : 'First, save a line.';
   $('roomLead').textContent = full ? 'The microphone is off now. What was checked is still here, and you can mark a line yourself.' : left ? 'It stops when you leave this page. What was said until now is still here.' : lost ? 'Another app may have taken it. What was said until now is still here.' : silent ? 'Check that the microphone isn’t muted or covered.' : sample ? 'One line will come out wrong. See what you can do then.' : 'It listens to your interpreter and checks your lines. No recording is kept.';
   $('status').replaceChildren(...list.map((t, i) => { const m = marks[i], late = on && m.status === 'waiting' && heard.length > 0, [c, n] = NAME[m.status], d = el('div', undefined, `ln ${late ? 'late' : c}`), h = el('div'), p = el('p'); d.tabIndex = -1; d.dataset.k = `row:${i}`; d.setAttribute('role', 'group'); d.setAttribute('aria-label', on ? `${n}: ${t}` : t); h.append(el('b', t)); if (on) h.append(el('em', n)); d.append(h);
     if (m.byHand) p.textContent = `You marked it right at ${m.at}.`; else if (m.heard) p.append(`${m.at}: `, marked(m.heard, m.differences.map((x) => x.voiced || '')), m.status === 'unsure' ? ` ${UNSURE}` : ''); if (p.childNodes.length) d.append(p); if (earlier(m)) d.append(el('p', earlier(m), 'was'));
-    if (on && m.status !== 'said') { const a = el('div', undefined, 'do'), s = el('button', m.status === 'different' ? 'Say it out loud' : 'Ask for this line'); s.dataset.k = `say:${i}`; s.setAttribute('aria-label', `${s.textContent}: ${t}`); s.onclick = () => cry(m.status === 'different' ? 'stop' : 'ask', i); const r = el('button', 'It was said right'); r.dataset.k = `ok:${i}`; r.setAttribute('aria-label', `It was said right: ${t}`); r.onclick = () => { marks[i] = { ...blank(), status: 'said', byHand: true, at: clock(), was: wasWrong(marks[i]) }; remember(); draw(); refocus(`row:${i}`); tell(`You marked it right: ${t}`); }; a.append(s, r); d.append(a); } return d; }));
+    if (on && m.status !== 'said') { const a = el('div', undefined, 'do'), s = el('button', m.status === 'different' ? 'Say it out loud' : 'Ask for this line'); s.dataset.k = `say:${i}`; s.setAttribute('aria-label', `${s.textContent}: ${t}`); s.onclick = () => cry(m.status === 'different' ? 'stop' : 'ask', i); const r = el('button', 'It was said right'); r.dataset.k = `ok:${i}`; r.setAttribute('aria-label', `It was said right: ${t}`); r.onclick = () => { marks[i] = { ...blank(), status: 'said', byHand: true, at: clock(), was: wrongs(marks[i]) }; remember(); draw(); refocus(`row:${i}`); tell(`You marked it right: ${t}`); }; a.append(s, r); d.append(a); } return d; }));
   if (!list.length) { const b = el('button', 'Save my first line', 'btn sun'); b.onclick = () => go('lines'); $('status').append(b); }
   $('heard').replaceChildren(...heard.slice(-6).reverse().map((h) => { const li = el('li'); li.append(el('small', h.note ? `${h.at} · ${h.note}` : h.at), h.text); return li; })); if (!heard.length) $('heard').append(el('li', on ? 'Waiting for a voice.' : 'Nothing yet.'));
 }
 function take(r, v, t = Date.now()) {
-  if (v !== visit || !r.heard) return; const at = clock(); v.heard.push({ at, text: r.heard, note: r.other ? 'said to you, not for you' : r.unread ? (r.hits.length ? 'part of this could not be checked' : 'could not be checked, ask for it again') : r.hits.length ? '' : 'about something else' }); if (r.unread) v.missed++;
+  if ((v !== visit && v !== real) || !r.heard) return; const at = clock(), here = v === visit; v.heard.push({ at, text: r.heard, note: r.other ? 'said to you, not for you' : r.unread ? (r.hits.length ? 'part of this could not be checked' : 'could not be checked, ask for it again') : r.hits.length ? '' : 'about something else' }); if (r.unread) v.missed++;
   for (const h of r.hits) { const ok = h.verdict === 'same'; mark(v, h.line, { status: ok ? 'said' : 'different', heard: h.said || r.heard, at, differences: h.differences }); }
-  if (r.hits.length) tell(r.hits.map((h) => `${NAME[h.verdict === 'same' ? 'said' : 'different'][1]}: ${v.list[h.line]}${h.verdict === 'same' ? '' : ` They said: ${h.said || r.heard}`}`).join(' ')); remember(); draw(); return follow(r, v, t);
+  if (r.unread) doubt(v, t, r.doubt);
+  if (r.hits.length && here) tell(r.hits.map((h) => `${NAME[h.verdict === 'same' ? 'said' : 'different'][1]}: ${v.list[h.line]}${h.verdict === 'same' ? '' : ` They said: ${h.said || r.heard}`}`).join(' ')); remember(); draw(); return follow(r, v, t);
 }
-const mark = (v, i, m) => { v.marks[i] = { ...blank(), ...m, was: wasWrong(v.marks[i]) }; if (m.status !== 'said') navigator.vibrate?.([220, 90, 220]); if ($('cry').open && last?.[1] === i) $('cryNote').textContent = m.status === 'said' ? 'They just said it right.' : `They said: “${m.heard}”`; };
+const mark = (v, i, m) => { v.marks[i] = { ...blank(), ...m, was: wrongs(v.marks[i], m.heard) }; if (v !== visit) return; if (m.status !== 'said') navigator.vibrate?.([220, 90, 220]); if ($('cry').open && last?.[1] === i) $('cryNote').textContent = m.status === 'said' ? 'They just said it right.' : `They said: “${m.heard}”`; };
+/** How long after a tick the next words are still held against it. */
+const PAUSE = 30000, ticked = (v, x) => { const m = v.marks[x.line]; return m.status === 'said' && !m.byHand && m.heard === x.said; };
+/** Words that could not be checked may have taken back the line said just before them, or a line they name. Such a tick becomes "Not sure". A mark made by hand stays. */
+function doubt(v, t, named = []) {
+  const near = v.fresh && !named.length && t - v.fresh.t < PAUSE ? v.fresh.list.filter((x) => ticked(v, x)).map((x) => x.line) : [];
+  for (const i of [...near, ...named]) { const m = v.marks[i]; if (m.status !== 'said' || m.byHand) continue; mark(v, i, { status: 'unsure', heard: m.heard, at: m.at }); if (v === visit) tell(`${NAME.unsure[1]}: ${v.list[i]} ${UNSURE}`); }
+}
 /** "I don't want the surgery." A pause. "No, that's wrong." The second piece names no line, so it is held against the lines ticked just before it. */
 async function follow(r, v, t) {
-  const f = v.fresh, list = f && r.loose && t - f.t < 15000 ? f.list.filter((x) => { const m = v.marks[x.line]; return m.status === 'said' && !m.byHand && m.heard === x.said; }) : [];
+  const f = v.fresh, list = f && r.loose && t - f.t < PAUSE ? f.list.filter((x) => ticked(v, x)) : [];
   if (list.length) {
     const form = new FormData(); form.set('lines', JSON.stringify(list.map((x) => v.list[x.line]))); form.set('after', JSON.stringify(list.map((x) => x.said))); form.set('text', r.loose); if (f.asked) form.set('asked', f.asked);
-    let hits; try { hits = (await api('hear', form)).hits; } catch { v.missed++; hits = list.map((_, line) => ({ line, verdict: 'unknown', said: `${list[line].said} ${r.loose}`, differences: [] })); } if (v !== visit) return;
-    for (const h of hits) if (h.verdict !== 'same') { const i = list[h.line].line, status = h.verdict === 'different' ? 'different' : 'unsure'; mark(v, i, { status, heard: h.said, at: clock(), differences: h.differences }); tell(`${NAME[status][1]}: ${v.list[i]} They said: ${h.said}`); } remember(); draw();
+    let hits; try { hits = (await api('hear', form)).hits; } catch { v.missed++; hits = list.map((_, line) => ({ line, verdict: 'unknown', said: `${list[line].said} ${r.loose}`, differences: [] })); } if (v !== visit && v !== real) return;
+    for (const h of hits) if (h.verdict !== 'same') { const i = list[h.line].line, status = h.verdict === 'different' ? 'different' : 'unsure'; mark(v, i, { status, heard: h.said, at: clock(), differences: h.differences }); if (v === visit) tell(`${NAME[status][1]}: ${v.list[i]} They said: ${h.said}`); } remember(); draw();
   }
   const same = r.hits.filter((h) => h.verdict === 'same').map((h) => ({ line: h.line, said: h.said || r.heard })); if (same.length) v.fresh = { t, list: same, asked: '' }; else if (r.hits.length) v.fresh = null; else if (f && r.heard) f.asked = r.other ? r.heard : '';
 }
 const SMALL = $('earNote').textContent;
-const send = (blob, list) => { const f = new FormData(); f.set('lines', JSON.stringify(list)); f.set('audio', blob, 'room.wav'); return api('hear', f); };
+const send = (blob, list) => { const f = new FormData(); f.set('lines', JSON.stringify(list)); f.set('audio', blob, 'room.wav'); return api('hear', f).catch((e) => { if (e.code !== 'offline') throw e; return wait(1200).then(() => api('hear', f)); }); };
 /** Changes with every start and stop. A microphone that opens late, after a stop, finds another number and is closed again. */
 let turn = 0;
 const awake = async () => { lock = await navigator.wakeLock?.request('screen').catch(() => null); }, stopEar = (drop) => { turn++; ear?.close(drop); ear = null; lock?.release?.().catch(() => {}); lock = null; };
 /** Pieces are sent at once and taken in the order they were said. What is still on its way when the visit ends is waited for. */
-const piece = (v) => (sound) => { if (v !== visit || !v.on) return; const job = send(sound, v.list), t = Date.now(); v.pending++; job.catch(() => {}); queue = queue.then(async () => { try { const r = await job; if (v === visit) oops('roomOops'); await take(r, v, t); } catch (e) { v.missed++; if (v === visit) { if (/^limit_(day|visitor)$/.test(e.code) && v.on) { v.trouble = 'limit'; stopEar(true); } oops('roomOops', v.trouble === 'limit' ? null : e); } } v.pending--; if (v === visit) { remember(); draw(); } }); };
+const piece = (v) => (sound) => { if (v !== visit || !v.on) return; const job = send(sound, v.list), t = Date.now(); v.pending++; job.catch(() => {}); queue = queue.then(async () => { try { const r = await job; if (v === visit) oops('roomOops'); await take(r, v, t); } catch (e) { v.missed++; v.heard.push({ at: clock(), text: 'Something was said here.', note: 'could not be checked, ask for it again' }); doubt(v, t); if (v === visit) { if (/^limit_(day|visitor)$/.test(e.code) && v.on) { v.trouble = 'limit'; stopEar(true); } oops('roomOops', v.trouble === 'limit' ? null : e); } } v.pending--; remember(); if (v === visit) draw(); }); };
 const level = (x, on) => { const l = $('level'); l.classList.toggle('on', on); [...l.children].forEach((b, i) => { b.style.transform = `scaleY(${Math.max(.16, Math.min(1, x * [.6, .9, 1.1, .85, .55][i] * 1.2))})`; }); };
 const hearInto = async (get) => {
   stopEar(true); const mine = turn, early = []; let v = null;
@@ -131,19 +141,22 @@ $('listen').onclick = async () => {
 $('again').onclick = async () => { const v = visit; $('again').disabled = true; oops('roomOops'); try { await hearInto(() => v); } catch (e) { stopEar(true); oops('roomOops', e); } $('again').disabled = false; draw(); if (ear) $('stopBtn').focus(); };
 $('resume').onclick = async () => {
   oops('roomOops'); if (!$('agree').checked) { oops('roomOops', new Error('Ask everyone first, then tick the box.')); return $('agree').focus(); }
-  $('resume').disabled = true; try { await hearInto(() => { visit = stored(); visit.on = true; return visit; }); } catch (e) { stopEar(true); oops('roomOops', e); } $('resume').disabled = false; draw(); if (ear) $('stopBtn').focus();
+  $('resume').disabled = true; try { await hearInto(() => { visit = real; visit.on = true; return visit; }); } catch (e) { stopEar(true); oops('roomOops', e); } $('resume').disabled = false; draw(); if (ear) $('stopBtn').focus();
 };
 $('stopBtn').onclick = () => { stopEar(); played?.pause(); if (visit) { visit.on = false; visit.trouble = ''; remember(); } $('earNote').textContent = SMALL; oops('roomOops'); go('after'); };
 document.addEventListener('visibilitychange', () => { if (!document.hidden && ear) awake(); }); addEventListener('beforeunload', (e) => { if (ear) e.preventDefault(); });
 
 /* A practice visit: real recordings go through the real check. If the check is resting, the answers from our test are shown and say so. */
 const SCRIPT = [['hello', 'Good afternoon, doctor. Nice to meet you.', []], ['allergy', 'I have a penicillin allergy.', [[0, 'same', '']]], ['diabetes', 'I’m diabetic, so I have to eat first.', [[3, 'same', '']]], ['surgery-wrong', 'I am not sure about the surgery.', [[2, 'different', 'not sure about']]]], FIX = { 2: ['surgery-right', 'I don’t want to have the operation.', [[2, 'same', '']]], 1: ['pills', 'Last week I quit the blue pills.', [[1, 'same', '']]] };
-let resting = false, played = null;
-async function playOne([file, text, hits], v) {
+let resting = false, played = null, acts = [], acting = null; const HONEST = 'A sample voice plays the interpreter. Each sentence is really heard and checked.';
+/** The sentences come one at a time and wait while the phone itself speaks. One that was cut short is said again. */
+async function act(v) { if (acting === v) return; acting = v; while (v === visit && v.on && acts.length) { if ($('cry').open) { await wait(150); continue; } await playOne(acts.shift(), v); await wait(500); } if (acting === v) acting = null; }
+async function playOne(one, v) {
+  const [file, text, hits] = one;
   const blob = await (await fetch(`/practice/${file}.mp3`)).blob(), a = played = new Audio(URL.createObjectURL(blob)), done = new Promise((r) => { a.onended = a.onerror = a.onpause = r; setTimeout(r, 6000); }); a.play().catch(() => {}); const back = () => ({ heard: text, hits: hits.map(([line, verdict, voiced]) => ({ line, verdict, differences: voiced ? [{ voiced, by: 'model' }] : [] })) });
-  let r; if (resting) r = back(); else try { r = await send(blob, DANA); if (!r.heard) r = back(); } catch (e) { resting = true; $('earNote').textContent = `${e.message} These are the recorded answers from our test.`; r = back(); } await done; URL.revokeObjectURL(a.src); if (v === visit && v.on) await take(r, v);
+  let r; if (resting) r = back(); else try { r = await send(blob, DANA); $('earNote').textContent = r.heard ? HONEST : 'That sentence did not come through, so this is the recorded answer from our test.'; if (!r.heard) r = back(); } catch (e) { resting = true; $('earNote').textContent = `${e.message} These are the recorded answers from our test.`; r = back(); } await done; URL.revokeObjectURL(a.src); if (!a.ended && $('cry').open) return acts.unshift(one); if (v === visit && v.on) await take(r, v);
 }
-$('practice').onclick = async () => { oops('roomOops'); stopEar(true); resting = false; const v = begin(DANA, true); warm(); $('earNote').textContent = 'A sample voice plays the interpreter. Each sentence is really heard and checked.'; draw(); $('stopBtn').focus(); await wait(500); for (const s of SCRIPT) { if (v !== visit || !v.on) return; await playOne(s, v); await wait(500); } };
+$('practice').onclick = async () => { oops('roomOops'); stopEar(true); resting = false; const v = begin(DANA, true); warm(); $('earNote').textContent = HONEST; draw(); $('stopBtn').focus(); acts = [...SCRIPT]; await wait(500); act(v); };
 
 /* ---- the phone speaks ---- */
 let crying = 0, last = null, who = 'female', tryout = null; try { if (localStorage.getItem(VOICE) === 'male') who = 'male'; } catch { /* the first voice, then */ }
@@ -178,7 +191,7 @@ function speakUp(w, me) {
 const hearAgain = (me) => setTimeout(() => { if (me !== crying) return; ear?.hush(false); if (ear) note('Listening again.'); }, 400);
 async function cry(kind, line) {
   last = [kind, line]; const me = ++crying, t = visit.list[line], name = take1(kind, t), whole = !name.startsWith('open-'), words = (x) => x.split(' ').map((y) => el('i', y)), a = words(OPEN[kind]), b = words(t), from = Date.now(); let left = [...a, ...b], spoke = true;
-  $('crySay').replaceChildren(...left.flatMap((x) => [x, ' '])); $('cryNote').textContent = ''; if (!$('cry').open) $('cry').showModal(); ear?.hush(true); window.speechSynthesis?.cancel(); tryout?.pause();
+  $('crySay').replaceChildren(...left.flatMap((x) => [x, ' '])); $('cryNote').textContent = ''; $('cryClose').textContent = ear || visit.sample ? 'Back to listening' : 'Back to the visit'; if (!$('cry').open) $('cry').showModal(); ear?.hush(true); window.speechSynthesis?.cancel(); tryout?.pause(); played?.pause();
   voice.onended = null; voice.src = HUSH; voice.play().catch(() => {});   // phones allow sound only from the press itself, so the player is started now and gets the voice later
   const rest = whole ? null : fromServer(t); rest?.catch(() => {});
   try {
@@ -189,9 +202,11 @@ async function cry(kind, line) {
 }
 /** A man should not have to speak in a woman's voice. Pressing one plays it. */
 const pick = (w) => document.querySelectorAll('[data-who]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.who === w)); pick(who);
-document.querySelectorAll('[data-who]').forEach((b) => { b.onclick = () => { who = b.dataset.who; pick(who); try { localStorage.setItem(VOICE, who); } catch { /* until the page closes */ } tryout?.pause(); tryout = new Audio(`/voice/open-stop-${who}.mp3`); tryout.play().catch(() => {}); }; });
+document.querySelectorAll('[data-who]').forEach((b) => { b.onclick = () => { who = b.dataset.who; pick(who); try { localStorage.setItem(VOICE, who); } catch { /* until the page closes */ } tryout?.pause(); tryout = new Audio(`/voice/open-stop-${who}.mp3`); crying++; ear?.hush(true); const me = crying, over = () => { if (me === crying) unhush(); }; tryout.onended = tryout.onpause = over; tryout.play().catch(over); }; });
 $('cryAgain').onclick = () => cry(...last); $('cryClose').onclick = () => $('cry').close();
-$('cry').onclose = () => { crying++; voice.pause(); window.speechSynthesis?.cancel(); setTimeout(() => ear?.hush(false), 400); refocus(`say:${last[1]}`); if (visit?.on && visit.sample && FIX[last?.[1]] && visit.marks[last[1]].status !== 'said') playOne(FIX[last[1]], visit); };
+/** Only if nothing has begun to speak in the meantime: the red screen can be opened again at once. */
+const unhush = () => { const me = crying; setTimeout(() => { if (me === crying) ear?.hush(false); }, 400); };
+$('cry').onclose = () => { crying++; voice.pause(); window.speechSynthesis?.cancel(); unhush(); refocus(`say:${last[1]}`); const fix = FIX[last[1]]; if (visit?.on && visit.sample && fix && visit.marks[last[1]].status !== 'said') { if (!acts.includes(fix)) acts.unshift(fix); act(visit); } };
 
 /* ---- after ---- */
 const report = () => visit.list.map((t, i) => { const m = visit.marks[i]; return `${t}\n${m.byHand ? `You marked it right at ${m.at}.` : m.heard ? `${NAME[m.status][1]} at ${m.at}: “${m.heard}”${m.status === 'unsure' ? ` ${UNSURE}` : ''}` : 'The phone did not hear this one.'}${earlier(m) ? `\n${earlier(m)}` : ''}`; }).join('\n\n');
@@ -203,7 +218,7 @@ function drawAfter() {
 }
 $('copy').onclick = async () => { try { await navigator.clipboard.writeText(report()); $('afterNote').textContent = 'Copied.'; } catch { $('afterNote').textContent = 'The browser did not allow copying. Print it instead.'; } }; $('print').onclick = () => print();
 /** A fresh page, so no line stays in a window, a voice or a video. Other tabs of this browser are erased too. */
-const tabs = window.BroadcastChannel ? new BroadcastChannel('chilmark') : null; function wipe() { stopEar(true); closeCamera(); played?.pause(); lines = []; visit = null; try { localStorage.removeItem(KEY); localStorage.removeItem(VOICE); sessionStorage.removeItem(NOW); } catch { /* nothing was kept */ } $('typed').value = ''; history.replaceState({ erased: true }, '', '#lines'); location.reload(); } if (tabs) tabs.onmessage = (e) => { if (e.data === 'erase') wipe(); };
+const tabs = window.BroadcastChannel ? new BroadcastChannel('chilmark') : null; function wipe() { stopEar(true); closeCamera(); played?.pause(); lines = []; visit = real = null; try { localStorage.removeItem(KEY); localStorage.removeItem(VOICE); sessionStorage.removeItem(NOW); } catch { /* nothing was kept */ } $('typed').value = ''; history.replaceState({ erased: true }, '', '#lines'); location.reload(); } if (tabs) tabs.onmessage = (e) => { if (e.data === 'erase') wipe(); };
 const reread = () => { lines = load(); if (editing >= 0) { editing = -1; asking(false); } draw(); }; addEventListener('storage', (e) => { if (e.key === KEY || e.key === null) reread(); });
 let sure = 0; $('erase').onclick = (e) => { if (Date.now() - sure > 4000) { sure = Date.now(); e.target.textContent = 'Press again to erase'; setTimeout(() => { e.target.textContent = 'Erase everything'; }, 4000); return; } sure = 0; e.target.textContent = 'Erase everything'; tabs?.postMessage('erase'); wipe(); };
 /** Leaving the page closes the microphone. The browser may bring this same page back with its Back button, and then it has to say so. */

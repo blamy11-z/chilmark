@@ -24,22 +24,22 @@ async function llm(env, messages) {
   const r = await ai(env, LLM, { messages, temperature: 0, max_tokens: 500 }, 'That sentence was not checked. Ask for the line once more.');
   return typeof r.response === 'object' ? JSON.stringify(r.response) : r.response ?? r.choices?.[0]?.message?.content ?? '';
 }
-/** Which confirmed lines the words are about, and whether each one was said right. See core/listen.js. */
+/** Which confirmed lines the words are about, and whether each one was said right. doubt: lines that were named, but the answer about them could not be used. See core/listen.js. */
 export async function check(env, lines, heard) {
-  const r = await listen(lines, heard, (messages) => llm(env, messages)), hits = r.hits.filter((h) => h.verdict !== 'unknown');
-  return { heard: words(heard).length ? heard : '', unread: r.unread || hits.length < r.hits.length, other: r.other, loose: r.loose, hits: hits.map((h) => ({ ...h, differences: h.differences.map((d) => ({ ...d, voiced: narrow(d.signed, d.voiced) })) })) };
+  const r = await listen(lines, heard, (messages) => llm(env, messages)), hits = r.hits.filter((h) => h.verdict !== 'unknown'), doubt = r.hits.filter((h) => h.verdict === 'unknown').map((h) => h.line);
+  return { heard: words(heard).length ? heard : '', unread: r.unread || doubt.length > 0, doubt, other: r.other, loose: r.loose, hits: hits.map((h) => ({ ...h, differences: h.differences.map((d) => ({ ...d, voiced: narrow(d.signed, d.voiced) })) })) };
 }
 /** Words after a pause, against lines that were just ticked: { lines, after: what was said for each of them, text, asked }. "unknown" goes back too, so the page can take the tick away. */
 async function later(f, env, lines) {
   let said; try { said = JSON.parse(f.get('after')); } catch { /* said stays empty */ } if (!Array.isArray(said) || said.length !== lines.length) throw new Stop(400, 'after', 'Send what was said for each line.');
   const before = said.map((t) => text(t, MAX.heard, 'sentence')), more = text(f.get('text'), MAX.heard, 'sentence'), asked = f.get('asked') ? text(f.get('asked'), MAX.heard, 'question') : '';
-  return { heard: more, unread: false, other: false, loose: '', hits: await Promise.all(before.map(async (t, line) => ({ line, ...(await after(t, more, asked, (messages) => llm(env, messages))) }))) };
+  return { heard: more, unread: false, doubt: [], other: false, loose: '', hits: await Promise.all(before.map(async (t, line) => ({ line, ...(await after(t, more, asked, (messages) => llm(env, messages))) }))) };
 }
 // Whisper fills silence with polite phrases. A lone one of these is not something an interpreter said.
 const GHOST = /^(thank you( very much| for watching)?|thanks( for watching)?|you|bye( bye)?|okay|please subscribe|\.+)[.!]?$/i;
 const b64 = (buf) => { let s = ''; const b = new Uint8Array(buf); for (let i = 0; i < b.length; i += 32768) s += String.fromCharCode(...b.subarray(i, i + 32768)); return btoa(s); };
-async function hearRoom(req, env) {
-  const f = await req.formData().catch(() => { throw new Stop(400, 'form', 'Send the sound and the lines as a form.'); }), audio = f.get('audio');
+async function hearRoom(f, env) {
+  const audio = f.get('audio');
   const lines = lineList((() => { try { return JSON.parse(f.get('lines')); } catch { return null; } })());
   if (f.has('after')) return later(f, env, lines);
   if (typeof f.get('text') === 'string') return check(env, lines, text(f.get('text'), MAX.heard, 'sentence'));
@@ -47,7 +47,7 @@ async function hearRoom(req, env) {
   if (audio.size > MAX.audio) throw new Stop(413, 'audio_long', 'That piece of sound is too long.');
   const r = await ai(env, EAR, { audio: b64(await audio.arrayBuffer()), language: 'en' }, 'That sentence was not heard. Ask for the line once more.');
   const heard = (r.text || '').replace(/\s+/g, ' ').trim().slice(0, MAX.heard);
-  return GHOST.test(heard) ? { heard: '', unread: false, other: false, loose: '', hits: [] } : check(env, lines, heard);
+  return GHOST.test(heard) ? { heard: '', unread: false, doubt: [], other: false, loose: '', hits: [] } : check(env, lines, heard);
 }
 
 async function signSpeak(env, path, init = {}, fetcher = fetch) {
@@ -87,13 +87,13 @@ export async function handle(req, env, io) {
     if (req.method !== 'POST') throw new Stop(405, 'method', 'Use POST.');
     if (req.headers.get('Origin') !== url.origin) throw new Stop(403, 'origin', 'This works from the Chilmark page only.');
     if (Number(req.headers.get('Content-Length') || 0) > MAX.audio + 20000) throw new Stop(413, 'too_big', 'That is too much at once.');
-    const kind = { camera: 'read', call: null, hear: 'hear', speak: 'speak', sign: 'sign' }[path];
+    let kind = { camera: 'read', call: null, hear: 'hear', speak: 'speak', sign: 'sign' }[path];
     if (kind === undefined) throw new Stop(404, 'path', 'There is nothing here.');
-    const body = path === 'hear' ? null : await req.json().catch(() => { throw new Stop(400, 'json', 'That could not be read.'); });
+    const sent = path === 'hear' ? await req.formData().catch(() => { throw new Stop(400, 'form', 'Send the sound and the lines as a form.'); }) : null, body = sent ? null : await req.json().catch(() => { throw new Stop(400, 'json', 'That could not be read.'); });
     // cheap checks first, so a bad request does not use up anybody's day
-    const line = path === 'speak' ? text(body.text, MAX.speak, 'line') : path === 'sign' ? text(body.text, MAX.line, 'line') : '', copy = path === 'hear' ? req.clone() : null;
+    const line = path === 'speak' ? text(body.text, MAX.speak, 'line') : path === 'sign' ? text(body.text, MAX.line, 'line') : ''; if (sent?.has('after')) kind = 'after';
     if (kind) { const t = await take(env, kind, await visitor(req.headers.get('CF-Connecting-IP') || 'local', env.SALT, io.now()), io.now()); if (!t.ok) throw new Stop(FULL[t.limit][1], 'limit_' + t.limit, FULL[t.limit][0]); }
-    if (path === 'hear') return json(await hearRoom(copy, env));
+    if (path === 'hear') return json(await hearRoom(sent, env));
     if (path === 'camera') return json(await camera(env, io));
     if (path === 'call') return json(await call(env, body, io));
     if (path === 'sign') return json(await avatar(env, line, io));

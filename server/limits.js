@@ -1,6 +1,7 @@
 // How much one day and one visitor may use. The numbers keep the whole judging period inside the free credit.
-export const DAY = { read: 22, sign: 50, speak: 120, hear: 150 };
-export const VISITOR = { read: 8, sign: 8, speak: 25, hear: 60 };
+// after: words after a pause, held against a line that was just ticked. No sound goes with them, so they do not use up the bits of speech.
+export const DAY = { read: 22, sign: 50, speak: 120, hear: 150, after: 150 };
+export const VISITOR = { read: 8, sign: 8, speak: 25, hear: 60, after: 60 };
 export const MAX = { lines: 8, line: 160, heard: 400, speak: 260, audio: 720_000, sdp: 20_000 };
 const day = (now) => new Date(now).toISOString().slice(0, 10), room = (env, now) => env.COUNT.get(env.COUNT.idFromName(day(now)));
 

@@ -22,7 +22,8 @@ We looked at these 80 while building. So before the last freeze we wrote 24 new 
 
 - 20 of 24 came out exactly right, for all four lines at once
 - all 10 wrong lines were marked, none got a tick
-- 11 of 13 right lines were ticked, 2 were marked by mistake. Both times somebody corrected themselves mid-sentence
+- 11 of 13 right lines were ticked, 2 were marked by mistake
+- 2 more lines were marked though nobody had said them
 
 **Then a tester broke it.** They typed 24 sentences made to fool the check, and 11 wrong ones got a tick. The line was said right, the next sentence took it back ("I don't want the surgery. No, that's wrong."), and the check had ignored that sentence. Before touching the code we wrote 26 new utterances of this kind. On the changed code, by voice, once: all 13 undone lines were marked and none got a tick, but 6 of the 13 harmless ones were marked too.
 
@@ -53,7 +54,7 @@ What comes from the microphone is not one neat sentence. So a few short question
 1. **Route.** Which of your lines is this about, if any? Most talk in a room is about none, and stops here.
 2. **Cut.** The words are cut into statements, and each gets a speaker. A question to the signer is skipped. The cut is used only if it gives back exactly the words that were heard. This question never sees your lines, because when it did, it bent the text towards them.
 3. **Compare.** What did it change? The model may point at a difference only by quoting both sides.
-4. **Undo.** Do the words around a line take it back? "I don't want the surgery. No, that's wrong." must not get a tick, also when the second half comes after a pause.
+4. **Undo.** Do the words around a line take it back? "I don't want the surgery. No, that's wrong." must not get a tick, also when the second half comes after a pause of up to half a minute. If words right after a line can't be checked, its tick turns into "Not sure".
 
 Then plain code decides (`core/listen.js`, `core/compare.js`). Numbers and left or right are compared without a model. If a quote is not in the text, or an answer can't be read, the line gets no tick. One bit of sound can ask at most 14 questions.
 
