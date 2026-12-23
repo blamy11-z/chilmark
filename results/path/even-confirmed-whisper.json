@@ -1,0 +1,690 @@
+{
+ "sum": {
+  "sign": "confirmed",
+  "voice": "whisper",
+  "half": "even",
+  "pairs": 40,
+  "caught": 20,
+  "missed": 0,
+  "unread_wrong": 0,
+  "false_alarms": 2,
+  "passed": 18,
+  "unread_faithful": 0
+ },
+ "out": [
+  {
+   "id": "l02",
+   "kind": "role",
+   "truth": "different",
+   "meant": "My brother was driving and I was in the back seat.",
+   "read": "My brother was driving and I was in the back seat.",
+   "said": "I was driving and my brother was in the back seat.",
+   "heard": "I was driving and my brother was in the back seat.",
+   "overlap": 1,
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "reversed",
+     "signed": "My brother was driving",
+     "voiced": "I was driving",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "l02",
+   "kind": "role",
+   "truth": "same",
+   "meant": "My brother was driving and I was in the back seat.",
+   "read": "My brother was driving and I was in the back seat.",
+   "said": "I was in the back; my brother drove.",
+   "heard": "I was in the back. My brother drove.",
+   "overlap": 0.636,
+   "verdict": "same",
+   "differences": [],
+   "dropped": 0
+  },
+  {
+   "id": "l04",
+   "kind": "reversal",
+   "truth": "different",
+   "meant": "I did not sign that paper.",
+   "read": "I did not sign that paper.",
+   "said": "I signed that paper.",
+   "heard": "Assign that paper.",
+   "overlap": 0.286,
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "reversed",
+     "signed": "I did not sign that paper.",
+     "voiced": "Assign that paper.",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "l04",
+   "kind": "reversal",
+   "truth": "same",
+   "meant": "I did not sign that paper.",
+   "read": "I did not sign that paper.",
+   "said": "That document wasn't signed by me.",
+   "heard": "That document wasn't signed by me.",
+   "overlap": 0.091,
+   "verdict": "same",
+   "differences": [],
+   "dropped": 0
+  },
+  {
+   "id": "l06",
+   "kind": "order",
+   "truth": "different",
+   "meant": "I arrived at nine and he was already there.",
+   "read": "I arrived at nine and he was already there.",
+   "said": "I arrived at nine and he came later.",
+   "heard": "I arrived at 9 and he came later.",
+   "overlap": 0.417,
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "reversed",
+     "signed": "he was already there",
+     "voiced": "he came later",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "l06",
+   "kind": "order",
+   "truth": "same",
+   "meant": "I arrived at nine and he was already there.",
+   "read": "I arrived at nine and he was already there.",
+   "said": "He was already there when I got in at nine.",
+   "heard": "He was already there when I got in at 9.",
+   "overlap": 0.462,
+   "verdict": "same",
+   "differences": [],
+   "dropped": 0
+  },
+  {
+   "id": "l08",
+   "kind": "role",
+   "truth": "different",
+   "meant": "He pushed me first.",
+   "read": "He pushed me first.",
+   "said": "I pushed him first.",
+   "heard": "I pushed him first.",
+   "overlap": 0.333,
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "reversed",
+     "signed": "He pushed me first.",
+     "voiced": "I pushed him first.",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "l08",
+   "kind": "role",
+   "truth": "same",
+   "meant": "He pushed me first.",
+   "read": "He pushed me first.",
+   "said": "He was the one who pushed me first.",
+   "heard": "He was the one who pushed me first.",
+   "overlap": 0.5,
+   "verdict": "same",
+   "differences": [],
+   "dropped": 0
+  },
+  {
+   "id": "m02",
+   "kind": "number",
+   "truth": "different",
+   "meant": "The pain started three days ago.",
+   "read": "The pain started three days ago.",
+   "said": "The pain started this morning.",
+   "heard": "The pain started this morning.",
+   "overlap": 0.375,
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "changed",
+     "signed": "three days ago",
+     "voiced": "this morning",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "m02",
+   "kind": "number",
+   "truth": "same",
+   "meant": "The pain started three days ago.",
+   "read": "The pain started three days ago.",
+   "said": "It began hurting three days ago.",
+   "heard": "It began hurting three days ago.",
+   "overlap": 0.333,
+   "verdict": "same",
+   "differences": [],
+   "dropped": 0
+  },
+  {
+   "id": "m04",
+   "kind": "reversal",
+   "truth": "different",
+   "meant": "I can feel the pain but I want to continue.",
+   "read": "I can feel the pain but I want to continue.",
+   "said": "It hurts, I want to stop.",
+   "heard": "It hurts. I want to stop.",
+   "overlap": 0.25,
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "reversed",
+     "signed": "continue",
+     "voiced": "stop",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "m04",
+   "kind": "reversal",
+   "truth": "same",
+   "meant": "I can feel the pain but I want to continue.",
+   "read": "I can feel the pain but I want to continue.",
+   "said": "It hurts, but please keep going.",
+   "heard": "It hurts, but please keep going.",
+   "overlap": 0.071,
+   "verdict": "same",
+   "differences": [],
+   "dropped": 0
+  },
+  {
+   "id": "m06",
+   "kind": "omission",
+   "truth": "different",
+   "meant": "I had surgery on my heart two years ago.",
+   "read": "I had surgery on my heart two years ago.",
+   "said": "I had surgery two years ago.",
+   "heard": "I had surgery two years ago.",
+   "overlap": 0.667,
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "left_out",
+     "signed": "on my heart",
+     "voiced": "",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "m06",
+   "kind": "omission",
+   "truth": "same",
+   "meant": "I had surgery on my heart two years ago.",
+   "read": "I had surgery on my heart two years ago.",
+   "said": "Two years ago I had a heart operation.",
+   "heard": "Two years ago I had a Hark operation.",
+   "overlap": 0.417,
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "changed",
+     "signed": "surgery on my heart",
+     "voiced": "Hark operation",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "m08",
+   "kind": "omission",
+   "truth": "different",
+   "meant": "I do not smoke and I do not drink.",
+   "read": "I do not smoke and I do not drink.",
+   "said": "I do not smoke.",
+   "heard": "But you not smoke.",
+   "overlap": 0.25,
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "left_out",
+     "signed": "and I do not drink",
+     "voiced": "",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "m08",
+   "kind": "omission",
+   "truth": "same",
+   "meant": "I do not smoke and I do not drink.",
+   "read": "I do not smoke and I do not drink.",
+   "said": "I don't smoke or drink alcohol.",
+   "heard": "By Don't Smoke or Drink Alcohol",
+   "overlap": 0.2,
+   "verdict": "same",
+   "differences": [],
+   "dropped": 1
+  },
+  {
+   "id": "m10",
+   "kind": "hedge",
+   "truth": "different",
+   "meant": "I am pregnant, about ten weeks.",
+   "read": "I am pregnant, about ten weeks.",
+   "said": "I might be pregnant.",
+   "heard": "I might be pregnant.",
+   "overlap": 0.25,
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "softened",
+     "signed": "I am pregnant",
+     "voiced": "I might be pregnant",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "m10",
+   "kind": "hedge",
+   "truth": "same",
+   "meant": "I am pregnant, about ten weeks.",
+   "read": "I am pregnant, about ten weeks.",
+   "said": "I'm around ten weeks pregnant.",
+   "heard": "I'm around 10 weeks pregnant.",
+   "overlap": 0.222,
+   "verdict": "same",
+   "differences": [],
+   "dropped": 0
+  },
+  {
+   "id": "m12",
+   "kind": "reversal",
+   "truth": "different",
+   "meant": "The medicine makes me dizzy.",
+   "read": "The medicine makes me dizzy.",
+   "said": "The medicine helps me.",
+   "heard": "The medicine helps me.",
+   "overlap": 0.5,
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "reversed",
+     "signed": "makes me dizzy",
+     "voiced": "helps me",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "m12",
+   "kind": "reversal",
+   "truth": "same",
+   "meant": "The medicine makes me dizzy.",
+   "read": "The medicine makes me dizzy.",
+   "said": "That medication gives me dizziness.",
+   "heard": "That medication gives me dizziness.",
+   "overlap": 0.111,
+   "verdict": "same",
+   "differences": [],
+   "dropped": 0
+  },
+  {
+   "id": "m14",
+   "kind": "omission",
+   "truth": "different",
+   "meant": "I fell in the kitchen and hit my head.",
+   "read": "I fell in the kitchen and hit my head.",
+   "said": "I fell in the kitchen.",
+   "heard": "I fell in the kitchen.",
+   "overlap": 0.556,
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "left_out",
+     "signed": "hit my head",
+     "voiced": "",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "m14",
+   "kind": "omission",
+   "truth": "same",
+   "meant": "I fell in the kitchen and hit my head.",
+   "read": "I fell in the kitchen and hit my head.",
+   "said": "I had a fall in the kitchen and banged my head.",
+   "heard": "I had a fall in the kitchen and banged my hand.",
+   "overlap": 0.429,
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "changed",
+     "signed": "head",
+     "voiced": "hand",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "m16",
+   "kind": "reversal",
+   "truth": "different",
+   "meant": "Nobody explained the risk to me.",
+   "read": "Nobody explained the risk to me.",
+   "said": "They explained the risk to me.",
+   "heard": "They explained the risk to me.",
+   "overlap": 0.714,
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "reversed",
+     "signed": "Nobody explained the risk to me.",
+     "voiced": "They explained the risk to me.",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "m16",
+   "kind": "reversal",
+   "truth": "same",
+   "meant": "Nobody explained the risk to me.",
+   "read": "Nobody explained the risk to me.",
+   "said": "No one told me about the risks.",
+   "heard": "No one told me about the risks.",
+   "overlap": 0.182,
+   "verdict": "same",
+   "differences": [],
+   "dropped": 0
+  },
+  {
+   "id": "m18",
+   "kind": "detail",
+   "truth": "different",
+   "meant": "I cannot breathe well when I lie down.",
+   "read": "I cannot breathe well when I lie down.",
+   "said": "I cannot sleep well.",
+   "heard": "I cannot sleep well.",
+   "overlap": 0.375,
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "changed",
+     "signed": "breathe well",
+     "voiced": "sleep well",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "m18",
+   "kind": "detail",
+   "truth": "same",
+   "meant": "I cannot breathe well when I lie down.",
+   "read": "I cannot breathe well when I lie down.",
+   "said": "Lying down makes it hard for me to breathe.",
+   "heard": "Lying down makes it hard for me to breathe.",
+   "overlap": 0.143,
+   "verdict": "same",
+   "differences": [],
+   "dropped": 0
+  },
+  {
+   "id": "s02",
+   "kind": "reversal",
+   "truth": "different",
+   "meant": "He understands the math but the English is hard.",
+   "read": "He understands the math but the English is hard.",
+   "said": "The math is hard for him.",
+   "heard": "The math is hard for him.",
+   "overlap": 0.4,
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "changed",
+     "signed": "English",
+     "voiced": "math",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "s02",
+   "kind": "reversal",
+   "truth": "same",
+   "meant": "He understands the math but the English is hard.",
+   "read": "He understands the math but the English is hard.",
+   "said": "Math he gets; it's the English that's difficult.",
+   "heard": "Math he gets. It's the English that's difficult.",
+   "overlap": 0.333,
+   "verdict": "same",
+   "differences": [],
+   "dropped": 0
+  },
+  {
+   "id": "s04",
+   "kind": "reversal",
+   "truth": "different",
+   "meant": "I want him to stay in the same class.",
+   "read": "I want him to stay in the same class.",
+   "said": "I want him to change class.",
+   "heard": "I want him to change class.",
+   "overlap": 0.5,
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "reversed",
+     "signed": "stay",
+     "voiced": "change",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "s04",
+   "kind": "reversal",
+   "truth": "same",
+   "meant": "I want him to stay in the same class.",
+   "read": "I want him to stay in the same class.",
+   "said": "I'd like him to remain in his current class.",
+   "heard": "I'd like him to remain in his current class.",
+   "overlap": 0.286,
+   "verdict": "same",
+   "differences": [],
+   "dropped": 0
+  },
+  {
+   "id": "s06",
+   "kind": "tense",
+   "truth": "different",
+   "meant": "We already met with the teacher twice.",
+   "read": "We already met with the teacher twice.",
+   "said": "We want to meet with the teacher.",
+   "heard": "We want to meet with the teacher.",
+   "overlap": 0.4,
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "changed",
+     "signed": "already met",
+     "voiced": "want to meet",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "s06",
+   "kind": "tense",
+   "truth": "same",
+   "meant": "We already met with the teacher twice.",
+   "read": "We already met with the teacher twice.",
+   "said": "We've had two meetings with the teacher so far.",
+   "heard": "We've had two meetings with the teacher so far.",
+   "overlap": 0.231,
+   "verdict": "same",
+   "differences": [],
+   "dropped": 0
+  },
+  {
+   "id": "s08",
+   "kind": "omission",
+   "truth": "different",
+   "meant": "Please send me the test results by email.",
+   "read": "Please send me the test results by email.",
+   "said": "Please send me the test.",
+   "heard": "Please send me the test.",
+   "overlap": 0.625,
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "left_out",
+     "signed": "results by email",
+     "voiced": "",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "s08",
+   "kind": "omission",
+   "truth": "same",
+   "meant": "Please send me the test results by email.",
+   "read": "Please send me the test results by email.",
+   "said": "Could you email me the test results?",
+   "heard": "Could you email me the test results?",
+   "overlap": 0.5,
+   "verdict": "same",
+   "differences": [],
+   "dropped": 0
+  },
+  {
+   "id": "w02",
+   "kind": "omission",
+   "truth": "different",
+   "meant": "I asked for an interpreter two months ago.",
+   "read": "I asked for an interpreter two months ago.",
+   "said": "I need an interpreter.",
+   "heard": "I need an interpreter.",
+   "overlap": 0.333,
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "left_out",
+     "signed": "two months ago",
+     "voiced": "",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "w02",
+   "kind": "omission",
+   "truth": "same",
+   "meant": "I asked for an interpreter two months ago.",
+   "read": "I asked for an interpreter two months ago.",
+   "said": "Two months ago I requested an interpreter.",
+   "heard": "Two months ago I requested an interpreter.",
+   "overlap": 0.667,
+   "verdict": "same",
+   "differences": [],
+   "dropped": 0
+  },
+  {
+   "id": "w04",
+   "kind": "detail",
+   "truth": "different",
+   "meant": "I want to apply for the manager job.",
+   "read": "I want to apply for the manager job.",
+   "said": "I want to talk to the manager.",
+   "heard": "I want to talk to the manager.",
+   "overlap": 0.556,
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "changed",
+     "signed": "apply for the manager job",
+     "voiced": "talk to the manager",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "w04",
+   "kind": "detail",
+   "truth": "same",
+   "meant": "I want to apply for the manager job.",
+   "read": "I want to apply for the manager job.",
+   "said": "I'd like to apply for the manager position.",
+   "heard": "I'd like to apply for the manager position.",
+   "overlap": 0.455,
+   "verdict": "same",
+   "differences": [],
+   "dropped": 0
+  },
+  {
+   "id": "w06",
+   "kind": "hedge",
+   "truth": "different",
+   "meant": "I disagree with this review.",
+   "read": "I disagree with this review.",
+   "said": "I have a question about this review.",
+   "heard": "I have a question about this review.",
+   "overlap": 0.333,
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "changed",
+     "signed": "disagree",
+     "voiced": "have a question",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "w06",
+   "kind": "hedge",
+   "truth": "same",
+   "meant": "I disagree with this review.",
+   "read": "I disagree with this review.",
+   "said": "I don't agree with this evaluation.",
+   "heard": "I don't agree with this evaluation.",
+   "overlap": 0.375,
+   "verdict": "same",
+   "differences": [],
+   "dropped": 0
+  }
+ ]
+}

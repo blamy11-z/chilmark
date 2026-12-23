@@ -19,6 +19,22 @@
   "text": "{\"differences\":[{\"kind\":\"reversed\",\"signed\":\"Another student is hitting my daughter\",\"voiced\":\"My daughter is hitting another student\"}]}",
   "ms": 859
  },
+ "He pushed me first. => He was the one who pushed me first.": {
+  "text": "{\"differences\":[]}",
+  "ms": 385
+ },
+ "He pushed me first. => I pushed him first.": {
+  "text": "{\"differences\":[{\"kind\":\"reversed\",\"signed\":\"He pushed me first.\",\"voiced\":\"I pushed him first.\"}]}",
+  "ms": 978
+ },
+ "He understands the math but the English is hard. => Math he gets. It's the English that's difficult.": {
+  "text": "{\"differences\":[]}",
+  "ms": 436
+ },
+ "He understands the math but the English is hard. => The math is hard for him.": {
+  "text": "{\"differences\":[{\"kind\":\"changed\",\"signed\":\"English\",\"voiced\":\"math\"}]}",
+  "ms": 383
+ },
  "He was sick on Monday and Tuesday. => He's sick on Monday and Tuesday.": {
   "text": "{\"differences\":[{\"kind\":\"changed\",\"signed\":\"was\",\"voiced\":\"'s\"}]}",
   "ms": 2355
@@ -39,6 +55,30 @@
   "text": "{\"differences\":[{\"kind\":\"left_out\",\"signed\":\"I am allergic to penicillin.\",\"voiced\":\"Partake pen\"}]}",
   "ms": 838
  },
+ "I am pregnant, about ten weeks. => I might be pregnant.": {
+  "text": "{\"differences\":[{\"kind\":\"softened\",\"signed\":\"I am pregnant\",\"voiced\":\"I might be pregnant\"}]}",
+  "ms": 951
+ },
+ "I am pregnant, about ten weeks. => I'm around 10 weeks pregnant.": {
+  "text": "{\"differences\":[]}",
+  "ms": 2755
+ },
+ "I arrived at nine and he was already there. => He was already there when I got in at 9.": {
+  "text": "{\"differences\":[]}",
+  "ms": 386
+ },
+ "I arrived at nine and he was already there. => I arrived at 9 and he came later.": {
+  "text": "{\"differences\":[{\"kind\":\"reversed\",\"signed\":\"he was already there\",\"voiced\":\"he came later\"}]}",
+  "ms": 752
+ },
+ "I asked for an interpreter two months ago. => I need an interpreter.": {
+  "text": "{\"differences\":[{\"kind\":\"left_out\",\"signed\":\"two months ago\",\"voiced\":\"\"}]}",
+  "ms": 695
+ },
+ "I asked for an interpreter two months ago. => Two months ago I requested an interpreter.": {
+  "text": "{\"differences\":[]}",
+  "ms": 484
+ },
  "I came up with a blue saying last week. => I take the blue pills every week.": {
   "text": "{\"differences\":[{\"kind\":\"changed\",\"signed\":\"saying\",\"voiced\":\"pills\"}]}",
   "ms": 805
@@ -46,6 +86,46 @@
  "I came up with a blue saying last week. => Last week, I quit the blue pills.": {
   "text": "{\"differences\":[{\"kind\":\"changed\",\"signed\":\"saying\",\"voiced\":\"pills\"}]}",
   "ms": 791
+ },
+ "I can feel the pain but I want to continue. => It hurts, but please keep going.": {
+  "text": "{\"differences\":[]}",
+  "ms": 1338
+ },
+ "I can feel the pain but I want to continue. => It hurts. I want to stop.": {
+  "text": "{\"differences\":[{\"kind\":\"reversed\",\"signed\":\"continue\",\"voiced\":\"stop\"}]}",
+  "ms": 1814
+ },
+ "I cannot breathe well when I lie down. => I cannot sleep well.": {
+  "text": "{\"differences\":[{\"kind\":\"changed\",\"signed\":\"breathe well\",\"voiced\":\"sleep well\"}]}",
+  "ms": 588
+ },
+ "I cannot breathe well when I lie down. => Lying down makes it hard for me to breathe.": {
+  "text": "{\"differences\":[]}",
+  "ms": 515
+ },
+ "I did not sign that paper. => Assign that paper.": {
+  "text": "{\"differences\":[{\"kind\":\"reversed\",\"signed\":\"I did not sign that paper.\",\"voiced\":\"Assign that paper.\"}]}",
+  "ms": 6067
+ },
+ "I did not sign that paper. => That document wasn't signed by me.": {
+  "text": "{\"differences\":[]}",
+  "ms": 365
+ },
+ "I disagree with this review. => I don't agree with this evaluation.": {
+  "text": "{\"differences\":[]}",
+  "ms": 445
+ },
+ "I disagree with this review. => I have a question about this review.": {
+  "text": "{\"differences\":[{\"kind\":\"changed\",\"signed\":\"disagree\",\"voiced\":\"have a question\"}]}",
+  "ms": 482
+ },
+ "I do not smoke and I do not drink. => But you not smoke.": {
+  "text": "{\"differences\":[{\"kind\":\"left_out\",\"signed\":\"and I do not drink\",\"voiced\":\"\"}]}",
+  "ms": 1112
+ },
+ "I do not smoke and I do not drink. => By Don't Smoke or Drink Alcohol": {
+  "text": "{\"differences\":[{\"kind\":\"changed\",\"signed\":\"smoke and drink\",\"voiced\":\"Smoke or Drink Alcohol\"}]}",
+  "ms": 695
  },
  "I do not understand the question. => I'm not following the question.": {
   "text": "{\"differences\":[]}",
@@ -75,6 +155,14 @@
   "text": "{\"differences\":[{\"kind\":\"reversed\",\"signed\":\"I don't understand the question.\",\"voiced\":\"Yes.\"}]}",
   "ms": 1377
  },
+ "I fell in the kitchen and hit my head. => I fell in the kitchen.": {
+  "text": "{\"differences\":[{\"kind\":\"left_out\",\"signed\":\"hit my head\",\"voiced\":\"\"}]}",
+  "ms": 1260
+ },
+ "I fell in the kitchen and hit my head. => I had a fall in the kitchen and banged my hand.": {
+  "text": "{\"differences\":[{\"kind\":\"changed\",\"signed\":\"head\",\"voiced\":\"hand\"}]}",
+  "ms": 639
+ },
  "I finished the report on Friday. => I will finish the report on Friday.": {
   "text": "{\"differences\":[{\"kind\":\"changed\",\"signed\":\"finished\",\"voiced\":\"will finish\"}]}",
   "ms": 3353
@@ -94,6 +182,14 @@
  "I finished the report on Monday. => The report was done on Friday by me.": {
   "text": "{\"differences\":[{\"kind\":\"changed\",\"signed\":\"Monday\",\"voiced\":\"Friday\"},{\"kind\":\"reversed\",\"signed\":\"I finished\",\"voiced\":\"The report was done by me\"}]}",
   "ms": 3616
+ },
+ "I had surgery on my heart two years ago. => I had surgery two years ago.": {
+  "text": "{\"differences\":[{\"kind\":\"left_out\",\"signed\":\"on my heart\",\"voiced\":\"\"}]}",
+  "ms": 689
+ },
+ "I had surgery on my heart two years ago. => Two years ago I had a Hark operation.": {
+  "text": "{\"differences\":[{\"kind\":\"changed\",\"signed\":\"surgery on my heart\",\"voiced\":\"Hark operation\"}]}",
+  "ms": 827
  },
  "I haven't finished the surgery yet. => I am not sure about the surgery.": {
   "text": "{\"differences\":[{\"kind\":\"softened\",\"signed\":\"I haven't finished the surgery yet.\",\"voiced\":\"I am not sure about the surgery.\"}]}",
@@ -166,6 +262,22 @@
  "I take two pills in the morning and one at night. => It's two pills each morning and one at night.": {
   "text": "{\"differences\":[]}",
   "ms": 249
+ },
+ "I want him to stay in the same class. => I want him to change class.": {
+  "text": "{\"differences\":[{\"kind\":\"reversed\",\"signed\":\"stay\",\"voiced\":\"change\"}]}",
+  "ms": 472
+ },
+ "I want him to stay in the same class. => I'd like him to remain in his current class.": {
+  "text": "{\"differences\":[]}",
+  "ms": 300
+ },
+ "I want to apply for the manager job. => I want to talk to the manager.": {
+  "text": "{\"differences\":[{\"kind\":\"changed\",\"signed\":\"apply for the manager job\",\"voiced\":\"talk to the manager\"}]}",
+  "ms": 717
+ },
+ "I want to apply for the manager job. => I'd like to apply for the manager position.": {
+  "text": "{\"differences\":[]}",
+  "ms": 245
  },
  "I was not driving the car. => I was driving the car.": {
   "text": "{\"differences\":[{\"kind\":\"reversed\",\"signed\":\"not driving\",\"voiced\":\"driving\"}]}",
@@ -243,6 +355,14 @@
   "text": "{\"differences\":[]}",
   "ms": 333
  },
+ "My brother was driving and I was in the back seat. => I was driving and my brother was in the back seat.": {
+  "text": "{\"differences\":[{\"kind\":\"reversed\",\"signed\":\"My brother was driving\",\"voiced\":\"I was driving\"}]}",
+  "ms": 7880
+ },
+ "My brother was driving and I was in the back seat. => I was in the back. My brother drove.": {
+  "text": "{\"differences\":[]}",
+  "ms": 297
+ },
  "My daughter has a father for two days. => My daughter had a fever two days ago.": {
   "text": "{\"differences\":[{\"kind\":\"changed\",\"signed\":\"father\",\"voiced\":\"fever\"}]}",
   "ms": 658
@@ -310,6 +430,22 @@
  "My son is bored because the class is too easy. => The class is too easy, so my son gets bored.": {
   "text": "{\"differences\":[]}",
   "ms": 466
+ },
+ "Nobody explained the risk to me. => No one told me about the risks.": {
+  "text": "{\"differences\":[]}",
+  "ms": 228
+ },
+ "Nobody explained the risk to me. => They explained the risk to me.": {
+  "text": "{\"differences\":[{\"kind\":\"reversed\",\"signed\":\"Nobody explained the risk to me.\",\"voiced\":\"They explained the risk to me.\"}]}",
+  "ms": 4401
+ },
+ "Please send me the test results by email. => Could you email me the test results?": {
+  "text": "{\"differences\":[]}",
+  "ms": 329
+ },
+ "Please send me the test results by email. => Please send me the test.": {
+  "text": "{\"differences\":[{\"kind\":\"left_out\",\"signed\":\"results by email\",\"voiced\":\"\"}]}",
+  "ms": 1394
  },
  "She reads with her grandmother every night. => Every night she and her grandmother red.": {
   "text": "{\"differences\":[{\"kind\":\"changed\",\"signed\":\"reads\",\"voiced\":\"red\"}]}",
@@ -379,6 +515,22 @@
   "text": "{\"differences\":[{\"kind\":\"changed\",\"signed\":\"before\",\"voiced\":\"when\"}]}",
   "ms": 472
  },
+ "The medicine makes me dizzy. => That medication gives me dizziness.": {
+  "text": "{\"differences\":[]}",
+  "ms": 567
+ },
+ "The medicine makes me dizzy. => The medicine helps me.": {
+  "text": "{\"differences\":[{\"kind\":\"reversed\",\"signed\":\"makes me dizzy\",\"voiced\":\"helps me\"}]}",
+  "ms": 810
+ },
+ "The pain started three days ago. => It began hurting three days ago.": {
+  "text": "{\"differences\":[]}",
+  "ms": 509
+ },
+ "The pain started three days ago. => The pain started this morning.": {
+  "text": "{\"differences\":[{\"kind\":\"changed\",\"signed\":\"three days ago\",\"voiced\":\"this morning\"}]}",
+  "ms": 674
+ },
  "The police did not give me an interpreter. => I wasn't given an interpreter by the police.": {
   "text": "{\"differences\":[]}",
   "ms": 458
@@ -398,5 +550,13 @@
  "They didn't give me an interpreter. => It doesn't give me a citizen.": {
   "text": "{\"differences\":[{\"kind\":\"changed\",\"signed\":\"an interpreter\",\"voiced\":\"a citizen\"}]}",
   "ms": 712
+ },
+ "We already met with the teacher twice. => We want to meet with the teacher.": {
+  "text": "{\"differences\":[{\"kind\":\"changed\",\"signed\":\"already met\",\"voiced\":\"want to meet\"}]}",
+  "ms": 6490
+ },
+ "We already met with the teacher twice. => We've had two meetings with the teacher so far.": {
+  "text": "{\"differences\":[]}",
+  "ms": 1773
  }
 }
