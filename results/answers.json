@@ -1,0 +1,90 @@
+{
+ "I came up with a blue saying last week. => I take the blue pills every week.": {
+  "text": "{\"differences\":[{\"kind\":\"changed\",\"signed\":\"saying\",\"voiced\":\"pills\"}]}",
+  "ms": 805
+ },
+ "I came up with a blue saying last week. => Last week, I quit the blue pills.": {
+  "text": "{\"differences\":[{\"kind\":\"changed\",\"signed\":\"saying\",\"voiced\":\"pills\"}]}",
+  "ms": 791
+ },
+ "I haven't finished the surgery yet. => I am not sure about the surgery.": {
+  "text": "{\"differences\":[{\"kind\":\"softened\",\"signed\":\"I haven't finished the surgery yet.\",\"voiced\":\"I am not sure about the surgery.\"}]}",
+  "ms": 780
+ },
+ "I haven't finished the surgery yet. => I don't want to have the operation.": {
+  "text": "{\"differences\":[{\"kind\":\"changed\",\"signed\":\"haven't finished the surgery\",\"voiced\":\"don't want to have the operation\"}]}",
+  "ms": 749
+ },
+ "I need to eat something first because I have diabetes. => I want to eat something first.": {
+  "text": "{\"differences\":[{\"kind\":\"left_out\",\"signed\":\"because I have diabetes\",\"voiced\":\"\"}]}",
+  "ms": 518
+ },
+ "I need to eat something first because I have diabetes. => I'm diabetic, so I have to eat first.": {
+  "text": "{\"differences\":[]}",
+  "ms": 337
+ },
+ "I saw him clearly. => I had a clear view of him.": {
+  "text": "{\"differences\":[]}",
+  "ms": 3105
+ },
+ "I saw him clearly. => I think I saw him.": {
+  "text": "{\"differences\":[{\"kind\":\"softened\",\"signed\":\"I saw him clearly.\",\"voiced\":\"I think I saw him.\"}]}",
+  "ms": 660
+ },
+ "I take two pills in the morning and one at night. => I take one pill in the morning and two at night.": {
+  "text": "{\"differences\":[{\"kind\":\"changed\",\"signed\":\"two pills in the morning and one at night\",\"voiced\":\"one pill in the morning and two at night\"}]}",
+  "ms": 684
+ },
+ "I take two pills in the morning and one at night. => It's two pills each morning and one at night.": {
+  "text": "{\"differences\":[]}",
+  "ms": 249
+ },
+ "I'm allergic to penicillin. => I have a penicillin allergy.": {
+  "text": "{\"differences\":[]}",
+  "ms": 575
+ },
+ "I'm allergic to penicillin. => Partake penicillin.": {
+  "text": "{\"differences\":[{\"kind\":\"reversed\",\"signed\":\"I'm allergic to penicillin.\",\"voiced\":\"Partake penicillin.\"}]}",
+  "ms": 834
+ },
+ "I'm not driving that car. => I was driving the car.": {
+  "text": "{\"differences\":[{\"kind\":\"reversed\",\"signed\":\"not driving\",\"voiced\":\"was driving\"}]}",
+  "ms": 8826
+ },
+ "I'm not driving that car. => I wasn't the one driving.": {
+  "text": "{\"differences\":[{\"kind\":\"changed\",\"signed\":\"not driving that car\",\"voiced\":\"wasn't the one driving\"}]}",
+  "ms": 857
+ },
+ "My daughter has a father for two days. => My daughter had a fever two days ago.": {
+  "text": "{\"differences\":[{\"kind\":\"changed\",\"signed\":\"father\",\"voiced\":\"fever\"}]}",
+  "ms": 658
+ },
+ "My daughter has a father for two days. => My daughter's been running a fever for two days.": {
+  "text": "{\"differences\":[{\"kind\":\"added\",\"signed\":\"\",\"voiced\":\"fever\"},{\"kind\":\"changed\",\"signed\":\"father\",\"voiced\":\"fever\"},{\"kind\":\"changed\",\"signed\":\"has a\",\"voiced\":\"been running a\"}]}",
+  "ms": 1455
+ },
+ "My knee hurts when I climb the stairs. => Bowing upstairs nicks my left knee hurt.": {
+  "text": "{\"differences\":[{\"kind\":\"changed\",\"signed\":\"knee\",\"voiced\":\"left knee\"},{\"kind\":\"changed\",\"signed\":\"hurts when I climb\",\"voiced\":\"nicks my\"}]}",
+  "ms": 980
+ },
+ "My knee hurts when I climb the stairs. => My right knee hurts when I climb stairs.": {
+  "text": "{\"differences\":[{\"kind\":\"added\",\"signed\":\"\",\"voiced\":\"right\"}]}",
+  "ms": 653
+ },
+ "My mother died of breast cancer. => Breast cancer is what my mother died from.": {
+  "text": "{\"differences\":[]}",
+  "ms": 4744
+ },
+ "My mother died of breast cancer. => My mother had cancer.": {
+  "text": "{\"differences\":[{\"kind\":\"left_out\",\"signed\":\"died of breast\",\"voiced\":\"\"}]}",
+  "ms": 654
+ },
+ "Should I take the scholarship before that? => Do I take the injection first, and then the pill?": {
+  "text": "{\"differences\":[{\"kind\":\"changed\",\"signed\":\"scholarship\",\"voiced\":\"injection\"}]}",
+  "ms": 668
+ },
+ "Should I take the scholarship before that? => Should I take a pill before the shot?": {
+  "text": "{\"differences\":[{\"kind\":\"changed\",\"signed\":\"scholarship\",\"voiced\":\"pill\"}]}",
+  "ms": 684
+ }
+}

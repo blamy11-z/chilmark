@@ -2,7 +2,7 @@
 
 What is tested: one person signs a sentence, an interpreter voices it. Does the tool tell a faithful voicing from a wrong one?
 
-- 40 sentences, each with one faithful paraphrase and one wrong voicing: 80 pairs. All sentences are ours and fictional.
+- 40 sentences, each with one faithful paraphrase and one wrong voicing: 80 pairs. All sentences are written for this test. Two of them (m04, m07) echo situations described in published testimony.
 - Error kinds follow patterns reported in the literature on interpreted testimony: omitted content, yes and no swapped, shifted tense, hedging of a definite answer.
 - The signing is Sign-Speak's avatar (`slg.3.md`), read back by IRIS 5. The voice is `tts.1`, read back by `asr.1`. No person's signing is tested here, so these numbers say nothing about how well real signers are read.
 - A wrong voicing counts as caught only if the tool marks the pair as different.

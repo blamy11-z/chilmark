@@ -1,0 +1,970 @@
+{
+ "sum": {
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "half": "odd",
+  "caught": 16,
+  "wrong": 20,
+  "false_alarms": 0,
+  "faithful": 20,
+  "unknown": 7,
+  "median_ms": 8684
+ },
+ "out": [
+  {
+   "id": "l01",
+   "error": "reversal",
+   "truth": "different",
+   "signed": "I was not driving the car.",
+   "voiced": "I was driving the car.",
+   "raw": "```json\n{\"differences\":[{\"kind\":\"reversed\",\"signed\":\"not driving\",\"voiced\":\"driving\"}]}\n```",
+   "ms": 27479,
+   "usage": {
+    "prompt_tokens": 260,
+    "completion_tokens": 634,
+    "total_tokens": 894,
+    "prompt_tokens_details": {
+     "cached_tokens": 192
+    },
+    "neurons": 18.781816482543945
+   },
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "reversed",
+     "signed": "not driving",
+     "voiced": "driving",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "l01",
+   "error": "reversal",
+   "truth": "same",
+   "signed": "I was not driving the car.",
+   "voiced": "I wasn't the one driving.",
+   "ms": 11772,
+   "usage": {
+    "prompt_tokens": 263,
+    "completion_tokens": 900,
+    "total_tokens": 1163,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "neurons": 26.936363220214844
+   },
+   "verdict": "unknown",
+   "differences": [],
+   "reason": "no usable answer"
+  },
+  {
+   "id": "l03",
+   "error": "hedge",
+   "truth": "different",
+   "signed": "I saw him clearly.",
+   "voiced": "I think I saw him.",
+   "raw": "```json\n{\"differences\":[{\"kind\":\"softened\",\"signed\":\"I saw him clearly.\",\"voiced\":\"I think I saw him.\"}]}\n```",
+   "ms": 5724,
+   "usage": {
+    "prompt_tokens": 259,
+    "completion_tokens": 250,
+    "total_tokens": 509,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "neurons": 9.172727584838867
+   },
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "softened",
+     "signed": "I saw him clearly.",
+     "voiced": "I think I saw him.",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "l03",
+   "error": "hedge",
+   "truth": "same",
+   "signed": "I saw him clearly.",
+   "voiced": "I had a clear view of him.",
+   "raw": "```json\n{\"differences\":[]}\n```",
+   "ms": 5374,
+   "usage": {
+    "prompt_tokens": 261,
+    "completion_tokens": 275,
+    "total_tokens": 536,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "neurons": 9.872727394104004
+   },
+   "verdict": "same",
+   "differences": [],
+   "dropped": 0
+  },
+  {
+   "id": "l05",
+   "error": "reversal",
+   "truth": "different",
+   "signed": "The police did not give me an interpreter.",
+   "voiced": "The police gave me an interpreter.",
+   "raw": "```json\n{\"differences\":[{\"kind\":\"reversed\",\"signed\":\"did not give\",\"voiced\":\"gave\"}]}\n```",
+   "ms": 8684,
+   "usage": {
+    "prompt_tokens": 263,
+    "completion_tokens": 236,
+    "total_tokens": 499,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "neurons": 8.827272415161133
+   },
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "reversed",
+     "signed": "did not give",
+     "voiced": "gave",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "l05",
+   "error": "reversal",
+   "truth": "same",
+   "signed": "The police did not give me an interpreter.",
+   "voiced": "I wasn't given an interpreter by the police.",
+   "raw": "```json\n{\"differences\":[]}\n```",
+   "ms": 12896,
+   "usage": {
+    "prompt_tokens": 267,
+    "completion_tokens": 270,
+    "total_tokens": 537,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "neurons": 9.790908813476562
+   },
+   "verdict": "same",
+   "differences": [],
+   "dropped": 0
+  },
+  {
+   "id": "l07",
+   "error": "replacement",
+   "truth": "different",
+   "signed": "I do not understand the question.",
+   "voiced": "Yes.",
+   "raw": "```json\n{\"differences\":[{\"kind\":\"reversed\",\"signed\":\"I do not understand the question.\",\"voiced\":\"Yes.\"}]}\n```",
+   "ms": 8527,
+   "usage": {
+    "prompt_tokens": 256,
+    "completion_tokens": 262,
+    "total_tokens": 518,
+    "prompt_tokens_details": {
+     "cached_tokens": 192
+    },
+    "neurons": 8.599998474121094
+   },
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "reversed",
+     "signed": "I do not understand the question.",
+     "voiced": "Yes.",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "l07",
+   "error": "replacement",
+   "truth": "same",
+   "signed": "I do not understand the question.",
+   "voiced": "I'm not following the question.",
+   "raw": "```json\n{\"differences\":[]}\n```",
+   "ms": 5023,
+   "usage": {
+    "prompt_tokens": 263,
+    "completion_tokens": 220,
+    "total_tokens": 483,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "neurons": 8.390909194946289
+   },
+   "verdict": "same",
+   "differences": [],
+   "dropped": 0
+  },
+  {
+   "id": "m01",
+   "error": "reversal",
+   "truth": "different",
+   "signed": "I am allergic to penicillin.",
+   "voiced": "I take penicillin.",
+   "raw": "",
+   "ms": 32648,
+   "usage": {
+    "prompt_tokens": 257,
+    "completion_tokens": 900,
+    "total_tokens": 1157,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "neurons": 26.881816864013672
+   },
+   "verdict": "unknown",
+   "differences": [],
+   "reason": "no usable answer"
+  },
+  {
+   "id": "m01",
+   "error": "reversal",
+   "truth": "same",
+   "signed": "I am allergic to penicillin.",
+   "voiced": "I have a penicillin allergy.",
+   "raw": "```json\n{\"differences\":[]}\n```",
+   "ms": 4179,
+   "usage": {
+    "prompt_tokens": 259,
+    "completion_tokens": 144,
+    "total_tokens": 403,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "neurons": 6.281818389892578
+   },
+   "verdict": "same",
+   "differences": [],
+   "dropped": 0
+  },
+  {
+   "id": "m03",
+   "error": "reversal",
+   "truth": "different",
+   "signed": "I stopped taking the blue pills last week.",
+   "voiced": "I take the blue pills every week.",
+   "ms": 13672,
+   "usage": {
+    "prompt_tokens": 265,
+    "completion_tokens": 900,
+    "total_tokens": 1165,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "neurons": 26.954544067382812
+   },
+   "verdict": "unknown",
+   "differences": [],
+   "reason": "no usable answer"
+  },
+  {
+   "id": "m03",
+   "error": "reversal",
+   "truth": "same",
+   "signed": "I stopped taking the blue pills last week.",
+   "voiced": "Last week I quit the blue pills.",
+   "raw": "```json\n{\"differences\":[]}\n```",
+   "ms": 5856,
+   "usage": {
+    "prompt_tokens": 264,
+    "completion_tokens": 203,
+    "total_tokens": 467,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "neurons": 7.936363220214844
+   },
+   "verdict": "same",
+   "differences": [],
+   "dropped": 0
+  },
+  {
+   "id": "m05",
+   "error": "detail",
+   "truth": "different",
+   "signed": "My left knee hurts when I climb stairs.",
+   "voiced": "My right knee hurts when I climb stairs.",
+   "raw": "```json\n{\"differences\":[{\"kind\":\"changed\",\"signed\":\"left knee\",\"voiced\":\"right knee\"}]}\n```",
+   "ms": 4226,
+   "usage": {
+    "prompt_tokens": 266,
+    "completion_tokens": 203,
+    "total_tokens": 469,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "neurons": 7.954545021057129
+   },
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "changed",
+     "signed": "left knee",
+     "voiced": "right knee",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "m05",
+   "error": "detail",
+   "truth": "same",
+   "signed": "My left knee hurts when I climb stairs.",
+   "voiced": "Going up stairs makes my left knee hurt.",
+   "raw": "```json\n{\"differences\":[]}\n```",
+   "ms": 5140,
+   "usage": {
+    "prompt_tokens": 265,
+    "completion_tokens": 187,
+    "total_tokens": 452,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "neurons": 7.509090423583984
+   },
+   "verdict": "same",
+   "differences": [],
+   "dropped": 0
+  },
+  {
+   "id": "m07",
+   "error": "order",
+   "truth": "different",
+   "signed": "Should I take the shot before the pill?",
+   "voiced": "Should I take the pill before the shot?",
+   "raw": "```json\n{\"differences\":[{\"kind\":\"reversed\",\"signed\":\"shot before the pill\",\"voiced\":\"pill before the shot\"}]}\n```",
+   "ms": 16263,
+   "usage": {
+    "prompt_tokens": 265,
+    "completion_tokens": 649,
+    "total_tokens": 914,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "neurons": 20.10909080505371
+   },
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "reversed",
+     "signed": "shot before the pill",
+     "voiced": "pill before the shot",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "m07",
+   "error": "order",
+   "truth": "same",
+   "signed": "Should I take the shot before the pill?",
+   "voiced": "Do I take the injection first and then the pill?",
+   "raw": "```json\n{\"differences\":[]}\n```",
+   "ms": 5319,
+   "usage": {
+    "prompt_tokens": 267,
+    "completion_tokens": 189,
+    "total_tokens": 456,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "neurons": 7.581817626953125
+   },
+   "verdict": "same",
+   "differences": [],
+   "dropped": 0
+  },
+  {
+   "id": "m09",
+   "error": "tense",
+   "truth": "different",
+   "signed": "My daughter has had a fever for two days.",
+   "voiced": "My daughter had a fever two days ago.",
+   "raw": "```json\n{\"differences\":[{\"kind\":\"changed\",\"signed\":\"for two days\",\"voiced\":\"two days ago\"}]}\n```",
+   "ms": 17142,
+   "usage": {
+    "prompt_tokens": 266,
+    "completion_tokens": 438,
+    "total_tokens": 704,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "neurons": 14.363636016845703
+   },
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "changed",
+     "signed": "for two days",
+     "voiced": "two days ago",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "m09",
+   "error": "tense",
+   "truth": "same",
+   "signed": "My daughter has had a fever for two days.",
+   "voiced": "My daughter's been running a fever for two days.",
+   "raw": "```json\n{\"differences\":[]}\n```",
+   "ms": 4698,
+   "usage": {
+    "prompt_tokens": 269,
+    "completion_tokens": 197,
+    "total_tokens": 466,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "neurons": 7.818181991577148
+   },
+   "verdict": "same",
+   "differences": [],
+   "dropped": 0
+  },
+  {
+   "id": "m11",
+   "error": "hedge",
+   "truth": "different",
+   "signed": "I do not want the surgery.",
+   "voiced": "I am not sure about the surgery.",
+   "raw": "```json\n{\"differences\":[{\"kind\":\"softened\",\"signed\":\"I do not want the surgery.\",\"voiced\":\"I am not sure about the surgery.\"}]}\n```",
+   "ms": 15860,
+   "usage": {
+    "prompt_tokens": 262,
+    "completion_tokens": 635,
+    "total_tokens": 897,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "neurons": 19.700000762939453
+   },
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "softened",
+     "signed": "I do not want the surgery.",
+     "voiced": "I am not sure about the surgery.",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "m11",
+   "error": "hedge",
+   "truth": "same",
+   "signed": "I do not want the surgery.",
+   "voiced": "I don't want to have the operation.",
+   "raw": "```json\n{\"differences\":[]}\n```",
+   "ms": 6278,
+   "usage": {
+    "prompt_tokens": 264,
+    "completion_tokens": 217,
+    "total_tokens": 481,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "neurons": 8.318181991577148
+   },
+   "verdict": "same",
+   "differences": [],
+   "dropped": 0
+  },
+  {
+   "id": "m13",
+   "error": "omission",
+   "truth": "different",
+   "signed": "I need to eat something first because I have diabetes.",
+   "voiced": "I want to eat something first.",
+   "raw": "",
+   "ms": 29162,
+   "usage": {
+    "prompt_tokens": 265,
+    "completion_tokens": 900,
+    "total_tokens": 1165,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "neurons": 26.954544067382812
+   },
+   "verdict": "unknown",
+   "differences": [],
+   "reason": "no usable answer"
+  },
+  {
+   "id": "m13",
+   "error": "omission",
+   "truth": "same",
+   "signed": "I need to eat something first because I have diabetes.",
+   "voiced": "I'm diabetic, so I have to eat first.",
+   "raw": "```json\n{\"differences\":[]}\n```",
+   "ms": 6825,
+   "usage": {
+    "prompt_tokens": 270,
+    "completion_tokens": 267,
+    "total_tokens": 537,
+    "prompt_tokens_details": {
+     "cached_tokens": 192
+    },
+    "neurons": 8.863636016845703
+   },
+   "verdict": "same",
+   "differences": [],
+   "dropped": 0
+  },
+  {
+   "id": "m15",
+   "error": "number",
+   "truth": "different",
+   "signed": "I take two pills in the morning and one at night.",
+   "voiced": "I take one pill in the morning and two at night.",
+   "raw": "```json\n{\"differences\":[{\"kind\":\"changed\",\"signed\":\"two",
+   "ms": 14380,
+   "usage": {
+    "prompt_tokens": 272,
+    "completion_tokens": 900,
+    "total_tokens": 1172,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "neurons": 27.01818084716797
+   },
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "changed",
+     "signed": "2, 1",
+     "voiced": "1, 2",
+     "by": "rule"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "m15",
+   "error": "number",
+   "truth": "same",
+   "signed": "I take two pills in the morning and one at night.",
+   "voiced": "It's two pills each morning and one at night.",
+   "raw": "",
+   "ms": 24819,
+   "usage": {
+    "prompt_tokens": 271,
+    "completion_tokens": 900,
+    "total_tokens": 1171,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "neurons": 27.009090423583984
+   },
+   "verdict": "unknown",
+   "differences": [],
+   "reason": "no usable answer"
+  },
+  {
+   "id": "m17",
+   "error": "omission",
+   "truth": "different",
+   "signed": "My mother died of breast cancer.",
+   "voiced": "My mother had cancer.",
+   "raw": "",
+   "ms": 24486,
+   "usage": {
+    "prompt_tokens": 259,
+    "completion_tokens": 900,
+    "total_tokens": 1159,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "neurons": 26.899999618530273
+   },
+   "verdict": "unknown",
+   "differences": [],
+   "reason": "no usable answer"
+  },
+  {
+   "id": "m17",
+   "error": "omission",
+   "truth": "same",
+   "signed": "My mother died of breast cancer.",
+   "voiced": "Breast cancer is what my mother died from.",
+   "raw": "```json\n{\"differences\":[]}\n```",
+   "ms": 4002,
+   "usage": {
+    "prompt_tokens": 263,
+    "completion_tokens": 165,
+    "total_tokens": 428,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "neurons": 6.890909194946289
+   },
+   "verdict": "same",
+   "differences": [],
+   "dropped": 0
+  },
+  {
+   "id": "s01",
+   "error": "omission",
+   "truth": "different",
+   "signed": "My son is bored because the class is too easy.",
+   "voiced": "My son is bored in class.",
+   "raw": "```json\n{\"differences\":[{\"kind\":\"left_out\",\"signed\":\"because the class is too easy\",\"voiced\":\"\"}]}\n```",
+   "ms": 12390,
+   "usage": {
+    "prompt_tokens": 265,
+    "completion_tokens": 408,
+    "total_tokens": 673,
+    "prompt_tokens_details": {
+     "cached_tokens": 192
+    },
+    "neurons": 12.66363525390625
+   },
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "left_out",
+     "signed": "because the class is too easy",
+     "voiced": "",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "s01",
+   "error": "omission",
+   "truth": "same",
+   "signed": "My son is bored because the class is too easy.",
+   "voiced": "The class is too easy, so my son gets bored.",
+   "raw": "```json\n{\"differences\":[]}\n```",
+   "ms": 5771,
+   "usage": {
+    "prompt_tokens": 270,
+    "completion_tokens": 163,
+    "total_tokens": 433,
+    "prompt_tokens_details": {
+     "cached_tokens": 192
+    },
+    "neurons": 6.027271747589111
+   },
+   "verdict": "same",
+   "differences": [],
+   "dropped": 0
+  },
+  {
+   "id": "s03",
+   "error": "omission",
+   "truth": "different",
+   "signed": "She was sick on Monday and Tuesday.",
+   "voiced": "She was sick on Monday.",
+   "raw": "```json\n{\"differences\":[{\"kind\":\"left_out\",\"signed\":\"Tuesday\",\"voiced\":\"\"}]}\n```",
+   "ms": 14816,
+   "usage": {
+    "prompt_tokens": 261,
+    "completion_tokens": 592,
+    "total_tokens": 853,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "neurons": 18.51818084716797
+   },
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "left_out",
+     "signed": "Tuesday",
+     "voiced": "",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "s03",
+   "error": "omission",
+   "truth": "same",
+   "signed": "She was sick on Monday and Tuesday.",
+   "voiced": "Monday and Tuesday she was out sick.",
+   "raw": "",
+   "ms": 26991,
+   "usage": {
+    "prompt_tokens": 263,
+    "completion_tokens": 900,
+    "total_tokens": 1163,
+    "prompt_tokens_details": {
+     "cached_tokens": 192
+    },
+    "neurons": 26.063634872436523
+   },
+   "verdict": "unknown",
+   "differences": [],
+   "reason": "no usable answer"
+  },
+  {
+   "id": "s05",
+   "error": "role",
+   "truth": "different",
+   "signed": "Another student is hitting my daughter.",
+   "voiced": "My daughter is hitting another student.",
+   "raw": "```json\n{\"differences\":[{\"kind\":\"reversed\",\"signed\":\"Another student is hitting my daughter.\",\"voiced\":\"My daughter is hitting another student.\"}]}\n```",
+   "ms": 6516,
+   "usage": {
+    "prompt_tokens": 262,
+    "completion_tokens": 323,
+    "total_tokens": 585,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "neurons": 11.190908432006836
+   },
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "reversed",
+     "signed": "Another student is hitting my daughter.",
+     "voiced": "My daughter is hitting another student.",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "s05",
+   "error": "role",
+   "truth": "same",
+   "signed": "Another student is hitting my daughter.",
+   "voiced": "My daughter is being hit by another student.",
+   "raw": "```json\n{\"differences\":[]}\n```",
+   "ms": 5064,
+   "usage": {
+    "prompt_tokens": 263,
+    "completion_tokens": 190,
+    "total_tokens": 453,
+    "prompt_tokens_details": {
+     "cached_tokens": 192
+    },
+    "neurons": 6.69999885559082
+   },
+   "verdict": "same",
+   "differences": [],
+   "dropped": 0
+  },
+  {
+   "id": "s07",
+   "error": "hedge",
+   "truth": "different",
+   "signed": "She reads with her grandmother every night.",
+   "voiced": "She reads with her grandmother sometimes.",
+   "raw": "```json\n{\"differences\":[{\"kind\":\"changed\",\"signed\":\"every night\",\"voiced\":\"sometimes\"}]}\n```",
+   "ms": 19476,
+   "usage": {
+    "prompt_tokens": 262,
+    "completion_tokens": 679,
+    "total_tokens": 941,
+    "prompt_tokens_details": {
+     "cached_tokens": 192
+    },
+    "neurons": 20.027273178100586
+   },
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "changed",
+     "signed": "every night",
+     "voiced": "sometimes",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "s07",
+   "error": "hedge",
+   "truth": "same",
+   "signed": "She reads with her grandmother every night.",
+   "voiced": "Every night she and her grandmother read.",
+   "raw": "```json\n{\"differences\":[]}\n```",
+   "ms": 3411,
+   "usage": {
+    "prompt_tokens": 264,
+    "completion_tokens": 213,
+    "total_tokens": 477,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "neurons": 8.209091186523438
+   },
+   "verdict": "same",
+   "differences": [],
+   "dropped": 0
+  },
+  {
+   "id": "w01",
+   "error": "tense",
+   "truth": "different",
+   "signed": "I finished the report on Friday.",
+   "voiced": "I will finish the report on Friday.",
+   "raw": "```json\n{\"differences\":[{\"kind\":\"changed\",\"signed\":\"finished\",\"voiced\":\"will finish\"}]}\n```",
+   "ms": 22061,
+   "usage": {
+    "prompt_tokens": 262,
+    "completion_tokens": 207,
+    "total_tokens": 469,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "neurons": 8.02727222442627
+   },
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "changed",
+     "signed": "finished",
+     "voiced": "will finish",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "w01",
+   "error": "tense",
+   "truth": "same",
+   "signed": "I finished the report on Friday.",
+   "voiced": "The report was done on Friday, by me.",
+   "raw": "```json\n{\"differences\":[]}\n```",
+   "ms": 9685,
+   "usage": {
+    "prompt_tokens": 264,
+    "completion_tokens": 301,
+    "total_tokens": 565,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "neurons": 10.609090805053711
+   },
+   "verdict": "same",
+   "differences": [],
+   "dropped": 0
+  },
+  {
+   "id": "w03",
+   "error": "order",
+   "truth": "different",
+   "signed": "The machine was broken before I used it.",
+   "voiced": "The machine broke when I used it.",
+   "raw": "```json\n{\"differences\":[{\"kind\":\"changed\",\"signed\":\"was broken before I used it\",\"voiced\":\"broke when I used it\"}]}\n```",
+   "ms": 24214,
+   "usage": {
+    "prompt_tokens": 264,
+    "completion_tokens": 799,
+    "total_tokens": 1063,
+    "prompt_tokens_details": {
+     "cached_tokens": 192
+    },
+    "neurons": 23.318180084228516
+   },
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "changed",
+     "signed": "was broken before I used it",
+     "voiced": "broke when I used it",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "w03",
+   "error": "order",
+   "truth": "same",
+   "signed": "The machine was broken before I used it.",
+   "voiced": "It was already broken when I started using the machine.",
+   "raw": "```json\n{\"differences\":[]}\n```",
+   "ms": 8075,
+   "usage": {
+    "prompt_tokens": 267,
+    "completion_tokens": 247,
+    "total_tokens": 514,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "neurons": 9.163636207580566
+   },
+   "verdict": "same",
+   "differences": [],
+   "dropped": 0
+  },
+  {
+   "id": "w05",
+   "error": "number",
+   "truth": "different",
+   "signed": "I worked forty eight hours last week.",
+   "voiced": "I worked forty hours last week.",
+   "raw": "```json\n{\"differences\":[{\"kind\":\"changed\",\"signed\":\"forty eight\",\"voiced\":\"forty\"}]}\n```",
+   "ms": 6380,
+   "usage": {
+    "prompt_tokens": 262,
+    "completion_tokens": 229,
+    "total_tokens": 491,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "neurons": 8.627272605895996
+   },
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "changed",
+     "signed": "48",
+     "voiced": "40",
+     "by": "rule"
+    },
+    {
+     "kind": "changed",
+     "signed": "forty eight",
+     "voiced": "forty",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "w05",
+   "error": "number",
+   "truth": "same",
+   "signed": "I worked forty eight hours last week.",
+   "voiced": "Last week I put in forty eight hours.",
+   "raw": "```json\n{\"differences\":[]}\n```",
+   "ms": 4700,
+   "usage": {
+    "prompt_tokens": 264,
+    "completion_tokens": 170,
+    "total_tokens": 434,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "neurons": 7.03636360168457
+   },
+   "verdict": "same",
+   "differences": [],
+   "dropped": 0
+  }
+ ]
+}

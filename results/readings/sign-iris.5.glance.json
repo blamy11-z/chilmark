@@ -1,0 +1,178 @@
+{
+ "l01": {
+  "said": "I was not driving the car.",
+  "read": "I'm not driving that car.",
+  "ms": 31873,
+  "usage": {
+   "input_seconds": 1.7
+  }
+ },
+ "l02": {
+  "said": "My brother was driving and I was in the back seat.",
+  "read": "My brother is driving, and I'm in the back seat.",
+  "ms": 46531,
+  "usage": {
+   "input_seconds": 2.6
+  }
+ },
+ "l03": {
+  "said": "I saw him clearly.",
+  "read": "I saw him clearly.",
+  "ms": 19007,
+  "usage": {
+   "input_seconds": 1.4
+  }
+ },
+ "l04": {
+  "said": "I did not sign that paper.",
+  "read": "I didn't visit that paper.",
+  "ms": 29132,
+  "usage": {
+   "input_seconds": 2.167
+  }
+ },
+ "m01": {
+  "said": "I am allergic to penicillin.",
+  "read": "I'm allergic to penicillin.",
+  "ms": 34143,
+  "usage": {
+   "input_seconds": 2.333
+  }
+ },
+ "m02": {
+  "said": "The pain started three days ago.",
+  "read": "The pain started three days ago.",
+  "ms": 30758,
+  "usage": {
+   "input_seconds": 1.967
+  }
+ },
+ "m03": {
+  "said": "I stopped taking the blue pills last week.",
+  "read": "I came up with a blue saying last week.",
+  "ms": 41360,
+  "usage": {
+   "input_seconds": 2.6
+  }
+ },
+ "m04": {
+  "said": "I can feel the pain but I want to continue.",
+  "read": "I can feel the pain, but I'm going to continue.",
+  "ms": 46285,
+  "usage": {
+   "input_seconds": 2.7
+  }
+ },
+ "m05": {
+  "said": "My left knee hurts when I climb stairs.",
+  "read": "My knee hurts when I climb the stairs.",
+  "ms": 42616,
+  "usage": {
+   "input_seconds": 3.3
+  }
+ },
+ "m06": {
+  "said": "I had surgery on my heart two years ago.",
+  "read": "I had heart surgery two years ago.",
+  "ms": 68773,
+  "usage": {
+   "input_seconds": 2.7
+  }
+ },
+ "m07": {
+  "said": "Should I take the shot before the pill?",
+  "read": "Should I take the scholarship before that?",
+  "ms": 99238,
+  "usage": {
+   "input_seconds": 2.633
+  }
+ },
+ "m08": {
+  "said": "I do not smoke and I do not drink.",
+  "read": "I don't smoke and I don't drink.",
+  "ms": 33750,
+  "usage": {
+   "input_seconds": 2.067
+  }
+ },
+ "m09": {
+  "said": "My daughter has had a fever for two days.",
+  "read": "My daughter has a father for two days.",
+  "ms": 55644,
+  "usage": {
+   "input_seconds": 2.3
+  }
+ },
+ "m10": {
+  "said": "I am pregnant, about ten weeks.",
+  "read": "I've been pregnant for ten weeks.",
+  "ms": 93858,
+  "usage": {
+   "input_seconds": 2
+  }
+ },
+ "m11": {
+  "said": "I do not want the surgery.",
+  "read": "I haven't finished the surgery yet.",
+  "ms": 30035,
+  "usage": {
+   "input_seconds": 1.3
+  }
+ },
+ "m12": {
+  "said": "The medicine makes me dizzy.",
+  "read": "The medicine made me dizzy.",
+  "ms": 83479,
+  "usage": {
+   "input_seconds": 1.767
+  }
+ },
+ "m13": {
+  "said": "I need to eat something first because I have diabetes.",
+  "read": "I need to eat something first because I have diabetes.",
+  "ms": 97291,
+  "usage": {
+   "input_seconds": 2.9
+  }
+ },
+ "m14": {
+  "said": "I fell in the kitchen and hit my head.",
+  "read": "I fell in the kitchen and hit my head.",
+  "ms": 82742,
+  "usage": {
+   "input_seconds": 2.833
+  }
+ },
+ "m15": {
+  "said": "I take two pills in the morning and one at night.",
+  "read": "I take two pills in the morning and one at night.",
+  "ms": 95866,
+  "usage": {
+   "input_seconds": 3.3
+  }
+ },
+ "m16": {
+  "said": "Nobody explained the risk to me.",
+  "read": "No one explained the risks to me.",
+  "ms": 48059,
+  "usage": {
+   "input_seconds": 1.733
+  }
+ },
+ "m17": {
+  "said": "My mother died of breast cancer.",
+  "read": "My mother died of breast cancer.",
+  "ms": 27013,
+  "usage": {
+   "input_seconds": 2.5
+  }
+ },
+ "m18": {
+  "said": "I cannot breathe well when I lie down.",
+  "read": "I can't breathe well when I cook.",
+  "ms": 39670,
+  "usage": {
+   "input_seconds": 2.7
+  }
+ }
+}

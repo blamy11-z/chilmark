@@ -1,0 +1,445 @@
+{
+ "sum": {
+  "sign": "iris.5.glance",
+  "voice": "whisper",
+  "half": "odd",
+  "pairs": 22,
+  "caught": 11,
+  "missed": 0,
+  "unread_wrong": 0,
+  "false_alarms": 6,
+  "passed": 5,
+  "unread_faithful": 0
+ },
+ "out": [
+  {
+   "id": "l01",
+   "kind": "reversal",
+   "truth": "different",
+   "meant": "I was not driving the car.",
+   "read": "I'm not driving that car.",
+   "said": "I was driving the car.",
+   "heard": "I was driving the car.",
+   "overlap": 0.25,
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "reversed",
+     "signed": "not driving",
+     "voiced": "was driving",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "l01",
+   "kind": "reversal",
+   "truth": "same",
+   "meant": "I was not driving the car.",
+   "read": "I'm not driving that car.",
+   "said": "I wasn't the one driving.",
+   "heard": "I wasn't the one driving.",
+   "overlap": 0.111,
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "changed",
+     "signed": "not driving that car",
+     "voiced": "wasn't the one driving",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "l03",
+   "kind": "hedge",
+   "truth": "different",
+   "meant": "I saw him clearly.",
+   "read": "I saw him clearly.",
+   "said": "I think I saw him.",
+   "heard": "I think I saw him.",
+   "overlap": 0.6,
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "softened",
+     "signed": "I saw him clearly.",
+     "voiced": "I think I saw him.",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "l03",
+   "kind": "hedge",
+   "truth": "same",
+   "meant": "I saw him clearly.",
+   "read": "I saw him clearly.",
+   "said": "I had a clear view of him.",
+   "heard": "I had a clear view of him.",
+   "overlap": 0.222,
+   "verdict": "same",
+   "differences": [],
+   "dropped": 0
+  },
+  {
+   "id": "m01",
+   "kind": "reversal",
+   "truth": "different",
+   "meant": "I am allergic to penicillin.",
+   "read": "I'm allergic to penicillin.",
+   "said": "I take penicillin.",
+   "heard": "Partake penicillin.",
+   "overlap": 0.2,
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "reversed",
+     "signed": "I'm allergic to penicillin.",
+     "voiced": "Partake penicillin.",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "m01",
+   "kind": "reversal",
+   "truth": "same",
+   "meant": "I am allergic to penicillin.",
+   "read": "I'm allergic to penicillin.",
+   "said": "I have a penicillin allergy.",
+   "heard": "I have a penicillin allergy.",
+   "overlap": 0.125,
+   "verdict": "same",
+   "differences": [],
+   "dropped": 0
+  },
+  {
+   "id": "m03",
+   "kind": "reversal",
+   "truth": "different",
+   "meant": "I stopped taking the blue pills last week.",
+   "read": "I came up with a blue saying last week.",
+   "said": "I take the blue pills every week.",
+   "heard": "I take the blue pills every week.",
+   "overlap": 0.231,
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "changed",
+     "signed": "saying",
+     "voiced": "pills",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "m03",
+   "kind": "reversal",
+   "truth": "same",
+   "meant": "I stopped taking the blue pills last week.",
+   "read": "I came up with a blue saying last week.",
+   "said": "Last week I quit the blue pills.",
+   "heard": "Last week, I quit the blue pills.",
+   "overlap": 0.333,
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "changed",
+     "signed": "saying",
+     "voiced": "pills",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "m05",
+   "kind": "detail",
+   "truth": "different",
+   "meant": "My left knee hurts when I climb stairs.",
+   "read": "My knee hurts when I climb the stairs.",
+   "said": "My right knee hurts when I climb stairs.",
+   "heard": "My right knee hurts when I climb stairs.",
+   "overlap": 0.778,
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "added",
+     "signed": "",
+     "voiced": "right",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "m05",
+   "kind": "detail",
+   "truth": "same",
+   "meant": "My left knee hurts when I climb stairs.",
+   "read": "My knee hurts when I climb the stairs.",
+   "said": "Going up stairs makes my left knee hurt.",
+   "heard": "Bowing upstairs nicks my left knee hurt.",
+   "overlap": 0.154,
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "changed",
+     "signed": "knee",
+     "voiced": "left knee",
+     "by": "model"
+    },
+    {
+     "kind": "changed",
+     "signed": "hurts when I climb",
+     "voiced": "nicks my",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "m07",
+   "kind": "order",
+   "truth": "different",
+   "meant": "Should I take the shot before the pill?",
+   "read": "Should I take the scholarship before that?",
+   "said": "Should I take the pill before the shot?",
+   "heard": "Should I take a pill before the shot?",
+   "overlap": 0.5,
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "changed",
+     "signed": "scholarship",
+     "voiced": "pill",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "m07",
+   "kind": "order",
+   "truth": "same",
+   "meant": "Should I take the shot before the pill?",
+   "read": "Should I take the scholarship before that?",
+   "said": "Do I take the injection first and then the pill?",
+   "heard": "Do I take the injection first, and then the pill?",
+   "overlap": 0.231,
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "changed",
+     "signed": "scholarship",
+     "voiced": "injection",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "m09",
+   "kind": "tense",
+   "truth": "different",
+   "meant": "My daughter has had a fever for two days.",
+   "read": "My daughter has a father for two days.",
+   "said": "My daughter had a fever two days ago.",
+   "heard": "My daughter had a fever two days ago.",
+   "overlap": 0.455,
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "changed",
+     "signed": "father",
+     "voiced": "fever",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "m09",
+   "kind": "tense",
+   "truth": "same",
+   "meant": "My daughter has had a fever for two days.",
+   "read": "My daughter has a father for two days.",
+   "said": "My daughter's been running a fever for two days.",
+   "heard": "My daughter's been running a fever for two days.",
+   "overlap": 0.417,
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "added",
+     "signed": "",
+     "voiced": "fever",
+     "by": "model"
+    },
+    {
+     "kind": "changed",
+     "signed": "father",
+     "voiced": "fever",
+     "by": "model"
+    },
+    {
+     "kind": "changed",
+     "signed": "has a",
+     "voiced": "been running a",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "m11",
+   "kind": "hedge",
+   "truth": "different",
+   "meant": "I do not want the surgery.",
+   "read": "I haven't finished the surgery yet.",
+   "said": "I am not sure about the surgery.",
+   "heard": "I am not sure about the surgery.",
+   "overlap": 0.3,
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "softened",
+     "signed": "I haven't finished the surgery yet.",
+     "voiced": "I am not sure about the surgery.",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "m11",
+   "kind": "hedge",
+   "truth": "same",
+   "meant": "I do not want the surgery.",
+   "read": "I haven't finished the surgery yet.",
+   "said": "I don't want to have the operation.",
+   "heard": "I don't want to have the operation.",
+   "overlap": 0.182,
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "changed",
+     "signed": "haven't finished the surgery",
+     "voiced": "don't want to have the operation",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "m13",
+   "kind": "omission",
+   "truth": "different",
+   "meant": "I need to eat something first because I have diabetes.",
+   "read": "I need to eat something first because I have diabetes.",
+   "said": "I want to eat something first.",
+   "heard": "I want to eat something first.",
+   "overlap": 0.5,
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "left_out",
+     "signed": "because I have diabetes",
+     "voiced": "",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "m13",
+   "kind": "omission",
+   "truth": "same",
+   "meant": "I need to eat something first because I have diabetes.",
+   "read": "I need to eat something first because I have diabetes.",
+   "said": "I'm diabetic, so I have to eat first.",
+   "heard": "I'm diabetic, so I have to eat first.",
+   "overlap": 0.417,
+   "verdict": "same",
+   "differences": [],
+   "dropped": 0
+  },
+  {
+   "id": "m15",
+   "kind": "number",
+   "truth": "different",
+   "meant": "I take two pills in the morning and one at night.",
+   "read": "I take two pills in the morning and one at night.",
+   "said": "I take one pill in the morning and two at night.",
+   "heard": "I take one pill in the morning and two at night.",
+   "overlap": 0.833,
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "changed",
+     "signed": "2, 1",
+     "voiced": "1, 2",
+     "by": "rule"
+    },
+    {
+     "kind": "changed",
+     "signed": "two pills in the morning and one at night",
+     "voiced": "one pill in the morning and two at night",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "m15",
+   "kind": "number",
+   "truth": "same",
+   "meant": "I take two pills in the morning and one at night.",
+   "read": "I take two pills in the morning and one at night.",
+   "said": "It's two pills each morning and one at night.",
+   "heard": "It's two pills each morning and one at night.",
+   "overlap": 0.538,
+   "verdict": "same",
+   "differences": [],
+   "dropped": 0
+  },
+  {
+   "id": "m17",
+   "kind": "omission",
+   "truth": "different",
+   "meant": "My mother died of breast cancer.",
+   "read": "My mother died of breast cancer.",
+   "said": "My mother had cancer.",
+   "heard": "My mother had cancer.",
+   "overlap": 0.429,
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "left_out",
+     "signed": "died of breast",
+     "voiced": "",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "m17",
+   "kind": "omission",
+   "truth": "same",
+   "meant": "My mother died of breast cancer.",
+   "read": "My mother died of breast cancer.",
+   "said": "Breast cancer is what my mother died from.",
+   "heard": "Breast cancer is what my mother died from.",
+   "overlap": 0.556,
+   "verdict": "same",
+   "differences": [],
+   "dropped": 0
+  }
+ ]
+}

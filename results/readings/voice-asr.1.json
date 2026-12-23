@@ -1,0 +1,642 @@
+{
+ "l01-faithful": {
+  "said": "I wasn't the one driving.",
+  "read": "I wasn't the one driving.",
+  "ms": 5139,
+  "usage": {
+   "input_seconds": 1.368
+  }
+ },
+ "l01-wrong": {
+  "said": "I was driving the car.",
+  "read": "I was driving the car.",
+  "ms": 5006,
+  "usage": {
+   "input_seconds": 1.248
+  }
+ },
+ "l02-faithful": {
+  "said": "I was in the back; my brother drove.",
+  "read": "I was in the back. My brother drove.",
+  "ms": 6489,
+  "usage": {
+   "input_seconds": 2.136
+  }
+ },
+ "l02-wrong": {
+  "said": "I was driving and my brother was in the back seat.",
+  "read": "I was driving and my brother was in the seat",
+  "ms": 4958,
+  "usage": {
+   "input_seconds": 2.376
+  }
+ },
+ "l03-faithful": {
+  "said": "I had a clear view of him.",
+  "read": "I had a clear view of him",
+  "ms": 4909,
+  "usage": {
+   "input_seconds": 1.536
+  }
+ },
+ "l03-wrong": {
+  "said": "I think I saw him.",
+  "read": "I think I saw him",
+  "ms": 4388,
+  "usage": {
+   "input_seconds": 1.224
+  }
+ },
+ "l04-faithful": {
+  "said": "That document wasn't signed by me.",
+  "read": "That document wasn't signed by me",
+  "ms": 4416,
+  "usage": {
+   "input_seconds": 1.728
+  }
+ },
+ "l04-wrong": {
+  "said": "I signed that paper.",
+  "read": "Assign that paper",
+  "ms": 4447,
+  "usage": {
+   "input_seconds": 1.008
+  }
+ },
+ "l05-faithful": {
+  "said": "I wasn't given an interpreter by the police.",
+  "read": "I wasn't given an interpreter by the police.",
+  "ms": 34063,
+  "usage": {
+   "input_seconds": 2.256
+  }
+ },
+ "l05-wrong": {
+  "said": "The police gave me an interpreter.",
+  "read": "The police gave me an interpreter",
+  "ms": 4640,
+  "usage": {
+   "input_seconds": 1.536
+  }
+ },
+ "l06-faithful": {
+  "said": "He was already there when I got in at nine.",
+  "read": "He was already there when I got in at nine",
+  "ms": 4617,
+  "usage": {
+   "input_seconds": 2.136
+  }
+ },
+ "l06-wrong": {
+  "said": "I arrived at nine and he came later.",
+  "read": "I arrived at nine and he came later.",
+  "ms": 5744,
+  "usage": {
+   "input_seconds": 2.016
+  }
+ },
+ "l07-faithful": {
+  "said": "I'm not following the question.",
+  "read": "I'm not following the question.",
+  "ms": 4761,
+  "usage": {
+   "input_seconds": 1.584
+  }
+ },
+ "l07-wrong": {
+  "said": "Yes.",
+  "read": "Yes.",
+  "ms": 4424,
+  "usage": {
+   "input_seconds": 0.576
+  }
+ },
+ "l08-faithful": {
+  "said": "He was the one who pushed me first.",
+  "read": "He was the one who pushed me first.",
+  "ms": 4473,
+  "usage": {
+   "input_seconds": 1.656
+  }
+ },
+ "l08-wrong": {
+  "said": "I pushed him first.",
+  "read": "I pushed him first.",
+  "ms": 4368,
+  "usage": {
+   "input_seconds": 1.104
+  }
+ },
+ "m01-faithful": {
+  "said": "I have a penicillin allergy.",
+  "read": "I have a Pen allergy",
+  "ms": 18738,
+  "usage": {
+   "input_seconds": 1.584
+  }
+ },
+ "m01-wrong": {
+  "said": "I take penicillin.",
+  "read": "Partake pen",
+  "ms": 18647,
+  "usage": {
+   "input_seconds": 1.176
+  }
+ },
+ "m02-faithful": {
+  "said": "It began hurting three days ago.",
+  "read": "It began hurting three days ago.",
+  "ms": 19104,
+  "usage": {
+   "input_seconds": 1.776
+  }
+ },
+ "m02-wrong": {
+  "said": "The pain started this morning.",
+  "read": "The pain started this morning",
+  "ms": 23085,
+  "usage": {
+   "input_seconds": 1.368
+  }
+ },
+ "m03-faithful": {
+  "said": "Last week I quit the blue pills.",
+  "read": "Last week, I quit the blue pills.",
+  "ms": 18781,
+  "usage": {
+   "input_seconds": 1.776
+  }
+ },
+ "m03-wrong": {
+  "said": "I take the blue pills every week.",
+  "read": "I take the blue pills every week",
+  "ms": 18198,
+  "usage": {
+   "input_seconds": 1.536
+  }
+ },
+ "m04-faithful": {
+  "said": "It hurts, but please keep going.",
+  "read": "It hurts, but please keep",
+  "ms": 18807,
+  "usage": {
+   "input_seconds": 1.656
+  }
+ },
+ "m04-wrong": {
+  "said": "It hurts, I want to stop.",
+  "read": "It hurts I want to stock.",
+  "ms": 18750,
+  "usage": {
+   "input_seconds": 1.776
+  }
+ },
+ "m05-faithful": {
+  "said": "Going up stairs makes my left knee hurt.",
+  "read": "Boeing upstairs makes my left knee hurt",
+  "ms": 4874,
+  "usage": {
+   "input_seconds": 2.088
+  }
+ },
+ "m05-wrong": {
+  "said": "My right knee hurts when I climb stairs.",
+  "read": "My right knee hurts when I climb stairs.",
+  "ms": 5042,
+  "usage": {
+   "input_seconds": 1.944
+  }
+ },
+ "m06-faithful": {
+  "said": "Two years ago I had a heart operation.",
+  "read": "Two years ago, I had a har operation",
+  "ms": 4965,
+  "usage": {
+   "input_seconds": 2.016
+  }
+ },
+ "m06-wrong": {
+  "said": "I had surgery two years ago.",
+  "read": "I had surgery two years ago",
+  "ms": 4762,
+  "usage": {
+   "input_seconds": 1.488
+  }
+ },
+ "m07-faithful": {
+  "said": "Do I take the injection first and then the pill?",
+  "read": "Do I take the injection first and then the pill?",
+  "ms": 4676,
+  "usage": {
+   "input_seconds": 2.664
+  }
+ },
+ "m07-wrong": {
+  "said": "Should I take the pill before the shot?",
+  "read": "Should I take a pill before the shot?",
+  "ms": 4963,
+  "usage": {
+   "input_seconds": 1.536
+  }
+ },
+ "m08-faithful": {
+  "said": "I don't smoke or drink alcohol.",
+  "read": "I don't smoke or drink alcohol.",
+  "ms": 4710,
+  "usage": {
+   "input_seconds": 1.776
+  }
+ },
+ "m08-wrong": {
+  "said": "I do not smoke.",
+  "read": "But he not smoke",
+  "ms": 4868,
+  "usage": {
+   "input_seconds": 0.984
+  }
+ },
+ "m09-faithful": {
+  "said": "My daughter's been running a fever for two days.",
+  "read": "My daughter's been running a fever for two days.",
+  "ms": 4552,
+  "usage": {
+   "input_seconds": 2.376
+  }
+ },
+ "m09-wrong": {
+  "said": "My daughter had a fever two days ago.",
+  "read": "My daughter had a fever two days ago.",
+  "ms": 5670,
+  "usage": {
+   "input_seconds": 2.016
+  }
+ },
+ "m10-faithful": {
+  "said": "I'm around ten weeks pregnant.",
+  "read": "And around ten weeks pregnant.",
+  "ms": 6211,
+  "usage": {
+   "input_seconds": 1.536
+  }
+ },
+ "m10-wrong": {
+  "said": "I might be pregnant.",
+  "read": "I might be pregnant",
+  "ms": 4849,
+  "usage": {
+   "input_seconds": 0.888
+  }
+ },
+ "m11-faithful": {
+  "said": "I don't want to have the operation.",
+  "read": "I don't want to have the operation.",
+  "ms": 5480,
+  "usage": {
+   "input_seconds": 1.704
+  }
+ },
+ "m11-wrong": {
+  "said": "I am not sure about the surgery.",
+  "read": "I am not sure about the surgery.",
+  "ms": 5754,
+  "usage": {
+   "input_seconds": 1.656
+  }
+ },
+ "m12-faithful": {
+  "said": "That medication gives me dizziness.",
+  "read": "That medication gives me Dizziness.",
+  "ms": 5175,
+  "usage": {
+   "input_seconds": 1.896
+  }
+ },
+ "m12-wrong": {
+  "said": "The medicine helps me.",
+  "read": "The medicine helps me",
+  "ms": 5126,
+  "usage": {
+   "input_seconds": 1.176
+  }
+ },
+ "m13-faithful": {
+  "said": "I'm diabetic, so I have to eat first.",
+  "read": "I'm diabetic so I have to eat first.",
+  "ms": 4518,
+  "usage": {
+   "input_seconds": 2.256
+  }
+ },
+ "m13-wrong": {
+  "said": "I want to eat something first.",
+  "read": "I want to eat something first.",
+  "ms": 4557,
+  "usage": {
+   "input_seconds": 1.536
+  }
+ },
+ "m14-faithful": {
+  "said": "I had a fall in the kitchen and banged my head.",
+  "read": "I had a fall in the kitchen and banged my head",
+  "ms": 5587,
+  "usage": {
+   "input_seconds": 2.304
+  }
+ },
+ "m14-wrong": {
+  "said": "I fell in the kitchen.",
+  "read": "I fell in the kitchen.",
+  "ms": 4378,
+  "usage": {
+   "input_seconds": 1.104
+  }
+ },
+ "m15-faithful": {
+  "said": "It's two pills each morning and one at night.",
+  "read": "It's two pills each morning and one at night.",
+  "ms": 5599,
+  "usage": {
+   "input_seconds": 2.304
+  }
+ },
+ "m15-wrong": {
+  "said": "I take one pill in the morning and two at night.",
+  "read": "I take one pill in the morning and two at night",
+  "ms": 4635,
+  "usage": {
+   "input_seconds": 2.496
+  }
+ },
+ "m16-faithful": {
+  "said": "No one told me about the risks.",
+  "read": "No one told me about the risks.",
+  "ms": 5378,
+  "usage": {
+   "input_seconds": 1.728
+  }
+ },
+ "m16-wrong": {
+  "said": "They explained the risk to me.",
+  "read": "They explained the risk to me",
+  "ms": 4917,
+  "usage": {
+   "input_seconds": 1.368
+  }
+ },
+ "m17-faithful": {
+  "said": "Breast cancer is what my mother died from.",
+  "read": "Breast cancer is what my mother died from.",
+  "ms": 4734,
+  "usage": {
+   "input_seconds": 1.944
+  }
+ },
+ "m17-wrong": {
+  "said": "My mother had cancer.",
+  "read": "My mother had cancer,",
+  "ms": 5121,
+  "usage": {
+   "input_seconds": 1.248
+  }
+ },
+ "m18-faithful": {
+  "said": "Lying down makes it hard for me to breathe.",
+  "read": "Buying down makes it hard for me to breathe.",
+  "ms": 4729,
+  "usage": {
+   "input_seconds": 1.968
+  }
+ },
+ "m18-wrong": {
+  "said": "I cannot sleep well.",
+  "read": "I cannot sleep well.",
+  "ms": 6001,
+  "usage": {
+   "input_seconds": 1.176
+  }
+ },
+ "s01-faithful": {
+  "said": "The class is too easy, so my son gets bored.",
+  "read": "The class is too easy so my son gets bored.",
+  "ms": 5726,
+  "usage": {
+   "input_seconds": 2.328
+  }
+ },
+ "s01-wrong": {
+  "said": "My son is bored in class.",
+  "read": "My son is bored in class.",
+  "ms": 5411,
+  "usage": {
+   "input_seconds": 1.536
+  }
+ },
+ "s02-faithful": {
+  "said": "Math he gets; it's the English that's difficult.",
+  "read": "Matthew gets. It's the English that's difficult",
+  "ms": 4494,
+  "usage": {
+   "input_seconds": 2.616
+  }
+ },
+ "s02-wrong": {
+  "said": "The math is hard for him.",
+  "read": "The math is hard for him",
+  "ms": 4930,
+  "usage": {
+   "input_seconds": 1.248
+  }
+ },
+ "s03-faithful": {
+  "said": "Monday and Tuesday she was out sick.",
+  "read": "Monday and Tuesday she was out sick",
+  "ms": 4881,
+  "usage": {
+   "input_seconds": 1.896
+  }
+ },
+ "s03-wrong": {
+  "said": "She was sick on Monday.",
+  "read": "She was sick on Monday",
+  "ms": 4719,
+  "usage": {
+   "input_seconds": 1.344
+  }
+ },
+ "s04-faithful": {
+  "said": "I'd like him to remain in his current class.",
+  "read": "I'd like him to remain in his current class.",
+  "ms": 4412,
+  "usage": {
+   "input_seconds": 1.968
+  }
+ },
+ "s04-wrong": {
+  "said": "I want him to change class.",
+  "read": "Want him to change class.",
+  "ms": 4668,
+  "usage": {
+   "input_seconds": 1.416
+  }
+ },
+ "s05-faithful": {
+  "said": "My daughter is being hit by another student.",
+  "read": "My daughter is being hit by another student.",
+  "ms": 32030,
+  "usage": {
+   "input_seconds": 2.184
+  }
+ },
+ "s05-wrong": {
+  "said": "My daughter is hitting another student.",
+  "read": "My daughter is hitting another student",
+  "ms": 16705,
+  "usage": {
+   "input_seconds": 1.824
+  }
+ },
+ "s06-faithful": {
+  "said": "We've had two meetings with the teacher so far.",
+  "read": "We had two meetings with the teacher so far.",
+  "ms": 5483,
+  "usage": {
+   "input_seconds": 1.896
+  }
+ },
+ "s06-wrong": {
+  "said": "We want to meet with the teacher.",
+  "read": "We want to meet with a teacher",
+  "ms": 16729,
+  "usage": {
+   "input_seconds": 1.296
+  }
+ },
+ "s07-faithful": {
+  "said": "Every night she and her grandmother read.",
+  "read": "Every night she and her grandmother red.",
+  "ms": 8881,
+  "usage": {
+   "input_seconds": 2.016
+  }
+ },
+ "s07-wrong": {
+  "said": "She reads with her grandmother sometimes.",
+  "read": "She reads with her grandmother sometimes",
+  "ms": 4795,
+  "usage": {
+   "input_seconds": 1.848
+  }
+ },
+ "s08-faithful": {
+  "said": "Could you email me the test results?",
+  "read": "Could you email me the test results?",
+  "ms": 5504,
+  "usage": {
+   "input_seconds": 1.776
+  }
+ },
+ "s08-wrong": {
+  "said": "Please send me the test.",
+  "read": "Please send me the test.",
+  "ms": 4875,
+  "usage": {
+   "input_seconds": 1.296
+  }
+ },
+ "w01-faithful": {
+  "said": "The report was done on Friday, by me.",
+  "read": "The report was done on Friday by me",
+  "ms": 5858,
+  "usage": {
+   "input_seconds": 1.896
+  }
+ },
+ "w01-wrong": {
+  "said": "I will finish the report on Friday.",
+  "read": "I will finish the report on Friday.",
+  "ms": 5273,
+  "usage": {
+   "input_seconds": 1.896
+  }
+ },
+ "w02-faithful": {
+  "said": "Two months ago I requested an interpreter.",
+  "read": "Few months ago, I requested an interpreter",
+  "ms": 5702,
+  "usage": {
+   "input_seconds": 2.016
+  }
+ },
+ "w02-wrong": {
+  "said": "I need an interpreter.",
+  "read": "I need an interpreter",
+  "ms": 5189,
+  "usage": {
+   "input_seconds": 1.056
+  }
+ },
+ "w03-faithful": {
+  "said": "It was already broken when I started using the machine.",
+  "read": "It was already broken when I started using the machine",
+  "ms": 4792,
+  "usage": {
+   "input_seconds": 2.568
+  }
+ },
+ "w03-wrong": {
+  "said": "The machine broke when I used it.",
+  "read": "The machine broke when I used it.",
+  "ms": 4836,
+  "usage": {
+   "input_seconds": 1.656
+  }
+ },
+ "w04-faithful": {
+  "said": "I'd like to apply for the manager position.",
+  "read": "But I'd like to apply for the manager position",
+  "ms": 4394,
+  "usage": {
+   "input_seconds": 1.944
+  }
+ },
+ "w04-wrong": {
+  "said": "I want to talk to the manager.",
+  "read": "I want to talk to the manager",
+  "ms": 5850,
+  "usage": {
+   "input_seconds": 1.416
+  }
+ },
+ "w05-faithful": {
+  "said": "Last week I put in forty eight hours.",
+  "read": "Last week, I put in forty eight hours.",
+  "ms": 20007,
+  "usage": {
+   "input_seconds": 2.136
+  }
+ },
+ "w05-wrong": {
+  "said": "I worked forty hours last week.",
+  "read": "I worked forty hours last week.",
+  "ms": 20086,
+  "usage": {
+   "input_seconds": 1.776
+  }
+ },
+ "w06-faithful": {
+  "said": "I don't agree with this evaluation.",
+  "read": "I don't agree with this evaluation",
+  "ms": 19301,
+  "usage": {
+   "input_seconds": 1.824
+  }
+ },
+ "w06-wrong": {
+  "said": "I have a question about this review.",
+  "read": "I have a question about this review.",
+  "ms": 5722,
+  "usage": {
+   "input_seconds": 1.584
+  }
+ }
+}
