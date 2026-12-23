@@ -31,6 +31,38 @@
    "input_seconds": 2.167
   }
  },
+ "l05": {
+  "said": "The police did not give me an interpreter.",
+  "read": "The police didn't give me an interpreter.",
+  "ms": 55110,
+  "usage": {
+   "input_seconds": 2.4
+  }
+ },
+ "l06": {
+  "said": "I arrived at nine and he was already there.",
+  "read": "I arrived at nine, and he was already there.",
+  "ms": 45546,
+  "usage": {
+   "input_seconds": 2.5
+  }
+ },
+ "l07": {
+  "said": "I do not understand the question.",
+  "read": "I don't understand the question.",
+  "ms": 35487,
+  "usage": {
+   "input_seconds": 1.533
+  }
+ },
+ "l08": {
+  "said": "He pushed me first.",
+  "read": "He pushed me first.",
+  "ms": 22539,
+  "usage": {
+   "input_seconds": 1.5
+  }
+ },
  "m01": {
   "said": "I am allergic to penicillin.",
   "read": "I'm allergic to penicillin.",
@@ -173,6 +205,30 @@
   "ms": 39670,
   "usage": {
    "input_seconds": 2.7
+  }
+ },
+ "w01": {
+  "said": "I finished the report on Friday.",
+  "read": "I finished the report on Monday.",
+  "ms": 32475,
+  "usage": {
+   "input_seconds": 1.833
+  }
+ },
+ "w02": {
+  "said": "I asked for an interpreter two months ago.",
+  "read": "I asked for an interpreter two months ago.",
+  "ms": 47499,
+  "usage": {
+   "input_seconds": 2.933
+  }
+ },
+ "w03": {
+  "said": "The machine was broken before I used it.",
+  "read": "The machine broke before I used it.",
+  "ms": 40727,
+  "usage": {
+   "input_seconds": 2.633
   }
  }
 }

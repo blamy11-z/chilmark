@@ -415,6 +415,134 @@
    "input_seconds": 1.176
   }
  },
+ "s01-faithful": {
+  "said": "The class is too easy, so my son gets bored.",
+  "read": "The class is too easy so my son gets bored.",
+  "ms": 4769,
+  "usage": {
+   "input_seconds": 2.328
+  }
+ },
+ "s01-wrong": {
+  "said": "My son is bored in class.",
+  "read": "My son is bored in class.",
+  "ms": 4400,
+  "usage": {
+   "input_seconds": 1.536
+  }
+ },
+ "s02-faithful": {
+  "said": "Math he gets; it's the English that's difficult.",
+  "read": "Matthew gets. It's the English that's difficult",
+  "ms": 4496,
+  "usage": {
+   "input_seconds": 2.616
+  }
+ },
+ "s02-wrong": {
+  "said": "The math is hard for him.",
+  "read": "The math is hard for him",
+  "ms": 4681,
+  "usage": {
+   "input_seconds": 1.248
+  }
+ },
+ "s03-faithful": {
+  "said": "Monday and Tuesday she was out sick.",
+  "read": "Monday and Tuesday she was out sick",
+  "ms": 4386,
+  "usage": {
+   "input_seconds": 1.896
+  }
+ },
+ "s03-wrong": {
+  "said": "She was sick on Monday.",
+  "read": "She was sick on Monday",
+  "ms": 4645,
+  "usage": {
+   "input_seconds": 1.344
+  }
+ },
+ "s04-faithful": {
+  "said": "I'd like him to remain in his current class.",
+  "read": "I'd like him to remain in his current class.",
+  "ms": 8682,
+  "usage": {
+   "input_seconds": 1.968
+  }
+ },
+ "s04-wrong": {
+  "said": "I want him to change class.",
+  "read": "Want him to change class.",
+  "ms": 9218,
+  "usage": {
+   "input_seconds": 1.416
+  }
+ },
+ "s05-faithful": {
+  "said": "My daughter is being hit by another student.",
+  "read": "My daughter is being hit by another student.",
+  "ms": 8634,
+  "usage": {
+   "input_seconds": 2.184
+  }
+ },
+ "s05-wrong": {
+  "said": "My daughter is hitting another student.",
+  "read": "My daughter is hitting another student",
+  "ms": 4790,
+  "usage": {
+   "input_seconds": 1.824
+  }
+ },
+ "s06-faithful": {
+  "said": "We've had two meetings with the teacher so far.",
+  "read": "We had two meetings with the teacher so far.",
+  "ms": 5768,
+  "usage": {
+   "input_seconds": 1.896
+  }
+ },
+ "s06-wrong": {
+  "said": "We want to meet with the teacher.",
+  "read": "We want to meet with a teacher",
+  "ms": 4756,
+  "usage": {
+   "input_seconds": 1.296
+  }
+ },
+ "s07-faithful": {
+  "said": "Every night she and her grandmother read.",
+  "read": "Every night she and her grandmother red.",
+  "ms": 5632,
+  "usage": {
+   "input_seconds": 2.016
+  }
+ },
+ "s07-wrong": {
+  "said": "She reads with her grandmother sometimes.",
+  "read": "She reads with her grandmother sometimes",
+  "ms": 5029,
+  "usage": {
+   "input_seconds": 1.848
+  }
+ },
+ "s08-faithful": {
+  "said": "Could you email me the test results?",
+  "read": "Could you email me the test results?",
+  "ms": 4381,
+  "usage": {
+   "input_seconds": 1.776
+  }
+ },
+ "s08-wrong": {
+  "said": "Please send me the test.",
+  "read": "Please send me the test.",
+  "ms": 4836,
+  "usage": {
+   "input_seconds": 1.296
+  }
+ },
  "w01-faithful": {
   "said": "The report was done on Friday, by me.",
   "read": "The report was done on Friday by me",
@@ -445,6 +573,70 @@
   "ms": 4708,
   "usage": {
    "input_seconds": 1.056
+  }
+ },
+ "w03-faithful": {
+  "said": "It was already broken when I started using the machine.",
+  "read": "It was already broken when I started using the machine",
+  "ms": 4357,
+  "usage": {
+   "input_seconds": 2.568
+  }
+ },
+ "w03-wrong": {
+  "said": "The machine broke when I used it.",
+  "read": "The machine broke when I used it.",
+  "ms": 4891,
+  "usage": {
+   "input_seconds": 1.656
+  }
+ },
+ "w04-faithful": {
+  "said": "I'd like to apply for the manager position.",
+  "read": "But I'd like to apply for the manager position",
+  "ms": 4831,
+  "usage": {
+   "input_seconds": 1.944
+  }
+ },
+ "w04-wrong": {
+  "said": "I want to talk to the manager.",
+  "read": "I want to talk to the manager",
+  "ms": 4913,
+  "usage": {
+   "input_seconds": 1.416
+  }
+ },
+ "w05-faithful": {
+  "said": "Last week I put in forty eight hours.",
+  "read": "Last week, I put in forty eight hours.",
+  "ms": 4915,
+  "usage": {
+   "input_seconds": 2.136
+  }
+ },
+ "w05-wrong": {
+  "said": "I worked forty hours last week.",
+  "read": "I worked forty hours last week.",
+  "ms": 36958,
+  "usage": {
+   "input_seconds": 1.776
+  }
+ },
+ "w06-faithful": {
+  "said": "I don't agree with this evaluation.",
+  "read": "I don't agree with this evaluation",
+  "ms": 4653,
+  "usage": {
+   "input_seconds": 1.824
+  }
+ },
+ "w06-wrong": {
+  "said": "I have a question about this review.",
+  "read": "I have a question about this review.",
+  "ms": 4516,
+  "usage": {
+   "input_seconds": 1.584
   }
  }
 }

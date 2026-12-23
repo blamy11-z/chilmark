@@ -1,6 +1,7 @@
 // The comparison on perfect text: what the check can do when reading makes no mistakes.
 // node bench/text-only.mjs <model> [odd|even]
 import fs from 'node:fs';
+import { ask } from './local.mjs';
 import { prompt, decide } from '../core/compare.js';
 const model = process.argv[2], half = process.argv[3] || 'odd';
 const [head, ...rows] = fs.readFileSync(new URL('./cases.tsv', import.meta.url), 'utf8').trim().split(/\r?\n/).map((l) => l.split('\t'));
@@ -9,8 +10,7 @@ const jobs = cases.flatMap((c) => [{ ...c, voiced: c.faithful, truth: 'same' }, 
 const out = [];
 await Promise.all(Array.from({ length: 6 }, async () => {
   for (let j; (j = jobs.shift());) {
-    const r = await fetch('http://127.0.0.1:8791/', { method: 'POST', body: JSON.stringify({ model, messages: prompt(j.signed, j.voiced) }), signal: AbortSignal.timeout(45000) })
-      .then((x) => x.json()).catch((e) => ({ error: String(e), ms: 45000 }));
+    const r = await ask({ model, messages: prompt(j.signed, j.voiced) }).catch((e) => ({ error: String(e), ms: 45000 }));
     out.push({ id: j.id, error: j.error, truth: j.truth, signed: j.signed, voiced: j.voiced, raw: r.text ?? r.error, ms: r.ms, usage: r.usage, ...decide(j.signed, j.voiced, r.text) });
   }
 }));

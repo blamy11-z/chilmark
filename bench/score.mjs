@@ -2,6 +2,7 @@
 // node bench/score.mjs <sign: iris.5.glance | iris.5.gaze | both> <voice: asr.1 | asr.1-hint | whisper> [odd|even]
 // "both": when two IRIS models disagree about the meaning, the tool says it could not read the signing.
 import fs from 'node:fs';
+import { ask } from './local.mjs';
 import { prompt, decide, words } from '../core/compare.js';
 const [sign, voice, half = 'odd'] = process.argv.slice(2), MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
 const load = (n) => JSON.parse(fs.readFileSync(new URL(`../results/readings/${n}.json`, import.meta.url), 'utf8'));
@@ -9,7 +10,7 @@ const cacheFile = new URL('../results/answers.json', import.meta.url), cache = f
 async function compare(a, b) {
   const key = `${a} => ${b}`;
   if (!cache[key]) {
-    const r = await fetch('http://127.0.0.1:8791/', { method: 'POST', body: JSON.stringify({ model: MODEL, messages: prompt(a, b) }), signal: AbortSignal.timeout(30000) }).then((x) => x.json());
+    const r = await ask({ model: MODEL, messages: prompt(a, b) }, 30000);
     if (r.error) throw new Error(r.error);
     cache[key] = { text: r.text, ms: r.ms };
   }

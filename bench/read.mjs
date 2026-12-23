@@ -2,6 +2,7 @@
 // node bench/read.mjs sign <iris model> | voice <asr.1 | asr.1+hint | whisper>
 import fs from 'node:fs';
 import { call, job } from './api.mjs';
+import { ask } from './local.mjs';
 export const HINTS = { clinic: 'A medical appointment. Symptoms, medicines, doses, allergies, surgery.', court: 'A court hearing. A witness answers questions.', work: 'A meeting at work.', school: 'A meeting between a parent and a teacher.' };
 const [what, reader] = process.argv.slice(2);
 const root = new URL('..', import.meta.url), media = new URL('../../media/raw/', import.meta.url);
@@ -24,7 +25,7 @@ await Promise.all(Array.from({ length: 4 }, async () => {
     }
     const data = fs.readFileSync(f).toString('base64'); let r;
     if (what === 'sign') r = await job('/sign/translations', { model: reader, input: { data, mime_type: 'video/mp4' } });
-    else if (reader === 'whisper') r = await (await fetch('http://127.0.0.1:8791/', { method: 'POST', body: JSON.stringify({ model: '@cf/openai/whisper-large-v3-turbo', audio: data }) })).json();
+    else if (reader === 'whisper') r = await ask({ model: '@cf/openai/whisper-large-v3-turbo', audio: data });
     else r = await job('/audio/transcriptions', { model: 'asr.1', input: { data, mime_type: 'audio/mpeg' }, ...(reader.endsWith('hint') ? { hint: HINTS[j.setting] } : {}) });
     if (r.error) throw new Error(r.error);
     done[j.key] = { said: j.text, read: (r.text || '').trim(), ms: r.ms, usage: r.usage };
