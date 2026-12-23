@@ -31,6 +31,6 @@
 <main id="after" class="view" hidden><div class="wrap"><h1 tabindex="-1" id="afterTitle">Nothing has been said yet.</h1><p class="lead" id="afterLead">After a visit, this page shows what was said for you, line by line.</p><div class="sum" id="sum"></div>
 <div class="foot"><button class="btn" id="toRoom" data-go="room">Go to the room</button><button class="btn" id="copy">Copy this</button><button class="btn line" id="print">Print it</button><button class="btn line" id="erase">Erase everything</button><p id="afterNote" role="status"></p></div></div></main>
 
-<dialog id="cry" aria-labelledby="crySay"><p id="crySay"></p><div class="pair"><button class="btn" id="cryAgain">Say it again</button><button class="btn line" id="cryClose">Back to listening</button></div><small id="cryNote" role="status"></small></dialog>
+<dialog id="cry" aria-labelledby="crySay"><small id="cryNote" role="status"></small><p id="crySay"></p><div class="pair"><button class="btn" id="cryAgain">Say it again</button><button class="btn line" id="cryClose">Back to listening</button></div></dialog>
 <dialog id="back" aria-label="Your line, signed back"><video id="backVideo" playsinline muted loop></video><div class="cc"><small>Signed back to you</small><span id="backText"></span></div><p id="backNote" role="status"></p><button class="btn" id="backClose">Close</button></dialog>
 <script type="module" src="/app.js"></script></body></html>

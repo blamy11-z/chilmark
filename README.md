@@ -16,16 +16,16 @@ A Deaf person at a hospital or in court can't tell when an interpreter softens "
 |---|---|---|
 | Marked as different | 36 | 3 (false alarms, all misheard words) |
 | Left as "not said yet" | 4 | 1 |
-| Ticked as said right | **0** | 36 |
+| Marked as said right | **0** | 36 |
 
 We looked at these 80 while building. So before the last freeze we wrote 24 new bits of room talk: two facts in one breath, a greeting first, a doctor's question, a correction. They ran once, by voice, on code that was already frozen:
 
 - 20 of 24 came out exactly right, for all four lines at once
-- all 10 wrong lines were marked, none got a tick
-- 11 of 13 right lines were ticked, 2 were marked by mistake
+- all 10 wrong lines were marked, none passed as right
+- 11 of 13 right lines were marked right, 2 were marked by mistake
 - 2 more lines were marked though nobody had said them
 
-**Then a tester broke it.** They typed 24 sentences made to fool the check, and 11 wrong ones got a tick. The line was said right, the next sentence took it back ("I don't want the surgery. No, that's wrong."), and the check had ignored that sentence. Before touching the code we wrote 26 new utterances of this kind. On the changed code, by voice, once: all 13 undone lines were marked and none got a tick, but 6 of the 13 harmless ones were marked too.
+**Then a tester broke it.** They typed 24 sentences made to fool the check, and 11 wrong ones passed as right. The line was said right, the next sentence took it back ("I don't want the surgery. No, that's wrong."), and the check had ignored that sentence. Before touching the code we wrote 26 new utterances of this kind. On the changed code, by voice, once: all 13 undone lines were marked and none passed, but 6 of the 13 harmless ones were marked too.
 
 The rules for every run were written first: [bench/RULES.md](bench/RULES.md). `node bench/page.mjs` prints the numbers from the raw results, no key needed.
 
@@ -54,9 +54,9 @@ What comes from the microphone is not one neat sentence. So a few short question
 1. **Route.** Which of your lines is this about, if any? Most talk in a room is about none, and stops here.
 2. **Cut.** The words are cut into statements, and each gets a speaker. A question to the signer is skipped. The cut is used only if it gives back exactly the words that were heard. This question never sees your lines, because when it did, it bent the text towards them.
 3. **Compare.** What did it change? The model may point at a difference only by quoting both sides.
-4. **Undo.** Do the words around a line take it back? "I don't want the surgery. No, that's wrong." must not get a tick, also when the second half comes after a pause of up to half a minute. If words right after a line can't be checked, its tick turns into "Not sure".
+4. **Undo.** Do the words around a line take it back? "I don't want the surgery. No, that's wrong." must not count as said right, also when the second half comes after a pause of up to half a minute. If words right after a line can't be checked, "Said right" turns into "Not sure".
 
-Then plain code decides (`core/listen.js`, `core/compare.js`). Numbers and left or right are compared without a model. If a quote is not in the text, or an answer can't be read, the line gets no tick. One bit of sound can ask at most 14 questions.
+Then plain code decides (`core/listen.js`, `core/compare.js`). Numbers and left or right are compared without a model. If a quote is not in the text, or an answer can't be read, the line never gets "Said right". One bit of sound can ask at most 14 questions.
 
 ## Privacy
 

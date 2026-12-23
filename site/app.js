@@ -134,13 +134,13 @@ const hearInto = async (get) => {
   if (mine !== turn) return got.close(true); ear = got; v = get(); v.trouble = ''; warm(); early.forEach(piece(v)); await awake(); if (mine !== turn) { lock?.release?.().catch(() => {}); lock = null; }
 };
 $('listen').onclick = async () => {
-  oops('roomOops'); if (!$('agree').checked) { oops('roomOops', new Error('Ask everyone first, then tick the box.')); return $('agree').focus(); }
+  oops('roomOops'); if (!$('agree').checked) { oops('roomOops', new Error('Ask everyone first, then check the box.')); return $('agree').focus(); }
   $('listen').disabled = true; $('earNote').textContent = SMALL; try { await hearInto(() => begin(lines, false)); } catch (e) { stopEar(true); oops('roomOops', e); }
   $('listen').disabled = false; draw(); if (ear) $('stopBtn').focus();
 };
 $('again').onclick = async () => { const v = visit; $('again').disabled = true; oops('roomOops'); try { await hearInto(() => v); } catch (e) { stopEar(true); oops('roomOops', e); } $('again').disabled = false; draw(); if (ear) $('stopBtn').focus(); };
 $('resume').onclick = async () => {
-  oops('roomOops'); if (!$('agree').checked) { oops('roomOops', new Error('Ask everyone first, then tick the box.')); return $('agree').focus(); }
+  oops('roomOops'); if (!$('agree').checked) { oops('roomOops', new Error('Ask everyone first, then check the box.')); return $('agree').focus(); }
   $('resume').disabled = true; try { await hearInto(() => { visit = real; visit.on = true; return visit; }); } catch (e) { stopEar(true); oops('roomOops', e); } $('resume').disabled = false; draw(); if (ear) $('stopBtn').focus();
 };
 $('stopBtn').onclick = () => { stopEar(); played?.pause(); if (visit) { visit.on = false; visit.trouble = ''; remember(); } $('earNote').textContent = SMALL; oops('roomOops'); go('after'); };
@@ -175,7 +175,7 @@ const soon = (p, ms) => Promise.race([p, wait(ms).then(() => Promise.reject(new 
 function light(w, sec, at, me) { if (calm) return w.forEach((x) => x.classList.add('on')); const size = (x) => x.textContent.length + 2, all = w.reduce((n, x) => n + size(x), 0); let n = 0; w.forEach((x, i) => { setTimeout(() => { if (me === crying) x.classList.add('on'); }, 1000 * (at?.length === w.length ? at[i] : sec * n / all)); n += size(x); }); }
 async function say(url, w, at, me) {
   voice.onended = null; voice.src = url; await new Promise((r) => { voice.onloadedmetadata = voice.onerror = r; setTimeout(r, 1500); }); if (me !== crying) return;
-  const sec = Number.isFinite(voice.duration) ? voice.duration : w.length * .4, over = new Promise((r) => { voice.onended = r; setTimeout(r, sec * 1000 + 2500); }); await voice.play(); light(w, sec, at, me); await over;
+  const sec = Number.isFinite(voice.duration) ? voice.duration : w.length * .4, over = new Promise((r) => { voice.onended = r; setTimeout(r, sec * 1000 + 2500); }); await voice.play(); if (me === crying) note('Your phone is saying this out loud.'); light(w, sec, at, me); await over;
 }
 /** A voice that runs on this device, so the line stays here, and that can be understood: an English one, and not the old Windows robots. A Russian or Spanish voice would read English as noise. */
 const tongue = () => { const all = (window.speechSynthesis?.getVoices() || []).filter((v) => v.localService === true && /^en/i.test(v.lang) && !(/^Microsoft/i.test(v.name) && !/natural|online/i.test(v.name)) && !/espeak/i.test(v.name)), us = all.filter((v) => /^en[-_]us/i.test(v.lang)); return us.find((v) => /natural|enhanced|premium|samantha/i.test(v.name)) || us[0] || all[0]; };
@@ -184,11 +184,11 @@ window.speechSynthesis?.getVoices();   // some browsers load the list only after
 function speakUp(w, me) {
   const text = w.map((x) => x.textContent).join(' '), sec = text.length * .068, mute = () => { if (me === crying) note('No voice right now. Show them the screen.'); };
   const own = tongue(); if (!own) { mute(); light(w, sec, null, me); return Promise.resolve(false); }
-  note('This is your phone’s own voice.'); light(w, sec, null, me);
+  note('Your phone is saying this in its own voice.'); light(w, sec, null, me);
   return new Promise((r) => { const u = new SpeechSynthesisUtterance(text); u.voice = own; u.lang = own.lang; u.rate = .95; u.onerror = () => { mute(); r(false); }; u.onend = () => r(true); setTimeout(r, text.length * 120 + 3000, true); speechSynthesis.speak(u); });
 }
 /** The microphone is deaf only while the phone itself talks. A correction right after it is heard, with this screen still open. */
-const hearAgain = (me) => setTimeout(() => { if (me !== crying) return; ear?.hush(false); if (ear) note('Listening again.'); }, 400);
+const hearAgain = (me) => setTimeout(() => { if (me !== crying) return; ear?.hush(false); note(ear ? 'Listening again.' : 'Your phone said it.'); }, 400);
 async function cry(kind, line) {
   last = [kind, line]; const me = ++crying, t = visit.list[line], name = take1(kind, t), whole = !name.startsWith('open-'), words = (x) => x.split(' ').map((y) => el('i', y)), a = words(OPEN[kind]), b = words(t), from = Date.now(); let left = [...a, ...b], spoke = true;
   $('crySay').replaceChildren(...left.flatMap((x) => [x, ' '])); $('cryNote').textContent = ''; $('cryClose').textContent = ear || visit.sample ? 'Back to listening' : 'Back to the visit'; if (!$('cry').open) $('cry').showModal(); ear?.hush(true); window.speechSynthesis?.cancel(); tryout?.pause(); played?.pause();
