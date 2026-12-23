@@ -1,8 +1,8 @@
-// The whole server. env: AI (Workers AI), COUNT (key-value counters), SIGN_SPEAK_API_KEY, SALT. Nothing a visitor says is stored or logged.
+// The whole server. env: AI (Workers AI), COUNT (daily counters, counter/worker.js), SIGN_SPEAK_API_KEY, SALT. Nothing a visitor says is stored or logged.
 import { prompt, decide, words } from '../core/compare.js';
 import { routePrompt, routed, start } from '../core/visit.js';
 import { narrow } from '../core/narrow.js';
-import { MAX, take, visitor } from './limits.js';
+import { MAX, once, take, visitor } from './limits.js';
 
 const LLM = '@cf/meta/llama-3.3-70b-instruct-fp8-fast', EAR = '@cf/openai/whisper-large-v3-turbo', SIGN = 'https://api.sign-speak.com/v1';
 export const READ_SECONDS = 27; // a call is hung up by the server after this, whatever the browser does
@@ -52,9 +52,9 @@ async function signSpeak(env, path, init = {}, fetcher = fetch) {
 }
 // The browser never sees a Sign-Speak secret: it gets one sealed for a minute and gives it back with its offer.
 const sealKey = async (env) => crypto.subtle.importKey('raw', await crypto.subtle.digest('SHA-256', new TextEncoder().encode('seal|' + env.SALT)), 'AES-GCM', false, ['encrypt', 'decrypt']);
-export async function seal(env, value, until) { const iv = crypto.getRandomValues(new Uint8Array(12)), c = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await sealKey(env), new TextEncoder().encode(JSON.stringify({ value, until }))); return b64(new Uint8Array([...iv, ...new Uint8Array(c)])); }
+export async function seal(env, value, until, id = crypto.randomUUID()) { const iv = crypto.getRandomValues(new Uint8Array(12)), c = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await sealKey(env), new TextEncoder().encode(JSON.stringify({ value, until, id }))); return b64(new Uint8Array([...iv, ...new Uint8Array(c)])); }
 export async function open(env, sealed, now) {
-  try { const b = Uint8Array.from(atob(sealed), (c) => c.charCodeAt(0)), o = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, await sealKey(env), b.slice(12)))); if (o.until < now) throw 0; return o.value; } catch { throw new Stop(400, 'expired', 'That took too long to start. Press record again.'); }
+  try { const b = Uint8Array.from(atob(sealed), (c) => c.charCodeAt(0)), o = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, await sealKey(env), b.slice(12)))); if (o.until < now || !o.id) throw 0; return o; } catch { throw new Stop(400, 'expired', 'That took too long to start. Press record again.'); }
 }
 async function camera(env, io) {
   const r = await (await signSpeak(env, '/realtime/client_secrets', { method: 'POST', body: JSON.stringify({ expires_after_seconds: 60, session: { modalities: ['slr'], slr: { model: 'iris.5.gaze', fps: 30, interim: { model: 'iris.5.glimpse', rate_hz: 3 } } } }) }, io.fetch)).json();
@@ -62,7 +62,8 @@ async function camera(env, io) {
 }
 async function call(env, body, io) {
   const sdp = body?.sdp; if (typeof sdp !== 'string' || !sdp.startsWith('v=0') || sdp.length > MAX.sdp) throw new Stop(400, 'offer', 'The camera did not start. Press record again.');
-  const secret = await open(env, String(body.pass || ''), io.now());
+  const { value: secret, id: pass, until } = await open(env, String(body.pass || ''), io.now());
+  if (!(await once(env, pass, until).catch(() => false))) throw new Stop(400, 'used', 'That did not start. Press record again.');
   const r = await signSpeak(env, '/realtime/calls', { method: 'POST', headers: { Authorization: `Bearer ${secret}`, 'Content-Type': 'application/sdp' }, body: sdp }, io.fetch), at = r.headers.get('Location') || '', id = at.match(/^(?:https:\/\/api\.sign-speak\.com)?\/v1(\/realtime\/calls\/[\w-]+)$/)?.[1];
   if (!id) throw new Stop(502, 'sign_speak', 'Sign-Speak did not answer. Try again in a moment.');
   io.later(io.sleep(READ_SECONDS * 1000).then(() => signSpeak(env, id, { method: 'DELETE' }, io.fetch)).catch(() => {}));
@@ -86,7 +87,7 @@ export async function handle(req, env, io) {
     const body = path === 'hear' ? null : await req.json().catch(() => { throw new Stop(400, 'json', 'That could not be read.'); });
     // cheap checks first, so a bad request does not use up anybody's day
     const line = path === 'speak' ? text(body.text, MAX.speak, 'line') : path === 'sign' ? text(body.text, MAX.line, 'line') : '', copy = path === 'hear' ? req.clone() : null;
-    if (kind) { const t = await take(env.COUNT, kind, await visitor(req.headers.get('CF-Connecting-IP') || 'local', env.SALT, io.now()), io.now(), io); if (!t.ok) throw new Stop(FULL[t.limit][1], 'limit_' + t.limit, FULL[t.limit][0]); }
+    if (kind) { const t = await take(env, kind, await visitor(req.headers.get('CF-Connecting-IP') || 'local', env.SALT, io.now()), io.now()); if (!t.ok) throw new Stop(FULL[t.limit][1], 'limit_' + t.limit, FULL[t.limit][0]); }
     if (path === 'hear') return json(await hearRoom(copy, env));
     if (path === 'camera') return json(await camera(env, io));
     if (path === 'call') return json(await call(env, body, io));

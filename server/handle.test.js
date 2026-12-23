@@ -1,9 +1,10 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { handle, seal, READ_SECONDS } from './handle.js'; import { DAY, VISITOR } from './limits.js';
+import { handle, seal, READ_SECONDS } from './handle.js'; import { DAY, VISITOR, network } from './limits.js'; import { Count } from './count.js';
 const HOST = 'https://chilmark.test', LINES = ['I am allergic to penicillin.', 'I do not want the surgery.'];
 function world({ ai = async () => ({ response: '{"about":[]}' }), net = async () => new Response('{}'), count = {}, now = 1_798_000_000_000 } = {}) {
-  const store = new Map(Object.entries(count)), calls = [], later = [];
-  return { store, calls, later, env: { AI: { run: ai }, COUNT: { get: async (k) => store.get(k) ?? null, put: async (k, v) => store.set(k, v) }, SIGN_SPEAK_API_KEY: 'KEY-NEVER-SHOWN', SALT: 'salt' },
+  const store = new Map(Object.entries(count)), calls = [], later = [], slow = () => new Promise((r) => setTimeout(r, 1));
+  const room = new Count({ get: async (k) => { await slow(); return store.get(k); }, put: async (o) => { await slow(); for (const [k, v] of Object.entries(o)) store.set(k, v); } });
+  return { store, calls, later, env: { AI: { run: ai }, COUNT: { idFromName: (n) => n, get: () => room }, SIGN_SPEAK_API_KEY: 'KEY-NEVER-SHOWN', SALT: 'salt' },
     io: { now: () => now, fetch: async (u, i) => { calls.push([u, i]); return net(u, i); }, sleep: async () => {}, later: (p) => later.push(p) } };
 }
 const post = (path, body, h = {}) => new Request(`${HOST}/api/${path}`, { method: 'POST', headers: { Origin: HOST, ...(body instanceof FormData ? {} : { 'Content-Type': 'application/json' }), ...h }, body: body instanceof FormData ? body : JSON.stringify(body) });
@@ -25,10 +26,10 @@ test('other sites, other methods and unknown paths are refused', async () => {
 });
 test('a bad request does not use up the day', async () => { const w = world(); for (const b of [{}, { text: ' ' }, { text: 'a'.repeat(999) }]) assert.equal((await handle(post('speak', b), w.env, w.io)).status, 400); assert.equal(w.store.size, 0); });
 test('the day and the visitor both have an end, and a broken counter closes the door', async () => {
-  const d = new Date(1_798_000_000_000).toISOString().slice(0, 10), w = world({ count: { [`day:${d}:speak`]: String(DAY.speak) } }), r = await handle(post('speak', { text: 'hi' }), w.env, w.io);
+  const w = world({ count: { 'day:speak': DAY.speak } }), r = await handle(post('speak', { text: 'hi' }), w.env, w.io);
   assert.equal(r.status, 429); assert.match((await r.json()).error.message, /back tomorrow/);
   const v = world({ net: async () => new Response('mp3') }); for (let i = 0; i < VISITOR.speak; i++) assert.equal((await handle(post('speak', { text: 'hi' }), v.env, v.io)).status, 200); assert.equal((await handle(post('speak', { text: 'hi' }), v.env, v.io)).status, 429);
-  const x = world(); x.env.COUNT.get = async () => { throw new Error('down'); }; assert.equal((await handle(post('speak', { text: 'hi' }), x.env, x.io)).status, 503); assert.equal(x.calls.length, 0);
+  const x = world(); x.env.COUNT.get = () => ({ take: async () => { throw new Error('down'); } }); assert.equal((await handle(post('speak', { text: 'hi' }), x.env, x.io)).status, 503); assert.equal(x.calls.length, 0);
 });
 test('no address is stored, only a hash that changes with the day', async () => { const w = world({ net: async () => new Response('mp3') }); await handle(post('speak', { text: 'hi' }, { 'CF-Connecting-IP': '203.0.113.9' }), w.env, w.io); assert.ok(![...w.store.keys()].join().includes('203.0.113.9')); assert.equal(w.store.size, 2); });
 test('the camera pass hides the Sign-Speak secret, and the server hangs up by itself', async () => {
@@ -46,4 +47,6 @@ test('one dropped request to the model is tried again, two give an honest answer
   let n = 0; const good = brain([1], [], 'I have a penicillin allergy.'), once = world({ ai: async (...a) => { if (n++ === 0) throw new Error('AiError'); return good(...a); } }), r = await (await handle(post('hear', form({ audio: 900 })), once.env, once.io)).json(); assert.equal(r.hits[0].verdict, 'same');
   const never = world({ ai: async () => { throw new Error('AiError'); } }), x = await handle(post('hear', form({ audio: 900 })), never.env, never.io); assert.equal(x.status, 503); assert.match((await x.json()).error.message, /once more/);
 });
-test('a busy second in the counter gets a second try', async () => { const w = world({ net: async () => new Response('mp3') }), put = w.env.COUNT.put; let n = 0; w.env.COUNT.put = async (...a) => { if (n++ === 0) throw new Error('429'); return put(...a); }; assert.equal((await handle(post('speak', { text: 'hi' }), w.env, w.io)).status, 200); assert.equal(w.store.size, 2); });
+test('forty requests at the same moment cannot pass a limit of a visitor', async () => { const w = world({ net: async () => new Response('mp3') }), all = await Promise.all(Array.from({ length: 40 }, () => handle(post('speak', { text: 'hi' }), w.env, w.io))); assert.equal(all.filter((r) => r.status === 200).length, VISITOR.speak); assert.equal(w.calls.length, VISITOR.speak); });
+test('one camera pass opens one call, also when it is sent many times at once', async () => { const w = world({ net: async () => new Response('v=0 a', { status: 201, headers: { Location: '/v1/realtime/calls/c1' } }) }), pass = await seal(w.env, 's', w.io.now() + 50000), all = await Promise.all(Array.from({ length: 6 }, () => handle(post('call', { sdp: 'v=0', pass }), w.env, w.io))); assert.equal(all.filter((r) => r.status === 200).length, 1); assert.equal(w.calls.filter(([, i]) => i.method === 'POST').length, 1); });
+test('changing the address inside one IPv6 network does not make a new visitor', () => { assert.equal(network('2001:db8:1:2:aaaa::1'), network('2001:0db8:0001:0002:ffff:1:2:3')); assert.notEqual(network('2001:db8:1:2::1'), network('2001:db8:1:3::1')); assert.equal(network('2001:db8::1'), '2001:db8:0:0::/64'); assert.equal(network('::ffff:203.0.113.9'), '203.0.113.9'); assert.equal(network('203.0.113.9'), '203.0.113.9'); });

@@ -46,7 +46,8 @@ Your lines stay in your browser. Sound is sent to be turned into words and is no
 
 ```
 npm test
-npx wrangler pages dev
+npx wrangler dev -c counter/wrangler.jsonc   # the daily counters, in one window
+npx wrangler pages dev                       # the site, in another
 ```
 
 `.dev.vars` needs `SIGN_SPEAK_API_KEY` and `SALT` (any long random text). Workers AI needs a Cloudflare login.

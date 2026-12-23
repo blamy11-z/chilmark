@@ -1,1 +1,2 @@
-{ "name": "chilmark", "pages_build_output_dir": "site", "compatibility_date": "2026-12-01", "ai": { "binding": "AI" }, "kv_namespaces": [{ "binding": "COUNT", "id": "local-only" }] }
+{ "name": "chilmark", "pages_build_output_dir": "site", "compatibility_date": "2026-12-01", "ai": { "binding": "AI" },
+  "durable_objects": { "bindings": [{ "name": "COUNT", "class_name": "Counter", "script_name": "chilmark-counter" }] } }

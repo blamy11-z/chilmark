@@ -2,18 +2,22 @@
 export const DAY = { read: 22, sign: 50, speak: 120, hear: 180 };
 export const VISITOR = { read: 8, sign: 8, speak: 25, hear: 70 };
 export const MAX = { lines: 8, line: 160, heard: 400, speak: 260, audio: 720_000, sdp: 20_000 };
-const day = (now) => new Date(now).toISOString().slice(0, 10);
+const day = (now) => new Date(now).toISOString().slice(0, 10), room = (env, now) => env.COUNT.get(env.COUNT.idFromName(day(now)));
 
+/** One home or phone gets a whole /64 of IPv6 addresses, so the first four groups are the visitor. IPv4 stays whole. */
+export function network(ip) {
+  if (!ip.includes(':')) return ip; const v4 = ip.match(/^::ffff:(\d+\.\d+\.\d+\.\d+)$/i); if (v4) return v4[1];
+  const [a, b] = ip.toLowerCase().split('%')[0].split('::'), left = a ? a.split(':') : [], right = b ? b.split(':') : [], all = b === undefined ? left : [...left, ...Array(Math.max(0, 8 - left.length - right.length)).fill('0'), ...right];
+  return all.slice(0, 4).map((g) => g.replace(/^0+(?=.)/, '')).join(':') + '::/64';
+}
 /** A visitor is a hash that changes every day. The address itself is never stored. */
 export async function visitor(ip, salt, now) {
-  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${salt}|${day(now)}|${ip}`));
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${salt}|${day(now)}|${network(ip)}`));
   return [...new Uint8Array(b)].slice(0, 9).map((x) => x.toString(16).padStart(2, '0')).join('');
 }
-/** Counts one use, or says which limit is reached. A counter that cannot be read or written closes the door: money comes first. */
-export async function take(kv, kind, who, now, io) {
-  const keys = [[`day:${day(now)}:${kind}`, DAY[kind], 'day'], [`one:${day(now)}:${kind}:${who}`, VISITOR[kind], 'visitor']], seen = [];
-  try { for (const [k, max, name] of keys) { const n = Number(await kv.get(k)) || 0; if (n >= max) return { ok: false, limit: name }; seen.push([k, n]); }
-    // the store takes one write a second per key, so a busy second gets a second try
-    const put = ([k, n]) => kv.put(k, String(n + 1), { expirationTtl: 172800 }), save = Promise.all(seen.map((s) => put(s).catch(() => io.sleep(1200).then(() => put(s)))));
-    if (kind === 'hear') io.later(save.catch(() => {})); else await save; return { ok: true }; } catch { return { ok: false, limit: 'counter' }; }
+/** Counts one use before anything is spent. A counter that does not answer closes the door: money comes first. */
+export async function take(env, kind, who, now) {
+  try { const limit = await room(env, now).take(kind, who, DAY[kind], VISITOR[kind]); return limit ? { ok: false, limit } : { ok: true }; } catch { return { ok: false, limit: 'counter' }; }
 }
+/** A camera pass opens one call. The day comes from the pass itself, so midnight does not give a second try. */
+export const once = (env, id, until) => room(env, until).once(id);
