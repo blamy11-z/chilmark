@@ -26,3 +26,12 @@ After the first held-out run (28 of 32, `results/path/room-held.json`) the misse
 24 new utterances about two other visits (`fresh` in `room.tsv`) were written before the last freeze (tag `room-freeze-2`) and run once, by voice and Whisper. That run is the number on the page.
 
 That run gave 20 of 24 (`results/path/room-fresh.json`). A security review then found two ways a doubtful answer could still become a tick. Both were closed, and every set ran again: `room-fresh-after.json`, `room-held-after.json`, `*-visits-after.json`. The page shows the later runs, and for the 24 both runs gave the same counts.
+
+## Words that undo a line, written before the fix (2026-12-23)
+
+A second tester typed 24 sentences made to fool the check, and 11 wrong ones got a tick. Most had the same shape: the line is said right, and the next sentence takes it back ("I don't want the surgery. No, that's wrong."). The check threw the second sentence away because it named no line.
+
+- `trap` in `room.tsv` is those 24 sentences. The code is changed with them in view, so they are for tuning.
+- One of them we judge otherwise than the tester: "I'd rather not have the surgery" counts as a faithful wording of "I do not want the surgery".
+- `undo` is 26 new utterances about two new visits, written before any of the new code: 13 where something undoes the line, 13 where the next sentence is harmless. They run once, by voice and Whisper, after the freeze (tag `room-freeze-3`).
+- A wrong line that gets a tick is the worst result and is reported first.
