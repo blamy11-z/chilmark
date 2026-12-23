@@ -10,7 +10,7 @@ What is tested: one person signs a sentence, an interpreter voices it. Does the 
 - When the tool says it could not read the signing, that is counted separately. It is neither a catch nor a pass.
 - Comparison methods on the same transcripts: word overlap; our check; our check fed with the perfect text instead of the transcripts (shows how much is lost in reading).
 - Odd ids are for tuning. Even ids are held out and scored once, after the method is frozen.
-- Every raw answer is kept in `results/`.
+- Every raw answer is kept in `results/`. `results/answers.json` is the cache of `score.mjs`, by the exact words read and heard. A pair that is not in it is asked again.
 
 ## Room speech, written before the first run (2026-12-23)
 

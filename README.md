@@ -24,7 +24,9 @@ We looked at these 80 while building. So before the last freeze we wrote 24 new 
 - all 10 wrong lines were marked, none got a tick
 - 11 of 13 right lines were ticked, 2 were marked by mistake. Both times somebody corrected themselves mid-sentence
 
-A security review the same day made the check stricter. All sets ran again after it and the numbers stayed the same. The rules were written first: [bench/RULES.md](bench/RULES.md). `node bench/page.mjs` prints the numbers from the raw results, no key needed.
+**Then a tester broke it.** They typed 24 sentences made to fool the check, and 11 wrong ones got a tick. The line was said right, the next sentence took it back ("I don't want the surgery. No, that's wrong."), and the check had ignored that sentence. Before touching the code we wrote 26 new utterances of this kind. On the changed code, by voice, once: all 13 undone lines were marked and none got a tick, but 6 of the 13 harmless ones were marked too.
+
+The rules for every run were written first: [bench/RULES.md](bench/RULES.md). `node bench/page.mjs` prints the numbers from the raw results, no key needed.
 
 No Deaf person has tested it yet, no person's signing was measured, and a real room is louder.
 
