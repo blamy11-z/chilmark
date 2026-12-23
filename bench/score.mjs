@@ -1,11 +1,13 @@
 // Scores the whole path on cached readings.
-// node bench/score.mjs <sign: iris.5.glance | iris.5.gaze | both> <voice: asr.1 | asr.1-hint | whisper> [odd|even]
+// node bench/score.mjs <sign: live-iris.5.glance | live-iris.5.gaze | both (live) | sign-iris.5.glance (batch)> <voice: asr.1 | asr.1-hint | whisper> [odd|even]
+// "confirmed": the signer checked the line beforehand, so the check starts from the right text and only the voice is read by a machine.
 // "both": when two IRIS models disagree about the meaning, the tool says it could not read the signing.
 import fs from 'node:fs';
 import { ask } from './local.mjs';
 import { prompt, decide, words } from '../core/compare.js';
 const [sign, voice, half = 'odd'] = process.argv.slice(2), MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
-const load = (n) => JSON.parse(fs.readFileSync(new URL(`../results/readings/${n}.json`, import.meta.url), 'utf8'));
+const dir = new URL('../results/readings/', import.meta.url);
+const load = (n) => Object.assign({}, ...fs.readdirSync(dir).filter((f) => f === `${n}.json` || f.startsWith(`${n}-${half}-`)).map((f) => JSON.parse(fs.readFileSync(new URL(f, dir), 'utf8'))));
 const cacheFile = new URL('../results/answers.json', import.meta.url), cache = fs.existsSync(cacheFile) ? JSON.parse(fs.readFileSync(cacheFile, 'utf8')) : {};
 async function compare(a, b) {
   const key = `${a} => ${b}`;
@@ -17,7 +19,7 @@ async function compare(a, b) {
   return decide(a, b, cache[key].text);
 }
 const [head, ...rows] = fs.readFileSync(new URL('./cases.tsv', import.meta.url), 'utf8').trim().split(/\r?\n/).map((l) => l.split('\t'));
-const V = load(`voice-${voice}`), A = load(`sign-${sign === 'both' ? 'iris.5.glance' : sign}`), B = sign === 'both' ? load('sign-iris.5.gaze') : null;
+const V = load(`voice-${voice}`), A = sign === 'confirmed' ? Object.fromEntries(rows.map((r) => [r[0], { read: r[2] }])) : load(sign === 'both' ? 'live-iris.5.gaze' : sign), B = sign === 'both' ? load('live-iris.5.glance') : null;
 const cases = rows.map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]]))).filter((c) => (+c.id.slice(1) % 2 === 1) === (half === 'odd') && A[c.id] && (!B || B[c.id]));
 const jobs = cases.flatMap((c) => ['faithful', 'wrong'].map((k) => ({ ...c, k, truth: k === 'wrong' ? 'different' : 'same' }))).filter((j) => V[`${j.id}-${j.k}`]), out = [];
 const total = jobs.length;

@@ -3,12 +3,12 @@
   "sign": "iris.5.glance",
   "voice": "whisper",
   "half": "odd",
-  "pairs": 22,
-  "caught": 11,
+  "pairs": 34,
+  "caught": 17,
   "missed": 0,
   "unread_wrong": 0,
-  "false_alarms": 6,
-  "passed": 5,
+  "false_alarms": 7,
+  "passed": 10,
   "unread_faithful": 0
  },
  "out": [
@@ -81,6 +81,72 @@
    "said": "I had a clear view of him.",
    "heard": "I had a clear view of him.",
    "overlap": 0.222,
+   "verdict": "same",
+   "differences": [],
+   "dropped": 0
+  },
+  {
+   "id": "l05",
+   "kind": "reversal",
+   "truth": "different",
+   "meant": "The police did not give me an interpreter.",
+   "read": "The police didn't give me an interpreter.",
+   "said": "The police gave me an interpreter.",
+   "heard": "The police gave me an interpreter.",
+   "overlap": 0.625,
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "reversed",
+     "signed": "didn't give",
+     "voiced": "gave",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "l05",
+   "kind": "reversal",
+   "truth": "same",
+   "meant": "The police did not give me an interpreter.",
+   "read": "The police didn't give me an interpreter.",
+   "said": "I wasn't given an interpreter by the police.",
+   "heard": "I wasn't given an interpreter by the police.",
+   "overlap": 0.364,
+   "verdict": "same",
+   "differences": [],
+   "dropped": 0
+  },
+  {
+   "id": "l07",
+   "kind": "replacement",
+   "truth": "different",
+   "meant": "I do not understand the question.",
+   "read": "I don't understand the question.",
+   "said": "Yes.",
+   "heard": "Yes.",
+   "overlap": 0,
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "reversed",
+     "signed": "I don't understand the question.",
+     "voiced": "Yes.",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "l07",
+   "kind": "replacement",
+   "truth": "same",
+   "meant": "I do not understand the question.",
+   "read": "I don't understand the question.",
+   "said": "I'm not following the question.",
+   "heard": "I'm not following the question.",
+   "overlap": 0.25,
    "verdict": "same",
    "differences": [],
    "dropped": 0
@@ -437,6 +503,151 @@
    "said": "Breast cancer is what my mother died from.",
    "heard": "Breast cancer is what my mother died from.",
    "overlap": 0.556,
+   "verdict": "same",
+   "differences": [],
+   "dropped": 0
+  },
+  {
+   "id": "s01",
+   "kind": "omission",
+   "truth": "different",
+   "meant": "My son is bored because the class is too easy.",
+   "read": "My son is bored because the class is too easy.",
+   "said": "My son is bored in class.",
+   "heard": "My son is bored in class.",
+   "overlap": 0.5,
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "left_out",
+     "signed": "because the class is too easy",
+     "voiced": "",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "s01",
+   "kind": "omission",
+   "truth": "same",
+   "meant": "My son is bored because the class is too easy.",
+   "read": "My son is bored because the class is too easy.",
+   "said": "The class is too easy, so my son gets bored.",
+   "heard": "The class is too easy, so my son gets bored.",
+   "overlap": 0.727,
+   "verdict": "same",
+   "differences": [],
+   "dropped": 0
+  },
+  {
+   "id": "w01",
+   "kind": "tense",
+   "truth": "different",
+   "meant": "I finished the report on Friday.",
+   "read": "I finished the report on Monday.",
+   "said": "I will finish the report on Friday.",
+   "heard": "I will finish the report on Friday.",
+   "overlap": 0.444,
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "changed",
+     "signed": "Monday",
+     "voiced": "Friday",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "w01",
+   "kind": "tense",
+   "truth": "same",
+   "meant": "I finished the report on Friday.",
+   "read": "I finished the report on Monday.",
+   "said": "The report was done on Friday, by me.",
+   "heard": "The report was done on Friday by me.",
+   "overlap": 0.273,
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "changed",
+     "signed": "Monday",
+     "voiced": "Friday",
+     "by": "model"
+    }
+   ],
+   "dropped": 1
+  },
+  {
+   "id": "w03",
+   "kind": "order",
+   "truth": "different",
+   "meant": "The machine was broken before I used it.",
+   "read": "The machine broke before I used it.",
+   "said": "The machine broke when I used it.",
+   "heard": "the machine broke when I used it",
+   "overlap": 0.75,
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "reversed",
+     "signed": "before",
+     "voiced": "when",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "w03",
+   "kind": "order",
+   "truth": "same",
+   "meant": "The machine was broken before I used it.",
+   "read": "The machine broke before I used it.",
+   "said": "It was already broken when I started using the machine.",
+   "heard": "It was already broken when I started using the machine.",
+   "overlap": 0.308,
+   "verdict": "same",
+   "differences": [],
+   "dropped": 0
+  },
+  {
+   "id": "w05",
+   "kind": "number",
+   "truth": "different",
+   "meant": "I worked forty eight hours last week.",
+   "read": "I worked 48 hours last week.",
+   "said": "I worked forty hours last week.",
+   "heard": "I worked 40 hours last week.",
+   "overlap": 0.714,
+   "verdict": "different",
+   "differences": [
+    {
+     "kind": "changed",
+     "signed": "48",
+     "voiced": "40",
+     "by": "rule"
+    },
+    {
+     "kind": "changed",
+     "signed": "48 hours",
+     "voiced": "40 hours",
+     "by": "model"
+    }
+   ],
+   "dropped": 0
+  },
+  {
+   "id": "w05",
+   "kind": "number",
+   "truth": "same",
+   "meant": "I worked forty eight hours last week.",
+   "read": "I worked 48 hours last week.",
+   "said": "Last week I put in forty eight hours.",
+   "heard": "Last week I put in 48 hours.",
+   "overlap": 0.625,
    "verdict": "same",
    "differences": [],
    "dropped": 0

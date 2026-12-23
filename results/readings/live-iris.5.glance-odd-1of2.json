@@ -1,0 +1,62 @@
+{
+ "m01": {
+  "said": "I am allergic to penicillin.",
+  "read": "I'm allergic to penicillin.",
+  "confidence": 0.9832969158040367,
+  "ms": 1165
+ },
+ "m05": {
+  "said": "My left knee hurts when I climb stairs.",
+  "read": "My lungs hurt when I climb the stairs.",
+  "confidence": 0.9749782078762607,
+  "ms": 1427
+ },
+ "m09": {
+  "said": "My daughter has had a fever for two days.",
+  "read": "My daughter has had a fever for two days.",
+  "confidence": 0.9931270409595978,
+  "ms": 1159
+ },
+ "m13": {
+  "said": "I need to eat something first because I have diabetes.",
+  "read": "I need to eat something first because I have to take medicine.",
+  "confidence": 0.9662478908429435,
+  "ms": 1219
+ },
+ "m17": {
+  "said": "My mother died of breast cancer.",
+  "read": "I will be the death of breast cancer.",
+  "confidence": 0.9839989936178174,
+  "ms": 1041
+ },
+ "l03": {
+  "said": "I saw him clearly.",
+  "read": "I saw him clearly.",
+  "confidence": 0.9966121029674794,
+  "ms": 1632
+ },
+ "l07": {
+  "said": "I do not understand the question.",
+  "read": "I don't understand.",
+  "confidence": 0.6392926916277917,
+  "ms": 2038
+ },
+ "w03": {
+  "said": "The machine was broken before I used it.",
+  "read": "The machine broke before I used it.",
+  "confidence": 0.9994504868659225,
+  "ms": 1320
+ },
+ "s01": {
+  "said": "My son is bored because the class is too easy.",
+  "read": "My son is bored because his class is too easy.",
+  "confidence": 0.9993101717861754,
+  "ms": 2146
+ },
+ "s05": {
+  "said": "Another student is hitting my daughter.",
+  "read": "Another student hit my daughter.",
+  "confidence": 0.999984744403348,
+  "ms": 1379
+ }
+}

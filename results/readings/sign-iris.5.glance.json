@@ -207,6 +207,70 @@
    "input_seconds": 2.7
   }
  },
+ "s01": {
+  "said": "My son is bored because the class is too easy.",
+  "read": "My son is bored because the class is too easy.",
+  "ms": 42105,
+  "usage": {
+   "input_seconds": 2.9
+  }
+ },
+ "s02": {
+  "said": "He understands the math but the English is hard.",
+  "read": "He understands math, but English is hard for him.",
+  "ms": 22292,
+  "usage": {
+   "input_seconds": 2.633
+  }
+ },
+ "s03": {
+  "said": "She was sick on Monday and Tuesday.",
+  "read": "He's sick on Monday and Tuesday.",
+  "ms": 28890,
+  "usage": {
+   "input_seconds": 2.1
+  }
+ },
+ "s04": {
+  "said": "I want him to stay in the same class.",
+  "read": "Maybe I'll stay in the same class.",
+  "ms": 41492,
+  "usage": {
+   "input_seconds": 2.067
+  }
+ },
+ "s05": {
+  "said": "Another student is hitting my daughter.",
+  "read": "Another student hit my daughter.",
+  "ms": 23409,
+  "usage": {
+   "input_seconds": 2.2
+  }
+ },
+ "s06": {
+  "said": "We already met with the teacher twice.",
+  "read": "We've met with the teacher twice.",
+  "ms": 58382,
+  "usage": {
+   "input_seconds": 2.233
+  }
+ },
+ "s07": {
+  "said": "She reads with her grandmother every night.",
+  "read": "She reads with her grandmother every night.",
+  "ms": 41529,
+  "usage": {
+   "input_seconds": 2.7
+  }
+ },
+ "s08": {
+  "said": "Please send me the test results by email.",
+  "read": "Please send me the test results by email.",
+  "ms": 34905,
+  "usage": {
+   "input_seconds": 2.7
+  }
+ },
  "w01": {
   "said": "I finished the report on Friday.",
   "read": "I finished the report on Monday.",
@@ -229,6 +293,30 @@
   "ms": 40727,
   "usage": {
    "input_seconds": 2.633
+  }
+ },
+ "w04": {
+  "said": "I want to apply for the manager job.",
+  "read": "I'm waiting for the manager's job.",
+  "ms": 60773,
+  "usage": {
+   "input_seconds": 2.5
+  }
+ },
+ "w05": {
+  "said": "I worked forty eight hours last week.",
+  "read": "I worked 48 hours last week.",
+  "ms": 54150,
+  "usage": {
+   "input_seconds": 2.333
+  }
+ },
+ "w06": {
+  "said": "I disagree with this review.",
+  "read": "I disagree with this review.",
+  "ms": 24572,
+  "usage": {
+   "input_seconds": 1.867
   }
  }
 }

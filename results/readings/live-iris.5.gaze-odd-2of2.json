@@ -1,0 +1,62 @@
+{
+ "m03": {
+  "said": "I stopped taking the blue pills last week.",
+  "read": "I stopped taking the blue pills last week.",
+  "confidence": 0.9801798175678089,
+  "ms": 2635
+ },
+ "m07": {
+  "said": "Should I take the shot before the pill?",
+  "read": "Should I take the flu shot before or after I get the COVID vaccine?",
+  "confidence": 0.8231657600637547,
+  "ms": 3050
+ },
+ "m11": {
+  "said": "I do not want the surgery.",
+  "read": "I've done surgery.",
+  "confidence": 0.9842632131606662,
+  "ms": 2652
+ },
+ "m15": {
+  "said": "I take two pills in the morning and one at night.",
+  "read": "I take two pills in the morning and one at night.",
+  "confidence": 0.9852133819198394,
+  "ms": 2913
+ },
+ "l01": {
+  "said": "I was not driving the car.",
+  "read": "I'm not driving.",
+  "confidence": 0.9845106288411029,
+  "ms": 3299
+ },
+ "l05": {
+  "said": "The police did not give me an interpreter.",
+  "read": "They didn't give me an interpreter.",
+  "confidence": 0.945485092245404,
+  "ms": 3134
+ },
+ "w01": {
+  "said": "I finished the report on Friday.",
+  "read": "I finished the report on Monday.",
+  "confidence": 0.9967518266220095,
+  "ms": 2524
+ },
+ "w05": {
+  "said": "I worked forty eight hours last week.",
+  "read": "I worked four hours last week.",
+  "confidence": 0.9979742466775705,
+  "ms": 2053
+ },
+ "s03": {
+  "said": "She was sick on Monday and Tuesday.",
+  "read": "He was sick on Monday and Tuesday.",
+  "confidence": 0.9965681044904005,
+  "ms": 2565
+ },
+ "s07": {
+  "said": "She reads with her grandmother every night.",
+  "read": "She reads with her grandmother every night.",
+  "confidence": 0.9977535246774889,
+  "ms": 2497
+ }
+}
