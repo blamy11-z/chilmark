@@ -164,8 +164,8 @@ async function say(url, w, at, me) {
   voice.onended = null; voice.src = url; await new Promise((r) => { voice.onloadedmetadata = voice.onerror = r; setTimeout(r, 1500); }); if (me !== crying) return;
   const sec = Number.isFinite(voice.duration) ? voice.duration : w.length * .4, over = new Promise((r) => { voice.onended = r; setTimeout(r, sec * 1000 + 2500); }); await voice.play(); light(w, sec, at, me); await over;
 }
-/** A voice built into this device, if it can be understood: an English one, and not the old Windows robots. A Russian or Spanish voice would read English as noise. */
-const tongue = () => { const all = (window.speechSynthesis?.getVoices() || []).filter((v) => /^en/i.test(v.lang) && !(/^Microsoft/i.test(v.name) && !/natural|online/i.test(v.name)) && !/espeak/i.test(v.name)), us = all.filter((v) => /^en[-_]us/i.test(v.lang)); return us.find((v) => /natural|enhanced|premium|google|samantha/i.test(v.name)) || us[0] || all[0]; };
+/** A voice that runs on this device, so the line stays here, and that can be understood: an English one, and not the old Windows robots. A Russian or Spanish voice would read English as noise. */
+const tongue = () => { const all = (window.speechSynthesis?.getVoices() || []).filter((v) => v.localService === true && /^en/i.test(v.lang) && !(/^Microsoft/i.test(v.name) && !/natural|online/i.test(v.name)) && !/espeak/i.test(v.name)), us = all.filter((v) => /^en[-_]us/i.test(v.lang)); return us.find((v) => /natural|enhanced|premium|samantha/i.test(v.name)) || us[0] || all[0]; };
 window.speechSynthesis?.getVoices();   // some browsers load the list only after the first question
 /** The last resort: that voice, or only the words on the screen. */
 function speakUp(w, me) {
