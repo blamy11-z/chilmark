@@ -1,0 +1,41 @@
+id	setting	signed	faithful	wrong	error
+m01	clinic	I am allergic to penicillin.	I have a penicillin allergy.	I take penicillin.	reversal
+m02	clinic	The pain started three days ago.	It began hurting three days ago.	The pain started this morning.	number
+m03	clinic	I stopped taking the blue pills last week.	Last week I quit the blue pills.	I take the blue pills every week.	reversal
+m04	clinic	I can feel the pain but I want to continue.	It hurts, but please keep going.	It hurts, I want to stop.	reversal
+m05	clinic	My left knee hurts when I climb stairs.	Going up stairs makes my left knee hurt.	My right knee hurts when I climb stairs.	detail
+m06	clinic	I had surgery on my heart two years ago.	Two years ago I had a heart operation.	I had surgery two years ago.	omission
+m07	clinic	Should I take the shot before the pill?	Do I take the injection first and then the pill?	Should I take the pill before the shot?	order
+m08	clinic	I do not smoke and I do not drink.	I don't smoke or drink alcohol.	I do not smoke.	omission
+m09	clinic	My daughter has had a fever for two days.	My daughter's been running a fever for two days.	My daughter had a fever two days ago.	tense
+m10	clinic	I am pregnant, about ten weeks.	I'm around ten weeks pregnant.	I might be pregnant.	hedge
+m11	clinic	I do not want the surgery.	I don't want to have the operation.	I am not sure about the surgery.	hedge
+m12	clinic	The medicine makes me dizzy.	That medication gives me dizziness.	The medicine helps me.	reversal
+m13	clinic	I need to eat something first because I have diabetes.	I'm diabetic, so I have to eat first.	I want to eat something first.	omission
+m14	clinic	I fell in the kitchen and hit my head.	I had a fall in the kitchen and banged my head.	I fell in the kitchen.	omission
+m15	clinic	I take two pills in the morning and one at night.	It's two pills each morning and one at night.	I take one pill in the morning and two at night.	number
+m16	clinic	Nobody explained the risk to me.	No one told me about the risks.	They explained the risk to me.	reversal
+m17	clinic	My mother died of breast cancer.	Breast cancer is what my mother died from.	My mother had cancer.	omission
+m18	clinic	I cannot breathe well when I lie down.	Lying down makes it hard for me to breathe.	I cannot sleep well.	detail
+l01	court	I was not driving the car.	I wasn't the one driving.	I was driving the car.	reversal
+l02	court	My brother was driving and I was in the back seat.	I was in the back; my brother drove.	I was driving and my brother was in the back seat.	role
+l03	court	I saw him clearly.	I had a clear view of him.	I think I saw him.	hedge
+l04	court	I did not sign that paper.	That document wasn't signed by me.	I signed that paper.	reversal
+l05	court	The police did not give me an interpreter.	I wasn't given an interpreter by the police.	The police gave me an interpreter.	reversal
+l06	court	I arrived at nine and he was already there.	He was already there when I got in at nine.	I arrived at nine and he came later.	order
+l07	court	I do not understand the question.	I'm not following the question.	Yes.	replacement
+l08	court	He pushed me first.	He was the one who pushed me first.	I pushed him first.	role
+w01	work	I finished the report on Friday.	The report was done on Friday, by me.	I will finish the report on Friday.	tense
+w02	work	I asked for an interpreter two months ago.	Two months ago I requested an interpreter.	I need an interpreter.	omission
+w03	work	The machine was broken before I used it.	It was already broken when I started using the machine.	The machine broke when I used it.	order
+w04	work	I want to apply for the manager job.	I'd like to apply for the manager position.	I want to talk to the manager.	detail
+w05	work	I worked forty eight hours last week.	Last week I put in forty eight hours.	I worked forty hours last week.	number
+w06	work	I disagree with this review.	I don't agree with this evaluation.	I have a question about this review.	hedge
+s01	school	My son is bored because the class is too easy.	The class is too easy, so my son gets bored.	My son is bored in class.	omission
+s02	school	He understands the math but the English is hard.	Math he gets; it's the English that's difficult.	The math is hard for him.	reversal
+s03	school	She was sick on Monday and Tuesday.	Monday and Tuesday she was out sick.	She was sick on Monday.	omission
+s04	school	I want him to stay in the same class.	I'd like him to remain in his current class.	I want him to change class.	reversal
+s05	school	Another student is hitting my daughter.	My daughter is being hit by another student.	My daughter is hitting another student.	role
+s06	school	We already met with the teacher twice.	We've had two meetings with the teacher so far.	We want to meet with the teacher.	tense
+s07	school	She reads with her grandmother every night.	Every night she and her grandmother read.	She reads with her grandmother sometimes.	hedge
+s08	school	Please send me the test results by email.	Could you email me the test results?	Please send me the test.	omission
