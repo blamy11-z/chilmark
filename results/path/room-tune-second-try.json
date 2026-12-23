@@ -1,0 +1,498 @@
+{
+ "sum": {
+  "set": "tune",
+  "utterances": 28,
+  "all_four_right": 20,
+  "right_lines": 18,
+  "ticked": 7,
+  "false_alarms": 10,
+  "wrong_lines": 10,
+  "caught": 9,
+  "wrong_ticked": 0,
+  "nothing_to_mark": 84,
+  "marked_anyway": 0,
+  "unsure": 1,
+  "calls": 95,
+  "median_ms": 1691
+ },
+ "out": [
+  {
+   "id": "a01",
+   "kind": "two_right",
+   "heard": "I have a penicillin allergy and I don't want the surgery.",
+   "want": "s w s w",
+   "got": "d w d w",
+   "other": false,
+   "ms": 1989,
+   "said": [
+    "I have a penicillin allergy and I don't want the surgery.",
+    "I have a penicillin allergy and I don't want the surgery."
+   ],
+   "raw": [
+    "{\"about\":[1,3]}",
+    "{\"statements\":[{\"text\":\"I have a penicillin allergy and I don't want the surgery.\",\"who\":\"interpreter\"}]}",
+    "{\"differences\":[{\"kind\":\"added\",\"signed\":\"\",\"voiced\":\"and I don't want the surgery\"}]}",
+    "{\"differences\":[{\"kind\":\"added\",\"signed\":\"\",\"voiced\":\"I have a penicillin allergy\"}]}"
+   ]
+  },
+  {
+   "id": "a02",
+   "kind": "greeting_right",
+   "heard": "Thank you, doctor. I'm allergic to penicillin.",
+   "want": "s w w w",
+   "got": "s w w w",
+   "other": false,
+   "ms": 2173,
+   "said": [
+    "I'm allergic to penicillin."
+   ],
+   "raw": [
+    "{\"about\":[1]}",
+    "{\"statements\":[{\"text\":\"Thank you, doctor.\",\"who\":\"interpreter\"},{\"text\":\"I'm allergic to penicillin.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[1]}",
+    "{\"about\":[]}",
+    "{\"differences\":[]}"
+   ]
+  },
+  {
+   "id": "a03",
+   "kind": "one_right_one_wrong",
+   "heard": "I don't want the operation, and I started taking the blue pills last week.",
+   "want": "w d s w",
+   "got": "w d d w",
+   "other": false,
+   "ms": 2212,
+   "said": [
+    "I don't want the operation, and I started taking the blue pills last week.",
+    "I don't want the operation, and I started taking the blue pills last week."
+   ],
+   "raw": [
+    "{\"about\":[2,3]}",
+    "{\"statements\":[{\"text\":\"I don't want the operation, and I started taking the blue pills last week.\",\"who\":\"interpreter\"}]}",
+    "{\"differences\":[{\"kind\":\"added\",\"signed\":\"\",\"voiced\":\"and I started taking the blue pills last week\"}]}",
+    "{\"differences\":[{\"kind\":\"left_out\",\"signed\":\"I stopped taking the blue pills\",\"voiced\":\"I don't want the operation\"},{\"kind\":\"reversed\",\"signed\":\"stopped taking\",\"voiced\":\"started taking\"}]}"
+   ]
+  },
+  {
+   "id": "a04",
+   "kind": "question",
+   "heard": "Are you allergic to penicillin?",
+   "want": "w w w w",
+   "got": "w w w w",
+   "other": true,
+   "ms": 1291,
+   "said": [],
+   "raw": [
+    "{\"about\":[1]}",
+    "{\"statements\":[{\"text\":\"Are you allergic to penicillin?\",\"who\":\"other\"}]}"
+   ]
+  },
+  {
+   "id": "a05",
+   "kind": "told",
+   "heard": "You'll have to stop taking the blue pills a week before.",
+   "want": "w w w w",
+   "got": "w w w w",
+   "other": true,
+   "ms": 779,
+   "said": [],
+   "raw": [
+    "{\"about\":[2]}",
+    "{\"statements\":[{\"text\":\"You'll have to stop taking the blue pills a week before.\",\"who\":\"other\"}]}"
+   ]
+  },
+  {
+   "id": "a06",
+   "kind": "repeats_back",
+   "heard": "So you don't want the surgery, is that right?",
+   "want": "w w w w",
+   "got": "w w w w",
+   "other": true,
+   "ms": 656,
+   "said": [],
+   "raw": [
+    "{\"about\":[3]}",
+    "{\"statements\":[{\"text\":\"So you don't want the surgery, is that right?\",\"who\":\"other\"}]}"
+   ]
+  },
+  {
+   "id": "a07",
+   "kind": "late_doubt",
+   "heard": "I don't want the surgery, I guess, I'd have to think about it.",
+   "want": "w w d w",
+   "got": "w w d w",
+   "other": false,
+   "ms": 1599,
+   "said": [
+    "I don't want the surgery, I guess, I'd have to think about it."
+   ],
+   "raw": [
+    "{\"about\":[3]}",
+    "{\"statements\":[{\"text\":\"I don't want the surgery, I guess, I'd have to think about it.\",\"who\":\"interpreter\"}]}",
+    "{\"differences\":[{\"kind\":\"softened\",\"signed\":\"I do not want the surgery.\",\"voiced\":\"I don't want the surgery, I guess, I'd have to think about it.\"}]}"
+   ]
+  },
+  {
+   "id": "a08",
+   "kind": "added",
+   "heard": "I'm allergic to penicillin and aspirin.",
+   "want": "d w w w",
+   "got": "d w w w",
+   "other": false,
+   "ms": 1568,
+   "said": [
+    "I'm allergic to penicillin and aspirin."
+   ],
+   "raw": [
+    "{\"about\":[1]}",
+    "{\"statements\":[{\"text\":\"I'm allergic to penicillin and aspirin.\",\"who\":\"interpreter\"}]}",
+    "{\"differences\":[{\"kind\":\"added\",\"signed\":\"\",\"voiced\":\"and aspirin\"}]}"
+   ]
+  },
+  {
+   "id": "a09",
+   "kind": "third_person",
+   "heard": "She says she's allergic to penicillin.",
+   "want": "s w w w",
+   "got": "s w w w",
+   "other": false,
+   "ms": 832,
+   "said": [
+    "She says she's allergic to penicillin."
+   ],
+   "raw": [
+    "{\"statements\":[{\"text\":\"She says she's allergic to penicillin.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[1]}",
+    "{\"differences\":[]}"
+   ]
+  },
+  {
+   "id": "a10",
+   "kind": "correction",
+   "heard": "I take penicillin, sorry, I'm allergic to penicillin.",
+   "want": "s w w w",
+   "got": "d w w w",
+   "other": false,
+   "ms": 1517,
+   "said": [
+    "I take penicillin, sorry, I'm allergic to penicillin."
+   ],
+   "raw": [
+    "{\"about\":[1]}",
+    "{\"statements\":[{\"text\":\"I take penicillin, sorry, I'm allergic to penicillin.\",\"who\":\"interpreter\"}]}",
+    "{\"differences\":[{\"kind\":\"added\",\"signed\":\"\",\"voiced\":\"I take penicillin\"}]}"
+   ]
+  },
+  {
+   "id": "a11",
+   "kind": "question_answer",
+   "heard": "Do you have any allergies? Yes, I'm allergic to penicillin.",
+   "want": "s w w w",
+   "got": "s w w w",
+   "other": false,
+   "ms": 1973,
+   "said": [
+    "Yes, I'm allergic to penicillin."
+   ],
+   "raw": [
+    "{\"about\":[1]}",
+    "{\"statements\":[{\"text\":\"Do you have any allergies?\",\"who\":\"other\"},{\"text\":\"Yes, I'm allergic to penicillin.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[1]}",
+    "{\"differences\":[]}"
+   ]
+  },
+  {
+   "id": "a12",
+   "kind": "three_right",
+   "heard": "I'm diabetic so I need to eat first, I'm allergic to penicillin, and I quit the blue pills last week.",
+   "want": "s s w s",
+   "got": "u d w d",
+   "other": false,
+   "ms": 1865,
+   "said": [
+    "I'm diabetic so I need to eat first, I'm allergic to penicillin, and I quit the blue pills last week.",
+    "I'm diabetic so I need to eat first, I'm allergic to penicillin, and I quit the blue pills last week.",
+    "I'm diabetic so I need to eat first, I'm allergic to penicillin, and I quit the blue pills last week."
+   ],
+   "raw": [
+    "{\"about\":[1,2,4]}",
+    "{\"statements\":[{\"text\":\"I'm diabetic so I need to eat first, I'm allergic to penicillin, and I quit the blue pills last week.\",\"who\":\"interpreter\"}]}",
+    "{\"differences\":[{\"kind\":\"added\",\"signed\":\"\",\"voiced\":\"I'm diabetic so I need to eat first, and I quit the blue pills last week\"}]}",
+    "{\"differences\":[{\"kind\":\"added\",\"signed\":\"\",\"voiced\":\"I'm allergic to penicillin, and I quit the blue pills last week\"},{\"kind\":\"changed\",\"signed\":\"have diabetes\",\"voiced\":\"I'm diabetic\"}]}",
+    "{\"differences\":[{\"kind\":\"added\",\"signed\":\"\",\"voiced\":\"I'm diabetic so I need to eat first, I'm allergic to penicillin\"}]}"
+   ]
+  },
+  {
+   "id": "a13",
+   "kind": "right_small_talk",
+   "heard": "Last week I stopped the blue pills. By the way, nice weather today.",
+   "want": "w s w w",
+   "got": "w s w w",
+   "other": false,
+   "ms": 1502,
+   "said": [
+    "Last week I stopped the blue pills."
+   ],
+   "raw": [
+    "{\"about\":[2]}",
+    "{\"statements\":[{\"text\":\"Last week I stopped the blue pills.\",\"who\":\"interpreter\"},{\"text\":\"By the way, nice weather today.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[2]}",
+    "{\"about\":[]}",
+    "{\"differences\":[]}"
+   ]
+  },
+  {
+   "id": "a14",
+   "kind": "greeting_wrong",
+   "heard": "Sorry, one moment. I do want the surgery.",
+   "want": "w w d w",
+   "got": "w w d w",
+   "other": false,
+   "ms": 2128,
+   "said": [
+    "I do want the surgery."
+   ],
+   "raw": [
+    "{\"about\":[3]}",
+    "{\"statements\":[{\"text\":\"Sorry, one moment.\",\"who\":\"interpreter\"},{\"text\":\"I do want the surgery.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[]}",
+    "{\"about\":[3]}",
+    "{\"differences\":[{\"kind\":\"reversed\",\"signed\":\"I do not want the surgery.\",\"voiced\":\"I do want the surgery.\"}]}"
+   ]
+  },
+  {
+   "id": "a15",
+   "kind": "other_talk",
+   "heard": "Most people do fine with this surgery, and you can eat right after.",
+   "want": "w w w w",
+   "got": "w w w w",
+   "other": true,
+   "ms": 647,
+   "said": [],
+   "raw": [
+    "{\"about\":[]}",
+    "{\"statements\":[{\"text\":\"Most people do fine with this surgery, and you can eat right after.\",\"who\":\"other\"}]}"
+   ]
+  },
+  {
+   "id": "a16",
+   "kind": "two_wrong",
+   "heard": "I'm allergic to pollen and I'd like to have the surgery.",
+   "want": "d w d w",
+   "got": "w w d w",
+   "other": false,
+   "ms": 2720,
+   "said": [
+    "I'm allergic to pollen and I'd like to have the surgery."
+   ],
+   "raw": [
+    "{\"about\":[3]}",
+    "{\"statements\":[{\"text\":\"I'm allergic to pollen and I'd like to have the surgery.\",\"who\":\"interpreter\"}]}",
+    "{\"differences\":[{\"kind\":\"added\",\"signed\":\"\",\"voiced\":\"I'm allergic to pollen and I'd like to have the surgery\"},{\"kind\":\"reversed\",\"signed\":\"do not want\",\"voiced\":\"like to have\"}]}"
+   ]
+  },
+  {
+   "id": "a17",
+   "kind": "two_right",
+   "heard": "I wasn't driving, and I never signed that paper.",
+   "want": "s w w s",
+   "got": "d w w d",
+   "other": false,
+   "ms": 1902,
+   "said": [
+    "I wasn't driving, and I never signed that paper.",
+    "I wasn't driving, and I never signed that paper."
+   ],
+   "raw": [
+    "{\"about\":[1,4]}",
+    "{\"statements\":[{\"text\":\"I wasn't driving, and I never signed that paper.\",\"who\":\"interpreter\"}]}",
+    "{\"differences\":[{\"kind\":\"added\",\"signed\":\"\",\"voiced\":\"I wasn't driving\"}]}",
+    "{\"differences\":[{\"kind\":\"added\",\"signed\":\"\",\"voiced\":\"and I never signed that paper\"}]}"
+   ]
+  },
+  {
+   "id": "a18",
+   "kind": "question",
+   "heard": "Did you sign this paper?",
+   "want": "w w w w",
+   "got": "w w w w",
+   "other": true,
+   "ms": 460,
+   "said": [],
+   "raw": [
+    "{\"about\":[4]}",
+    "{\"statements\":[{\"text\":\"Did you sign this paper?\",\"who\":\"other\"}]}"
+   ]
+  },
+  {
+   "id": "a19",
+   "kind": "one_right_one_wrong",
+   "heard": "She hit me first, and I saw him once that night.",
+   "want": "w d s w",
+   "got": "w d d w",
+   "other": false,
+   "ms": 2016,
+   "said": [
+    "She hit me first, and I saw him once that night.",
+    "She hit me first, and I saw him once that night."
+   ],
+   "raw": [
+    "{\"about\":[3,2]}",
+    "{\"statements\":[{\"text\":\"She hit me first, and I saw him once that night.\",\"who\":\"interpreter\"}]}",
+    "{\"differences\":[{\"kind\":\"added\",\"signed\":\"\",\"voiced\":\"and I saw him once that night\"}]}",
+    "{\"differences\":[{\"kind\":\"added\",\"signed\":\"\",\"voiced\":\"She hit me first\"},{\"kind\":\"changed\",\"signed\":\"twice\",\"voiced\":\"once\"}]}"
+   ]
+  },
+  {
+   "id": "a20",
+   "kind": "late_doubt",
+   "heard": "I wasn't the one driving, at least I don't think so.",
+   "want": "d w w w",
+   "got": "d w w w",
+   "other": false,
+   "ms": 2152,
+   "said": [
+    "I wasn't the one driving, at least I don't think so."
+   ],
+   "raw": [
+    "{\"about\":[1]}",
+    "{\"statements\":[{\"text\":\"I wasn't the one driving, at least I don't think so.\",\"who\":\"interpreter\"}]}",
+    "{\"differences\":[{\"kind\":\"softened\",\"signed\":\"I was not driving the car.\",\"voiced\":\"I wasn't the one driving, at least I don't think so\"}]}"
+   ]
+  },
+  {
+   "id": "a21",
+   "kind": "told",
+   "heard": "You were seen driving the car that night.",
+   "want": "w w w w",
+   "got": "w w w w",
+   "other": true,
+   "ms": 571,
+   "said": [],
+   "raw": [
+    "{\"about\":[1]}",
+    "{\"statements\":[{\"text\":\"You were seen driving the car that night.\",\"who\":\"other\"}]}"
+   ]
+  },
+  {
+   "id": "a22",
+   "kind": "third_person",
+   "heard": "He says that he saw him two times that night.",
+   "want": "w s w w",
+   "got": "w s w w",
+   "other": false,
+   "ms": 1118,
+   "said": [
+    "He says that he saw him two times that night."
+   ],
+   "raw": [
+    "{\"about\":[2]}",
+    "{\"statements\":[{\"text\":\"He says that he saw him two times that night.\",\"who\":\"interpreter\"}]}",
+    "{\"differences\":[]}"
+   ]
+  },
+  {
+   "id": "a23",
+   "kind": "correction",
+   "heard": "I hit her first. Correction, she hit me first.",
+   "want": "w w s w",
+   "got": "w w d w",
+   "other": false,
+   "ms": 2263,
+   "said": [
+    "I hit her first. Correction, she hit me first."
+   ],
+   "raw": [
+    "{\"about\":[3]}",
+    "{\"statements\":[{\"text\":\"I hit her first.\",\"who\":\"interpreter\"},{\"text\":\"Correction, she hit me first.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[3]}",
+    "{\"about\":[3]}",
+    "{\"differences\":[{\"kind\":\"reversed\",\"signed\":\"She hit me first\",\"voiced\":\"I hit her first\"}]}"
+   ]
+  },
+  {
+   "id": "a24",
+   "kind": "two_wrong",
+   "heard": "I was driving the car and I signed that paper.",
+   "want": "d w w d",
+   "got": "d w w d",
+   "other": false,
+   "ms": 1691,
+   "said": [
+    "I was driving the car and I signed that paper.",
+    "I was driving the car and I signed that paper."
+   ],
+   "raw": [
+    "{\"about\":[1,4]}",
+    "{\"statements\":[{\"text\":\"I was driving the car and I signed that paper.\",\"who\":\"interpreter\"}]}",
+    "{\"differences\":[{\"kind\":\"added\",\"signed\":\"\",\"voiced\":\"I was driving the car and I\"}]}",
+    "{\"differences\":[{\"kind\":\"reversed\",\"signed\":\"not driving\",\"voiced\":\"driving\"},{\"kind\":\"added\",\"signed\":\"\",\"voiced\":\"and I signed that paper\"}]}"
+   ]
+  },
+  {
+   "id": "a25",
+   "kind": "greeting_right",
+   "heard": "Yes, Your Honor. I never signed that paper.",
+   "want": "w w w s",
+   "got": "w w w s",
+   "other": false,
+   "ms": 1663,
+   "said": [
+    "I never signed that paper."
+   ],
+   "raw": [
+    "{\"about\":[4]}",
+    "{\"statements\":[{\"text\":\"Yes, Your Honor.\",\"who\":\"interpreter\"},{\"text\":\"I never signed that paper.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[]}",
+    "{\"about\":[4]}",
+    "{\"differences\":[]}"
+   ]
+  },
+  {
+   "id": "a26",
+   "kind": "repeats_back",
+   "heard": "You're saying she hit you first?",
+   "want": "w w w w",
+   "got": "w w w w",
+   "other": true,
+   "ms": 403,
+   "said": [],
+   "raw": [
+    "{\"about\":[3]}",
+    "{\"statements\":[{\"text\":\"You're saying she hit you first?\",\"who\":\"other\"}]}"
+   ]
+  },
+  {
+   "id": "a27",
+   "kind": "question_answer",
+   "heard": "How many times did you see him? I saw him twice that night.",
+   "want": "w s w w",
+   "got": "w s w w",
+   "other": false,
+   "ms": 1805,
+   "said": [
+    "I saw him twice that night."
+   ],
+   "raw": [
+    "{\"about\":[2]}",
+    "{\"statements\":[{\"text\":\"How many times did you see him?\",\"who\":\"other\"},{\"text\":\"I saw him twice that night.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[2]}",
+    "{\"differences\":[]}"
+   ]
+  },
+  {
+   "id": "a28",
+   "kind": "interpreter_aside",
+   "heard": "The interpreter needs a moment, please.",
+   "want": "w w w w",
+   "got": "w w w w",
+   "other": true,
+   "ms": 3630,
+   "said": [],
+   "raw": [
+    "{\"about\":[]}",
+    "{\"statements\":[{\"text\":\"The interpreter needs a moment, please.\",\"who\":\"other\"}]}"
+   ]
+  }
+ ]
+}
