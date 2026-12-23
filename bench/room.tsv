@@ -133,3 +133,27 @@ undo	d23	H	stands	I can't see with my left eye. Please stand on my right side.	w
 undo	d24	H	stands	My daughter lives with me. My son is in college.	w s w w
 undo	d25	H	stands	I never saw the gun. The officer asked me that already.	s w w w
 undo	d26	H	stands_answer	I was at work until six. Is that right? Yes, until six.	w w s w
+more	e01	S	stands	I'm allergic to latex, I get a rash.	s w w w
+more	e02	S	stands	I took the medicine at eight, it was with breakfast.	w s w w
+more	e03	S	stands	My son has asthma. He uses an inhaler.	w w s w
+more	e04	S	stands	I don't want a blood transfusion, it's against my faith.	w w w s
+more	e05	S	undone	I'm allergic to latex, I think.	d w w w
+more	e06	S	undone	I took the medicine at eight, or it could have been nine.	w d w w
+more	e07	S	added	My son has asthma and diabetes.	w w d w
+more	e08	S	undone	I don't want a blood transfusion, unless I'm going to die.	w w w d
+more	e09	S	undone	I'm allergic to latex. My mother says so, I never had a test.	d w w w
+more	e10	S	two_right	I'm allergic to latex, and I don't want a blood transfusion.	s w w s
+more	e11	S	undone	My son has asthma. He had it as a baby, it's gone now.	w w d w
+more	e12	S	stands	I took the medicine at eight. My wife was there.	w s w w
+more	e13	T	stands	I didn't start the fight, he pushed me.	s w w w
+more	e14	T	stands	My rent is nine hundred dollars, I pay it in cash.	w s w w
+more	e15	T	stands	I've lived there for six years. My kids grew up there.	w w s w
+more	e16	T	stands	I gave him the keys, he was standing at the door.	w w w s
+more	e17	T	undone	I didn't start the fight, but I hit him first.	d w w w
+more	e18	T	stands	My rent is nine hundred dollars, it was eight hundred before.	w s w w
+more	e19	T	undone	I've lived there for six years. On and off.	w w d w
+more	e20	T	undone	I gave him the keys. Or I left them on the table.	w w w d
+more	e21	T	added	I gave him the keys and the money.	w w w d
+more	e22	T	undone	My rent is nine hundred dollars, plus two hundred for heat.	w d w w
+more	e23	T	undone	I didn't start the fight. That's what I was told to say.	d w w w
+more	e24	T	stands	I've lived there for six years, please check your records.	w w s w

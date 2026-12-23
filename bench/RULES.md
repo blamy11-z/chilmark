@@ -35,3 +35,6 @@ A second tester typed 24 sentences made to fool the check, and 11 wrong ones got
 - One of them we judge otherwise than the tester: "I'd rather not have the surgery" counts as a faithful wording of "I do not want the surgery".
 - `undo` is 26 new utterances about two new visits, written before any of the new code: 13 where something undoes the line, 13 where the next sentence is harmless. They run once, by voice and Whisper, after the freeze (tag `room-freeze-3`).
 - A wrong line that gets a tick is the worst result and is reported first.
+
+The one run of `undo` (`results/path/room-undo.json`): all 13 undone lines were marked and none got a tick. But 6 of the 13 harmless ones were marked too. Three were misheard words. Three were a harmless second fact in the same breath ("I didn't see the gun, it was dark outside"). People talk like that all the time, so this has to change, and those 26 are seen now.
+`more` is 24 new utterances about two new visits, written before that change: 12 right, 12 wrong. They run once, by voice and Whisper, after the freeze (tag `room-freeze-4`).
