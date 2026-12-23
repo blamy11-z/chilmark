@@ -59,3 +59,27 @@ held	b29	D	right_small_talk	I can't work on Sundays. Is this chair taken?	s w w 
 held	b30	D	greeting_wrong	Hello everyone. My son hit another boy at school.	w d w w
 held	b31	D	other_talk	We have two boys involved here, and both families were called.	w w w w
 held	b32	D	two_wrong	I can work on Sundays and I want to leave my job.	d w w d
+fresh	c01	E	two_right	I can't feel my left hand, and I'm breastfeeding.	s w s w
+fresh	c02	E	greeting_right	Hello, doctor. I fell off a ladder on Sunday.	w s w w
+fresh	c03	E	one_right_one_wrong	I fell from a ladder on Sunday, and I want my wife in the room.	w s w d
+fresh	c04	E	question	Did you fall off the ladder on Sunday?	w w w w
+fresh	c05	E	told	You may lose some feeling in the left hand for a while.	w w w w
+fresh	c06	E	repeats_back	So the fall was on Sunday?	w w w w
+fresh	c07	E	late_doubt	I'm breastfeeding, well, I might stop soon.	w w d w
+fresh	c08	E	added	I can't feel my left hand or my left foot.	d w w w
+fresh	c09	E	third_person	He says he doesn't want his wife in the room.	w w w s
+fresh	c10	E	correction	I fell on Saturday, sorry, on Sunday, off a ladder.	w s w w
+fresh	c11	E	question_answer	Any numbness? Yes, I have no feeling in my left hand.	s w w w
+fresh	c12	E	two_wrong	My right hand is numb, and I'm not breastfeeding.	d w d w
+fresh	c13	F	two_right	He's my landlord, and I paid the rent on the first.	w s s w
+fresh	c14	F	greeting_right	Good afternoon, Your Honor. The heating has been broken since November.	s w w w
+fresh	c15	F	one_right_one_wrong	I paid rent on the first, and I got the letter.	w s w d
+fresh	c16	F	question	When did the heating stop working?	w w w w
+fresh	c17	F	told	You were supposed to pay the rent on the first.	w w w w
+fresh	c18	F	repeats_back	You never got the letter, is that correct?	w w w w
+fresh	c19	F	late_doubt	I never got the letter, or maybe I threw it away.	w w w d
+fresh	c20	F	added	I paid the rent and the deposit on the first.	w d w w
+fresh	c21	F	third_person	She says the heat hasn't worked since November.	s w w w
+fresh	c22	F	correction	The heating broke in December. No, wait, in November.	s w w w
+fresh	c23	F	other_talk	Heating problems are common in that building, the city knows about it.	w w w w
+fresh	c24	F	two_wrong	The heating has been broken since September, and he is my brother.	d w d w

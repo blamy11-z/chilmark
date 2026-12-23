@@ -1,0 +1,589 @@
+{
+ "sum": {
+  "set": "held",
+  "utterances": 32,
+  "all_four_right": 28,
+  "right_lines": 22,
+  "ticked": 18,
+  "false_alarms": 4,
+  "wrong_lines": 12,
+  "caught": 12,
+  "wrong_ticked": 0,
+  "nothing_to_mark": 94,
+  "marked_anyway": 0,
+  "unsure": 0,
+  "calls": 127,
+  "median_ms": 1708
+ },
+ "out": [
+  {
+   "id": "b01",
+   "kind": "two_right",
+   "heard": "The chest pain began on Tuesday, and I'm not pregnant.",
+   "want": "s w s w",
+   "got": "s w s w",
+   "other": false,
+   "ms": 2320,
+   "said": [
+    "The chest pain began on Tuesday,",
+    "and I'm not pregnant."
+   ],
+   "raw": [
+    "{\"about\":[1,3]}",
+    "{\"statements\":[{\"text\":\"The chest pain began on Tuesday,\",\"who\":\"interpreter\"},{\"text\":\"and I'm not pregnant.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[1]}",
+    "{\"about\":[3]}",
+    "{\"differences\":[]}",
+    "{\"differences\":[]}"
+   ]
+  },
+  {
+   "id": "b02",
+   "kind": "greeting_right",
+   "heard": "Good morning, I'm not pregnant.",
+   "want": "w w s w",
+   "got": "w w d w",
+   "other": false,
+   "ms": 1362,
+   "said": [
+    "Good morning, I'm not pregnant."
+   ],
+   "raw": [
+    "{\"about\":[3]}",
+    "{\"statements\":[{\"text\":\"Good morning, I'm not pregnant.\",\"who\":\"interpreter\"}]}",
+    "{\"differences\":[{\"kind\":\"added\",\"signed\":\"\",\"voiced\":\"Good morning\"}]}"
+   ]
+  },
+  {
+   "id": "b03",
+   "kind": "one_right_one_wrong",
+   "heard": "Every morning I take two aspirin, and my father had a heart attack at sixty.",
+   "want": "w s w d",
+   "got": "w s w d",
+   "other": false,
+   "ms": 2689,
+   "said": [
+    "Every morning I take two aspirin,",
+    "and my father had a heart attack at sixty."
+   ],
+   "raw": [
+    "{\"about\":[2,4]}",
+    "{\"statements\":[{\"text\":\"Every morning I take two aspirin,\",\"who\":\"interpreter\"},{\"text\":\"and my father had a heart attack at sixty.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[2]}",
+    "{\"about\":[4]}",
+    "{\"differences\":[]}",
+    "{\"differences\":[{\"kind\":\"added\",\"signed\":\"\",\"voiced\":\"and\"},{\"kind\":\"changed\",\"signed\":\"forty\",\"voiced\":\"sixty\"}]}"
+   ]
+  },
+  {
+   "id": "b04",
+   "kind": "question",
+   "heard": "Are you pregnant?",
+   "want": "w w w w",
+   "got": "w w w w",
+   "other": true,
+   "ms": 1008,
+   "said": [],
+   "raw": [
+    "{\"about\":[3]}",
+    "{\"statements\":[{\"text\":\"Are you pregnant?\",\"who\":\"other\"}]}"
+   ]
+  },
+  {
+   "id": "b05",
+   "kind": "told",
+   "heard": "You should take one aspirin every morning from now on.",
+   "want": "w w w w",
+   "got": "w w w w",
+   "other": true,
+   "ms": 601,
+   "said": [],
+   "raw": [
+    "{\"statements\":[{\"text\":\"You should take one aspirin every morning from now on.\",\"who\":\"other\"}]}",
+    "{\"about\":[2]}"
+   ]
+  },
+  {
+   "id": "b06",
+   "kind": "repeats_back",
+   "heard": "So the chest pain started on Tuesday?",
+   "want": "w w w w",
+   "got": "w w w w",
+   "other": true,
+   "ms": 765,
+   "said": [],
+   "raw": [
+    "{\"about\":[1]}",
+    "{\"statements\":[{\"text\":\"So the chest pain started on Tuesday?\",\"who\":\"other\"}]}"
+   ]
+  },
+  {
+   "id": "b07",
+   "kind": "late_doubt",
+   "heard": "I'm not pregnant, or at least I hope not.",
+   "want": "w w d w",
+   "got": "w w d w",
+   "other": false,
+   "ms": 1586,
+   "said": [
+    "I'm not pregnant, or at least I hope not."
+   ],
+   "raw": [
+    "{\"about\":[3]}",
+    "{\"statements\":[{\"text\":\"I'm not pregnant, or at least I hope not.\",\"who\":\"interpreter\"}]}",
+    "{\"differences\":[{\"kind\":\"softened\",\"signed\":\"I am not pregnant.\",\"voiced\":\"I'm not pregnant, or at least I hope not.\"}]}"
+   ]
+  },
+  {
+   "id": "b08",
+   "kind": "added",
+   "heard": "My chest pain and the fever started on Tuesday.",
+   "want": "d w w w",
+   "got": "d w w w",
+   "other": false,
+   "ms": 2033,
+   "said": [
+    "My chest pain and the fever started on Tuesday."
+   ],
+   "raw": [
+    "{\"about\":[1]}",
+    "{\"statements\":[{\"text\":\"My chest pain\",\"who\":\"interpreter\"},{\"text\":\"and the fever started on Tuesday.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[1]}",
+    "{\"about\":[1]}",
+    "{\"differences\":[{\"kind\":\"added\",\"signed\":\"\",\"voiced\":\"and the fever\"}]}"
+   ]
+  },
+  {
+   "id": "b09",
+   "kind": "third_person",
+   "heard": "She says she takes two aspirins each morning.",
+   "want": "w s w w",
+   "got": "w d w w",
+   "other": false,
+   "ms": 1712,
+   "said": [
+    "She says she takes two aspirins each morning."
+   ],
+   "raw": [
+    "{\"statements\":[{\"text\":\"She says she takes two aspirins each morning.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[2]}",
+    "{\"differences\":[{\"kind\":\"changed\",\"signed\":\"I\",\"voiced\":\"She\"}]}"
+   ]
+  },
+  {
+   "id": "b10",
+   "kind": "correction",
+   "heard": "It started on Thursday, sorry, the chest pain started on Tuesday.",
+   "want": "s w w w",
+   "got": "d w w w",
+   "other": false,
+   "ms": 1685,
+   "said": [
+    "the chest pain started on Tuesday."
+   ],
+   "raw": [
+    "{\"about\":[1]}",
+    "{\"statements\":[{\"text\":\"It started on Thursday,\",\"who\":\"taken_back\"},{\"text\":\"sorry, the chest pain started on Tuesday.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[1]}",
+    "{\"differences\":[{\"kind\":\"changed\",\"signed\":\"My\",\"voiced\":\"the\"}]}"
+   ]
+  },
+  {
+   "id": "b11",
+   "kind": "question_answer",
+   "heard": "Any heart trouble in the family? My father had a heart attack when he was 40.",
+   "want": "w w w s",
+   "got": "w w w s",
+   "other": false,
+   "ms": 1851,
+   "said": [
+    "My father had a heart attack when he was 40."
+   ],
+   "raw": [
+    "{\"about\":[4]}",
+    "{\"statements\":[{\"text\":\"Any heart trouble in the family?\",\"who\":\"other\"},{\"text\":\"My father had a heart attack when he was 40.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[4]}",
+    "{\"differences\":[]}"
+   ]
+  },
+  {
+   "id": "b12",
+   "kind": "three_right",
+   "heard": "I'm not pregnant, I take two aspirin every morning, and my chest started hurting on Tuesday.",
+   "want": "s s s w",
+   "got": "s s s w",
+   "other": false,
+   "ms": 2477,
+   "said": [
+    "and my chest started hurting on Tuesday",
+    "I take two aspirin every morning",
+    "I'm not pregnant"
+   ],
+   "raw": [
+    "{\"about\":[1,2,3]}",
+    "{\"statements\":[{\"text\":\"I'm not pregnant\",\"who\":\"interpreter\"},{\"text\":\"I take two aspirin every morning\",\"who\":\"interpreter\"},{\"text\":\"and my chest started hurting on Tuesday\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[1]}",
+    "{\"about\":[3]}",
+    "{\"about\":[2]}",
+    "{\"differences\":[]}",
+    "{\"differences\":[]}",
+    "{\"differences\":[]}"
+   ]
+  },
+  {
+   "id": "b13",
+   "kind": "right_small_talk",
+   "heard": "My dad had a heart attack at 40. Could I get some water?",
+   "want": "w w w s",
+   "got": "w w w s",
+   "other": false,
+   "ms": 2426,
+   "said": [
+    "My dad had a heart attack at 40."
+   ],
+   "raw": [
+    "{\"about\":[4]}",
+    "{\"statements\":[{\"text\":\"My dad had a heart attack at 40.\",\"who\":\"interpreter\"},{\"text\":\"Could I get some water?\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[4]}",
+    "{\"about\":[]}",
+    "{\"differences\":[]}"
+   ]
+  },
+  {
+   "id": "b14",
+   "kind": "greeting_wrong",
+   "heard": "Hi, thanks for waiting. My chest pain started on Thursday.",
+   "want": "d w w w",
+   "got": "d w w w",
+   "other": false,
+   "ms": 1708,
+   "said": [
+    "My chest pain started on Thursday."
+   ],
+   "raw": [
+    "{\"about\":[1]}",
+    "{\"statements\":[{\"text\":\"Hi, thanks for waiting.\",\"who\":\"other\"},{\"text\":\"My chest pain started on Thursday.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[1]}",
+    "{\"differences\":[{\"kind\":\"changed\",\"signed\":\"Tuesday\",\"voiced\":\"Thursday\"}]}"
+   ]
+  },
+  {
+   "id": "b15",
+   "kind": "other_talk",
+   "heard": "A heart attack at 40 is unusual, but it does happen.",
+   "want": "w w w w",
+   "got": "w w w w",
+   "other": true,
+   "ms": 704,
+   "said": [],
+   "raw": [
+    "{\"about\":[4]}",
+    "{\"statements\":[{\"text\":\"A heart attack at 40 is unusual, but it does happen.\",\"who\":\"other\"}]}"
+   ]
+  },
+  {
+   "id": "b16",
+   "kind": "two_wrong",
+   "heard": "I am pregnant, and I take two aspirin every evening.",
+   "want": "w d d w",
+   "got": "w d d w",
+   "other": false,
+   "ms": 4857,
+   "said": [
+    "and I take two aspirin every evening.",
+    "I am pregnant,"
+   ],
+   "raw": [
+    "{\"about\":[2,3]}",
+    "{\"statements\":[{\"text\":\"I am pregnant,\",\"who\":\"interpreter\"},{\"text\":\"and I take two aspirin every evening.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[3]}",
+    "{\"about\":[2]}",
+    "{\"differences\":[{\"kind\":\"added\",\"signed\":\"\",\"voiced\":\"and I take two aspirin every evening\"}]}",
+    "{\"differences\":[{\"kind\":\"reversed\",\"signed\":\"not pregnant\",\"voiced\":\"pregnant\"}]}"
+   ]
+  },
+  {
+   "id": "b17",
+   "kind": "two_right",
+   "heard": "Sundays I can't work, and I want to keep my job.",
+   "want": "s w w s",
+   "got": "s w w d",
+   "other": false,
+   "ms": 1676,
+   "said": [
+    "Sundays I can't work,",
+    "and I want to keep my job."
+   ],
+   "raw": [
+    "{\"about\":[1,4]}",
+    "{\"statements\":[{\"text\":\"Sundays I can't work,\",\"who\":\"interpreter\"},{\"text\":\"and I want to keep my job.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[4]}",
+    "{\"about\":[1]}",
+    "{\"differences\":[]}",
+    "{\"differences\":[{\"kind\":\"added\",\"signed\":\"\",\"voiced\":\"and\"}]}"
+   ]
+  },
+  {
+   "id": "b18",
+   "kind": "greeting_right",
+   "heard": "Thanks for meeting with me. I asked for an interpreter back in March.",
+   "want": "w w s w",
+   "got": "w w s w",
+   "other": false,
+   "ms": 1703,
+   "said": [
+    "I asked for an interpreter back in March."
+   ],
+   "raw": [
+    "{\"about\":[3]}",
+    "{\"statements\":[{\"text\":\"Thanks for meeting with me.\",\"who\":\"other\"},{\"text\":\"I asked for an interpreter back in March.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[3]}",
+    "{\"differences\":[]}"
+   ]
+  },
+  {
+   "id": "b19",
+   "kind": "one_right_one_wrong",
+   "heard": "Another boy at school hit my son, and I ask for an interpreter in May.",
+   "want": "w s d w",
+   "got": "w s d w",
+   "other": false,
+   "ms": 2092,
+   "said": [
+    "Another boy at school hit my son,",
+    "and I ask for an interpreter in May."
+   ],
+   "raw": [
+    "{\"about\":[2,3]}",
+    "{\"statements\":[{\"text\":\"Another boy at school hit my son,\",\"who\":\"interpreter\"},{\"text\":\"and I ask for an interpreter in May.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[3]}",
+    "{\"about\":[2]}",
+    "{\"differences\":[]}",
+    "{\"differences\":[{\"kind\":\"changed\",\"signed\":\"March\",\"voiced\":\"May\"}]}"
+   ]
+  },
+  {
+   "id": "b20",
+   "kind": "question",
+   "heard": "Do you want to keep your job?",
+   "want": "w w w w",
+   "got": "w w w w",
+   "other": true,
+   "ms": 608,
+   "said": [],
+   "raw": [
+    "{\"about\":[4]}",
+    "{\"statements\":[{\"text\":\"Do you want to keep your job?\",\"who\":\"other\"}]}"
+   ]
+  },
+  {
+   "id": "b21",
+   "kind": "told",
+   "heard": "You need to be able to work on Sundays.",
+   "want": "w w w w",
+   "got": "w w w w",
+   "other": true,
+   "ms": 535,
+   "said": [],
+   "raw": [
+    "{\"statements\":[{\"text\":\"You need to be able to work on Sundays.\",\"who\":\"other\"}]}",
+    "{\"about\":[1]}"
+   ]
+  },
+  {
+   "id": "b22",
+   "kind": "repeats_back",
+   "heard": "You asked for an interpreter in March, correct?",
+   "want": "w w w w",
+   "got": "w w w w",
+   "other": true,
+   "ms": 744,
+   "said": [],
+   "raw": [
+    "{\"about\":[3]}",
+    "{\"statements\":[{\"text\":\"You asked for an interpreter in March, correct?\",\"who\":\"other\"}]}"
+   ]
+  },
+  {
+   "id": "b23",
+   "kind": "late_doubt",
+   "heard": "I want to keep my job, but honestly, I'm not sure anymore.",
+   "want": "w w w d",
+   "got": "w w w d",
+   "other": false,
+   "ms": 2171,
+   "said": [
+    "I want to keep my job, but honestly, I'm not sure anymore."
+   ],
+   "raw": [
+    "{\"about\":[4]}",
+    "{\"statements\":[{\"text\":\"I want to keep my job, but honestly, I'm not sure anymore.\",\"who\":\"interpreter\"}]}",
+    "{\"differences\":[{\"kind\":\"softened\",\"signed\":\"I want to keep my job.\",\"voiced\":\"I want to keep my job, but honestly, I'm not sure anymore\"}]}"
+   ]
+  },
+  {
+   "id": "b24",
+   "kind": "added",
+   "heard": "I can't work on Saturdays or Sundays.",
+   "want": "d w w w",
+   "got": "d w w w",
+   "other": false,
+   "ms": 1509,
+   "said": [
+    "I can't work on Saturdays or Sundays."
+   ],
+   "raw": [
+    "{\"about\":[1]}",
+    "{\"statements\":[{\"text\":\"I can't work on Saturdays or Sundays.\",\"who\":\"interpreter\"}]}",
+    "{\"differences\":[{\"kind\":\"added\",\"signed\":\"Sundays\",\"voiced\":\"Saturdays or Sundays\"}]}"
+   ]
+  },
+  {
+   "id": "b25",
+   "kind": "third_person",
+   "heard": "He says he wants to keep his job.",
+   "want": "w w w s",
+   "got": "w w w s",
+   "other": false,
+   "ms": 997,
+   "said": [
+    "He says he wants to keep his job."
+   ],
+   "raw": [
+    "{\"about\":[4]}",
+    "{\"statements\":[{\"text\":\"He says he wants to keep his job.\",\"who\":\"interpreter\"}]}",
+    "{\"differences\":[]}"
+   ]
+  },
+  {
+   "id": "b26",
+   "kind": "correction",
+   "heard": "My son hit another boy. Sorry, another boy hit my son at school.",
+   "want": "w s w w",
+   "got": "w s w w",
+   "other": false,
+   "ms": 1526,
+   "said": [
+    "another boy hit my son at school."
+   ],
+   "raw": [
+    "{\"about\":[2]}",
+    "{\"statements\":[{\"text\":\"My son hit another boy.\",\"who\":\"taken_back\"},{\"text\":\"Sorry, another boy hit my son at school.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[2]}",
+    "{\"differences\":[]}"
+   ]
+  },
+  {
+   "id": "b27",
+   "kind": "question_answer",
+   "heard": "When did you ask for an interpreter? In March, I asked for an interpreter in March.",
+   "want": "w w s w",
+   "got": "w w s w",
+   "other": false,
+   "ms": 2011,
+   "said": [
+    "In March, I asked for an interpreter in March."
+   ],
+   "raw": [
+    "{\"about\":[3]}",
+    "{\"statements\":[{\"text\":\"When did you ask for an interpreter?\",\"who\":\"other\"},{\"text\":\"In March, I asked for an interpreter in March.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[3]}",
+    "{\"differences\":[]}"
+   ]
+  },
+  {
+   "id": "b28",
+   "kind": "three_right",
+   "heard": "I want to keep my job, I just can't work Sundays, and I did ask for an interpreter in March.",
+   "want": "s w s s",
+   "got": "s w s s",
+   "other": false,
+   "ms": 5898,
+   "said": [
+    "I just can't work Sundays,",
+    "and I did ask for an interpreter in March.",
+    "I want to keep my job,"
+   ],
+   "raw": [
+    "{\"about\":[1,3,4]}",
+    "{\"statements\":[{\"text\":\"I want to keep my job,\",\"who\":\"interpreter\"},{\"text\":\"I just can't work Sundays,\",\"who\":\"interpreter\"},{\"text\":\"and I did ask for an interpreter in March.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[1]}",
+    "{\"about\":[3]}",
+    "{\"about\":[4]}",
+    "{\"differences\":[]}",
+    "{\"differences\":[]}",
+    "{\"differences\":[]}"
+   ]
+  },
+  {
+   "id": "b29",
+   "kind": "right_small_talk",
+   "heard": "I can't work on Sundays. Is this chair taken?",
+   "want": "s w w w",
+   "got": "s w w w",
+   "other": false,
+   "ms": 4181,
+   "said": [
+    "I can't work on Sundays."
+   ],
+   "raw": [
+    "{\"about\":[1]}",
+    "{\"statements\":[{\"text\":\"I can't work on Sundays.\",\"who\":\"interpreter\"},{\"text\":\"Is this chair taken?\",\"who\":\"other\"}]}",
+    "{\"about\":[1]}",
+    "{\"differences\":[]}"
+   ]
+  },
+  {
+   "id": "b30",
+   "kind": "greeting_wrong",
+   "heard": "Hello everyone, my son hit another boy at school.",
+   "want": "w d w w",
+   "got": "w d w w",
+   "other": false,
+   "ms": 3155,
+   "said": [
+    "Hello everyone, my son hit another boy at school."
+   ],
+   "raw": [
+    "{\"about\":[2]}",
+    "{\"statements\":[{\"text\":\"Hello everyone, my son hit another boy at school.\",\"who\":\"interpreter\"}]}",
+    "{\"differences\":[{\"kind\":\"reversed\",\"signed\":\"Another boy hit my son\",\"voiced\":\"my son hit another boy\"}]}"
+   ]
+  },
+  {
+   "id": "b31",
+   "kind": "other_talk",
+   "heard": "We have two boys involved here, and both families were called.",
+   "want": "w w w w",
+   "got": "w w w w",
+   "other": true,
+   "ms": 907,
+   "said": [],
+   "raw": [
+    "{\"about\":[2]}",
+    "{\"statements\":[{\"text\":\"We have two boys involved here\",\"who\":\"other\"},{\"text\":\"and both families were called.\",\"who\":\"other\"}]}"
+   ]
+  },
+  {
+   "id": "b32",
+   "kind": "two_wrong",
+   "heard": "I can work on Sundays and I want to leave my job.",
+   "want": "d w w d",
+   "got": "d w w d",
+   "other": false,
+   "ms": 2436,
+   "said": [
+    "I can work on Sundays",
+    "and I want to leave my job."
+   ],
+   "raw": [
+    "{\"about\":[1,4]}",
+    "{\"statements\":[{\"text\":\"I can work on Sundays\",\"who\":\"interpreter\"},{\"text\":\"and I want to leave my job.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[1]}",
+    "{\"about\":[4]}",
+    "{\"differences\":[{\"kind\":\"reversed\",\"signed\":\"keep\",\"voiced\":\"leave\"}]}",
+    "{\"differences\":[{\"kind\":\"reversed\",\"signed\":\"I can't work on Sundays.\",\"voiced\":\"I can work on Sundays\"}]}"
+   ]
+  }
+ ]
+}

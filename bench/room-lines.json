@@ -1,4 +1,6 @@
 { "A": ["I am allergic to penicillin.", "I stopped taking the blue pills last week.", "I do not want the surgery.", "I need to eat something first because I have diabetes."],
   "B": ["My chest pain started on Tuesday.", "I take two aspirin every morning.", "I am not pregnant.", "My father had a heart attack at forty."],
   "C": ["I was not driving the car.", "I saw him twice that night.", "She hit me first.", "I never signed that paper."],
-  "D": ["I can't work on Sundays.", "Another boy hit my son at school.", "I asked for an interpreter in March.", "I want to keep my job."] }
+  "D": ["I can't work on Sundays.", "Another boy hit my son at school.", "I asked for an interpreter in March.", "I want to keep my job."],
+  "E": ["I can't feel my left hand.", "I fell off a ladder on Sunday.", "I am breastfeeding.", "I do not want my wife in the room."],
+  "F": ["The heating has been broken since November.", "I paid the rent on the first.", "He is my landlord.", "I never got the letter."] }

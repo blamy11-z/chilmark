@@ -21,3 +21,6 @@ A tester found that the check above fails on speech as it comes in a room: two f
 - Three errors are counted apart. A wrong line that gets a tick is the worst one.
 - The tuning half runs on typed text. The held-out half goes through a synthetic voice and Whisper.
 - The older tests are run again on the new code. Their held-out half is no longer unseen, so that second run is reported as a regression check and not as a new result.
+
+After the first held-out run (28 of 32, `results/path/room-held.json`) the misses were read and the code was changed. So those 32 are seen now, and later runs on them are not a result.
+24 new utterances about two other visits (`fresh` in `room.tsv`) were written before the last freeze (tag `room-freeze-2`) and run once, by voice and Whisper. That run is the number on the page.

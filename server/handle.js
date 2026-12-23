@@ -1,6 +1,6 @@
 // The whole server. env: AI (Workers AI), COUNT (daily counters, counter/worker.js), SIGN_SPEAK_API_KEY, SALT. Nothing a visitor says is stored or logged.
-import { prompt, decide, words } from '../core/compare.js';
-import { routePrompt, routed, start } from '../core/visit.js';
+import { words } from '../core/compare.js';
+import { listen } from '../core/listen.js';
 import { narrow } from '../core/narrow.js';
 import { MAX, once, take, visitor } from './limits.js';
 
@@ -23,13 +23,10 @@ async function llm(env, messages) {
   const r = await ai(env, LLM, { messages, temperature: 0, max_tokens: 500 }, 'That sentence was not checked. Ask for the line once more.');
   return typeof r.response === 'object' ? JSON.stringify(r.response) : r.response ?? r.choices?.[0]?.message?.content ?? '';
 }
-/** Which confirmed lines a sentence is about, and whether each one was said right. */
+/** Which confirmed lines the words are about, and whether each one was said right. See core/listen.js. */
 export async function check(env, lines, heard) {
-  if (!words(heard).length) return { heard: '', hits: [], unread: false };
-  const about = routed(start(lines), await llm(env, routePrompt(lines, heard)));
-  if (about === null) return { heard, hits: [], unread: true };
-  const hits = await Promise.all(about.map(async (i) => { const r = decide(lines[i], heard, await llm(env, prompt(lines[i], heard))); return { line: i, verdict: r.verdict, differences: r.differences.map((d) => ({ ...d, voiced: narrow(d.signed, d.voiced) })) }; }));
-  return { heard, hits: hits.filter((h) => h.verdict !== 'unknown'), unread: false };
+  const r = await listen(lines, heard, (messages) => llm(env, messages)), hits = r.hits.filter((h) => h.verdict !== 'unknown');
+  return { heard: words(heard).length ? heard : '', unread: r.unread || hits.length < r.hits.length, other: r.other, hits: hits.map((h) => ({ ...h, differences: h.differences.map((d) => ({ ...d, voiced: narrow(d.signed, d.voiced) })) })) };
 }
 // Whisper fills silence with polite phrases. A lone one of these is not something an interpreter said.
 const GHOST = /^(thank you( very much| for watching)?|thanks( for watching)?|you|bye( bye)?|okay|please subscribe|\.+)[.!]?$/i;
@@ -42,7 +39,7 @@ async function hearRoom(req, env) {
   if (audio.size > MAX.audio) throw new Stop(413, 'audio_long', 'That piece of sound is too long.');
   const r = await ai(env, EAR, { audio: b64(await audio.arrayBuffer()), language: 'en' }, 'That sentence was not heard. Ask for the line once more.');
   const heard = (r.text || '').replace(/\s+/g, ' ').trim().slice(0, MAX.heard);
-  return GHOST.test(heard) ? { heard: '', hits: [], unread: false } : check(env, lines, heard);
+  return GHOST.test(heard) ? { heard: '', unread: false, other: false, hits: [] } : check(env, lines, heard);
 }
 
 async function signSpeak(env, path, init = {}, fetcher = fetch) {

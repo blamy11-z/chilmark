@@ -18,7 +18,11 @@ test('a wrong sentence comes back with its line and the words that differ', asyn
 });
 test('silence that Whisper filled with "Thank you." is dropped before any check', async () => {
   let asked = 0; const w = world({ ai: async (m) => { if (!m.includes('whisper')) asked++; return { text: 'Thank you.' }; } });
-  assert.deepEqual(await (await handle(post('hear', form({ audio: 900 })), w.env, w.io)).json(), { heard: '', hits: [], unread: false }); assert.equal(asked, 0);
+  assert.deepEqual(await (await handle(post('hear', form({ audio: 900 })), w.env, w.io)).json(), { heard: '', unread: false, other: false, hits: [] }); assert.equal(asked, 0);
+});
+test('a comparison with invented quotes comes back as "unread", and a question from the doctor as "other"', async () => {
+  const bad = world({ ai: brain([1], [{ kind: 'changed', signed: 'aspirin', voiced: 'ibuprofen' }]) }), r = await (await handle(post('hear', form({ text: 'I have a penicillin allergy.' })), bad.env, bad.io)).json(); assert.deepEqual([r.hits.length, r.unread], [0, true]);
+  const q = 'Are you allergic to penicillin?', doc = world({ ai: async (m, p) => ({ response: /Cut the words/.test(p.messages[0].content) ? JSON.stringify({ statements: [{ text: q, who: 'other' }] }) : '{"about":[1]}' }) }), o = await (await handle(post('hear', form({ text: q })), doc.env, doc.io)).json(); assert.deepEqual([o.hits.length, o.other, o.unread], [0, true, false]);
 });
 test('an answer that cannot be read is "unread", never a tick', async () => { const w = world({ ai: async () => ({ response: 'sorry' }) }); const r = await (await handle(post('hear', form({ text: 'I have a penicillin allergy.' })), w.env, w.io)).json(); assert.deepEqual([r.hits.length, r.unread], [0, true]); });
 test('other sites, other methods and unknown paths are refused', async () => {
