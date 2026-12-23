@@ -1,1 +1,1 @@
-{ "name": "chilmark", "private": true, "type": "module", "scripts": { "test": "node --test \"core/*.test.js\"" } }
+{ "name": "chilmark", "private": true, "type": "module", "scripts": { "test": "node --test \"core/*.test.js\" \"server/*.test.js\"" } }

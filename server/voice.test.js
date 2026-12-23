@@ -1,0 +1,8 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import { Sentences, wav } from '../site/voice.js';
+const R = 16000, room = (sec, loud, hz = 180) => { const p = []; for (let t = 0; t < sec; t += .04) p.push(Float32Array.from({ length: 640 }, (_, i) => Math.sin(2 * Math.PI * hz * (t + i / R)) * loud + (Math.sin(i * 12.9898 + t * 78.2) * .5) * .002)); return p; };
+const cut = (...parts) => { const out = [], s = new Sentences(R, (x) => out.push(x.length / R)); parts.flat().forEach((p) => s.push(p)); return out; };
+test('two sentences with a pause come out as two, with the start kept', () => { const o = cut(room(1, 0), room(1.6, .12), room(1.2, 0), room(2, .1), room(1.2, 0)); assert.equal(o.length, 2); assert.ok(o[0] > 2 && o[0] < 3.1, String(o)); });
+test('a quiet room and a short knock give nothing', () => { assert.deepEqual(cut(room(4, 0)), []); assert.deepEqual(cut(room(1, 0), room(.12, .3), room(2, 0)), []); });
+test('a steady hum becomes the floor, a voice over it is still heard', () => { assert.equal(cut(room(6, .008), room(1.5, .14), room(1.5, .008)).length, 1); });
+test('someone who never stops is cut into pieces the server accepts', async () => { const o = cut(room(1, 0), room(30, .12), room(1.2, 0)); assert.ok(o.length >= 2 && Math.max(...o) <= 13.1); assert.ok(wav(new Float32Array(48000 * 13), 48000).size < 720000); });
+test('the sound file is 16 kHz mono with an honest header', async () => { const v = new DataView(await wav(new Float32Array(48000), 48000).arrayBuffer()); assert.equal(v.getUint32(24, true), 16000); assert.equal(v.getUint32(40, true), 32000); assert.equal(v.byteLength, 32044); });

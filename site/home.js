@@ -1,0 +1,38 @@
+// The landing page. Samples only: nothing here calls the server.
+const $ = (i) => document.getElementById(i), calm = matchMedia("(prefers-reduced-motion:reduce)").matches, noAlpha = /^((?!chrome|android|crios).)*safari/i.test(navigator.userAgent), wait = (ms) => new Promise((r) => setTimeout(r, calm ? 0 : ms));
+const L = [{ id: "m01", who: "A woman", a: "I am allergic to penicillin.", b: "I <b>take</b> penicillin.", ok: 0 }, { id: "m11", who: "A man", a: "I do not want the surgery.", b: "I am <b>not sure about</b> the surgery.", ok: 0 }, { id: "m13", who: "A woman", a: "I need to eat something first because I have diabetes.", b: "I'm diabetic, so I have to eat first.", ok: 1 }];
+let run = 0, now = 0;
+/** One sample: the person signs, then both captions come. Pressing again starts the next one cleanly. */
+async function play(i) {
+  const me = ++run, x = L[now = i % 3], v = $("v"), who = $("who"), ca = $("ca"), cb = $("cb");
+  ca.classList.add("off"); cb.classList.add("off"); $("still").src = `/img/${x.id}.webp`; who.setAttribute("aria-label", `${x.who} signing: ${x.a}`); who.classList.remove("run");
+  if (!calm && !noAlpha) { v.src = `/img/${x.id}.webm`; await new Promise((r) => { v.onloadeddata = r; v.onerror = r; setTimeout(r, 1500); }); if (me !== run) return; await v.play().then(() => me === run && who.classList.add("run")).catch(() => {}); await wait(Math.min(5000, Math.max(1000, (v.duration || 2.2) * 1000))); if (me !== run) return; }
+  $("a").textContent = x.a; ca.classList.remove("off"); await wait(700); if (me !== run) return;
+  $("bt").textContent = x.ok ? "Your interpreter said it right" : "Your interpreter said"; $("b").innerHTML = x.b; cb.className = "cc " + (x.ok ? "yes" : "no");
+}
+$("next").onclick = () => play(now + 1); if (!calm) setTimeout(() => run || play(0), 1200);
+
+/* below the first screen */
+(()=>{const look=(el,f)=>{const o=new IntersectionObserver(([e])=>{if(e.isIntersecting){o.disconnect();f()}},{threshold:.45});o.observe(el)};
+const film=el=>{const v=el.querySelector("video");if(calm||noAlpha)return Promise.resolve();if(!v.src)v.src=`/img/${el.dataset.v}.webm`;v.currentTime=0;return v.play().then(()=>el.classList.add("run")).catch(()=>{})};
+const V=[...document.querySelectorAll(".vid")];V.forEach(v=>look(v,()=>film(v)));
+// at home: the first reading is a real one, "the blue one"; the word is fixed by hand
+const line=$("line"),save=$("save"),hint=$("hint"),W=["I","stopped","taking","the","blue","one","last","week."];let st=0;
+const draw=()=>{line.innerHTML="";W.forEach((w,i)=>{const b=document.createElement("button");b.textContent=i==5&&st?"pills":w;if(i==5)b.className=st?"ok":"bad";b.onclick=()=>{if(st==2)return;if(i==5&&!st){st=1;hint.textContent="“One” is now “pills”. Is the line right?";save.disabled=false;draw();save.focus({preventScroll:true})}else if(!st)hint.textContent=`“${w}” was right. Look at “one”.`};line.append(b," ")})};
+save.onclick=()=>{if(st==1){st=2;save.textContent="Saved. Start over?";hint.textContent="Line 2 of 4 is ready for Tuesday.";draw()}else if(st==2){st=0;save.textContent="Yes, that's my line";save.disabled=true;hint.textContent="Press the word that's wrong.";draw();film($("booth").querySelector(".vid"))}};draw();
+// in the room
+const N=[["I am allergic to penicillin.","I have a penicillin allergy."],["I stopped taking the blue pills last week.",null],["I do not want the surgery.","I am <mark>not sure about</mark> the surgery."],["I need to eat something first because I have diabetes.","I'm diabetic, so I have to eat first."]];
+const T=[["2:03","Nice to meet you, doctor.",-1],["2:05","I have a penicillin allergy.",0],["2:09","I'm diabetic, so I have to eat first.",3],["2:12","I am not sure about the surgery.",2]];
+const box=$("lines"),ol=$("heard");box.innerHTML=N.map(n=>`<div class="ln"><b>${n[0]}</b><em></em><small></small></div>`).join("");ol.innerHTML=T.map(t=>`<li><small>${t[0]}</small>${t[1]}</li>`).join("");let vr=0;
+const put=(i,c,t,h)=>{const l=box.children[i];l.className="ln "+c;l.children[1].textContent=t;l.children[2].innerHTML=h||""},one=k=>{const[t,,i]=T[k];[...ol.children].forEach((l,j)=>l.classList.toggle("on",j==k));if(i>=0)put(i,i==2?"no":"said",i==2?"Doesn't match":"Said right",`At ${t}: ${N[i][1]}`)},fin=()=>{put(1,"late","Not said yet","It's 2:14. There's still time to say it.");[...ol.children].forEach(l=>l.classList.add("on"))};
+const full=()=>{T.forEach((_,k)=>one(k));fin()};full();
+async function visit(){const me=++vr;if(calm)return full();N.forEach((_,i)=>put(i,"","Listening"));[...ol.children].forEach(l=>l.classList.remove("on"));for(let k=0;k<T.length;k++){await wait(k?1150:600);if(me!=vr)return;one(k)}await wait(1300);if(me==vr)fin()}
+$("playvisit").onclick=visit;$("again").onclick=e=>{e.preventDefault();$("room").scrollIntoView({behavior:calm?"auto":"smooth"});setTimeout(visit,calm?0:700)};look(box,()=>vr||visit());
+// the phone speaks
+const cry=$("cry"),X="Please stop. That is not what I signed. I do not want the surgery.";cry.innerHTML=X.split(" ").map(w=>`<i class="on">${w}</i>`).join(" ");let snd,cr=0;
+$("cryb").onclick=async()=>{const me=++cr,w=[...cry.children];film($("shout").querySelector(".vid"));snd??=new Audio("/img/stop.mp3");snd.currentTime=0;snd.play().catch(()=>{});if(calm)return;w.forEach(e=>e.classList.remove("on"));for(const e of w){if(me!=cr)return;e.classList.add("on");await wait(e.textContent.endsWith(".")?430:215)}};
+// one checked line at a time, from results/path/*-visits.json
+const say = { 2: ["no", "Said, and marked as different"], 1: ["yes", "Said, and ticked"], 0: ["", "Said, and left as “not said yet”"] }, at = { 1: 0, 0: 0 }; let w = 1;
+const list = (k) => CHECKS.filter((c) => c.w === k), show = () => { const all = list(w), c = all[at[w] % all.length], [k, t] = say[c.s]; $("pa").textContent = c.a; $("pb").textContent = c.h; $("pt").textContent = t; $("pc").className = "cc " + k; $("pn").textContent = `Line ${at[w] % all.length + 1} of 40, ${w ? "said wrong on purpose" : "said right, in other words"}. The words are what the phone heard.`; document.querySelectorAll(".seg button").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.w === w)); };
+at[1] = list(1).findIndex((c) => c.id === "w05"); document.querySelectorAll(".seg button").forEach((b) => b.onclick = () => { w = +b.dataset.w; show(); }); $("pnext").onclick = () => { at[w]++; show(); }; show();
+})();

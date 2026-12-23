@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My lines · Chilmark</title><link rel="icon" href="/icon.svg"><meta name="description" content="Sign or type the lines that must be said right, then let your phone check your interpreter.">
+<meta name="darkreader-lock"><meta name="color-scheme" content="only light"><meta name="theme-color" content="#f2b632">
+<link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/app.css"></head><body>
+<header class="bar"><a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 10.5h24M4 21.5h7M21 21.5h7" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/></svg>Chilmark</a>
+<nav aria-label="Steps"><button data-go="lines">My lines</button><button data-go="room">In the room</button><button data-go="after">After</button></nav></header>
+<noscript><p class="note">Chilmark needs JavaScript for the camera and the microphone.</p></noscript>
+
+<main id="lines" class="view">
+<div class="wrap two"><div class="head"><h1 tabindex="-1">What must they get right?</h1><p class="lead">Three to six lines. Sign or type each one, then check every word.</p></div>
+<section class="list"><ol class="mine" id="mine"></ol>
+<div class="none" id="none"><p>No lines yet. Start with the one that would hurt most if it came out wrong.</p><button class="btn line" id="dana">Use Dana’s four lines</button></div>
+<div class="foot" id="foot" hidden><button class="btn" data-go="room">Take them to the room</button><p id="count"></p></div></section>
+<section class="booth" id="booth" aria-label="Add a line"><div class="seg" role="group" aria-label="How to add a line"><button id="bySign" aria-pressed="true">Sign it</button><button id="byType" aria-pressed="false">Type it</button></div>
+<div class="cam" id="cam"><video id="me" muted playsinline aria-label="Your camera"></video><div class="ph" id="ph"><img src="/img/d03.webp" alt=""><p>The picture goes to Sign-Speak to be read. We don’t keep it.</p></div><div class="cc live" id="live" hidden><small>Reading</small><span id="liveText"></span></div><b class="clock" id="clock" hidden></b></div>
+<div class="act" id="signAct"><button class="btn" id="rec">Open the camera</button><p id="recNote">Both hands in the picture. One sentence at a time.</p></div>
+<form class="act" id="typeAct" hidden><label for="typed">Your line, in English</label><textarea id="typed" rows="3" maxlength="160" placeholder="I am allergic to penicillin."></textarea><button class="btn">Check it</button></form>
+<div class="ask" id="ask" hidden><h2 id="askTitle">Is every word right?</h2><div class="words" id="words"></div><p id="askNote">Press a word to change it.</p><div class="pair"><button class="btn" id="yes">Yes, that’s my line</button><button class="btn line" id="no">Start again</button></div></div>
+<p class="oops" id="oops" role="alert" hidden></p></section></div></main>
+
+<main id="room" class="view dark" hidden><div class="wrap">
+<div class="top"><div><h1 tabindex="-1" id="roomTitle">Put the phone on the table.</h1><p class="lead" id="roomLead">It listens to your interpreter and checks your lines. Nothing is recorded.</p></div>
+<div class="start" id="start"><label class="ok"><input type="checkbox" id="agree"><span>Everyone here knows this phone is listening</span></label><button class="btn sun" id="listen">Start listening</button><button class="btn ghost" id="practice">Practice with a sample interpreter</button></div>
+<div class="start" id="stopBox" hidden><div class="level" id="level" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><button class="btn sun" id="stopBtn">Stop listening</button></div></div>
+<p class="oops" id="roomOops" role="alert" hidden></p>
+<div class="visit"><div class="lines" id="status"></div><div class="ear"><h2>Your interpreter said</h2><ol id="heard" aria-live="polite"></ol><p id="earNote">Small talk shows up here and is not checked.</p></div></div></div></main>
+
+<main id="after" class="view" hidden><div class="wrap"><h1 tabindex="-1" id="afterTitle">Nothing has been said yet.</h1><p class="lead" id="afterLead">After a visit, this page shows what was said for you, line by line.</p><div class="sum" id="sum"></div>
+<div class="foot"><button class="btn" id="toRoom" data-go="room">Go to the room</button><button class="btn" id="copy">Copy this</button><button class="btn line" id="print">Print it</button><button class="btn line" id="erase">Erase everything</button><p id="afterNote" role="status"></p></div></div></main>
+
+<dialog id="cry" aria-labelledby="crySay"><p id="crySay"></p><div class="pair"><button class="btn" id="cryAgain">Say it again</button><button class="btn line" id="cryClose">Back to listening</button></div><small id="cryNote" role="status"></small></dialog>
+<dialog id="back" aria-label="Your line, signed back"><video id="backVideo" playsinline muted loop></video><div class="cc"><small>Signed back to you</small><span id="backText"></span></div><p id="backNote" role="status"></p><button class="btn" id="backClose">Close</button></dialog>
+<script type="module" src="/app.js"></script></body></html>

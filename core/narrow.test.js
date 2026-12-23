@@ -1,0 +1,3 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import { narrow } from './narrow.js';
+test('a whole sentence is cut to the words that changed', () => { assert.equal(narrow('I do not want the surgery.', 'I am not sure about the surgery.'), 'am not sure about'); assert.equal(narrow('I worked forty eight hours last week.', 'I worked 40 hours last week.'), '40'); });
+test('a short quote stays as it is, and a dropped word keeps the whole quote', () => { assert.equal(narrow('allergic to', 'take'), 'take'); assert.equal(narrow('I do not smoke', 'I do smoke'), 'I do smoke'); });
