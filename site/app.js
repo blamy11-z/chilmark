@@ -164,12 +164,15 @@ async function say(url, w, at, me) {
   voice.onended = null; voice.src = url; await new Promise((r) => { voice.onloadedmetadata = voice.onerror = r; setTimeout(r, 1500); }); if (me !== crying) return;
   const sec = Number.isFinite(voice.duration) ? voice.duration : w.length * .4, over = new Promise((r) => { voice.onended = r; setTimeout(r, sec * 1000 + 2500); }); await voice.play(); light(w, sec, at, me); await over;
 }
-/** The last resort: the voice built into the phone, or only the words on the screen. */
-function own(w, me) {
+/** A voice built into this device, if it can be understood: an English one, and not the old Windows robots. A Russian or Spanish voice would read English as noise. */
+const tongue = () => { const all = (window.speechSynthesis?.getVoices() || []).filter((v) => /^en/i.test(v.lang) && !(/^Microsoft/i.test(v.name) && !/natural|online/i.test(v.name)) && !/espeak/i.test(v.name)), us = all.filter((v) => /^en[-_]us/i.test(v.lang)); return us.find((v) => /natural|enhanced|premium|google|samantha/i.test(v.name)) || us[0] || all[0]; };
+window.speechSynthesis?.getVoices();   // some browsers load the list only after the first question
+/** The last resort: that voice, or only the words on the screen. */
+function speakUp(w, me) {
   const text = w.map((x) => x.textContent).join(' '), sec = text.length * .068, mute = () => { if (me === crying) note('No voice right now. Show them the screen.'); };
-  if (!window.speechSynthesis?.getVoices().length) { mute(); light(w, sec, null, me); return Promise.resolve(false); }
+  const own = tongue(); if (!own) { mute(); light(w, sec, null, me); return Promise.resolve(false); }
   note('This is your phone’s own voice.'); light(w, sec, null, me);
-  return new Promise((r) => { const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = .95; u.onerror = () => { mute(); r(false); }; u.onend = () => r(true); setTimeout(r, text.length * 120 + 3000, true); speechSynthesis.speak(u); });
+  return new Promise((r) => { const u = new SpeechSynthesisUtterance(text); u.voice = own; u.lang = own.lang; u.rate = .95; u.onerror = () => { mute(); r(false); }; u.onend = () => r(true); setTimeout(r, text.length * 120 + 3000, true); speechSynthesis.speak(u); });
 }
 /** The microphone is deaf only while the phone itself talks. A correction right after it is heard, with this screen still open. */
 const hearAgain = (me) => setTimeout(() => { if (me !== crying) return; ear?.hush(false); if (ear) note('Listening again.'); }, 400);
@@ -181,7 +184,7 @@ async function cry(kind, line) {
   try {
     const first = await soon(recorded(name), 2500); if (me !== crying) return; await say(first, whole ? left : a, STARTS[name], me); if (me !== crying) return;
     if (rest) { left = b; const hold = setTimeout(() => me === crying && note('Getting the voice.'), 250), url = await soon(rest, Math.max(1500, 4000 - (Date.now() - from))).finally(() => clearTimeout(hold)); if (me !== crying) return; note(''); await say(url, b, null, me); }
-  } catch { if (me !== crying) return; spoke = await own(left, me); }
+  } catch { if (me !== crying) return; spoke = await speakUp(left, me); }
   if (me !== crying) return; if (spoke) hearAgain(me); else ear?.hush(false);
 }
 /** A man should not have to speak in a woman's voice. Pressing one plays it. */
