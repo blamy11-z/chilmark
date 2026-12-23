@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { numbers, numberDifference, decide, parse } from './compare.js';
+import { numbers, numberDifference, decide, parse, sideDifference } from './compare.js';
 
 test('spelled and written numbers are the same number', () => {
   assert.deepEqual(numbers('I worked forty-eight hours'), ['48']);
@@ -29,4 +29,9 @@ test('empty transcripts and broken answers are "unknown", never "same"', () => {
   assert.equal(decide('', 'I take penicillin', '{"differences":[]}').verdict, 'unknown');
   assert.equal(decide('I fell', 'I fell', 'no json here').verdict, 'unknown');
   assert.equal(parse('{"differences": 3}'), null);
+});
+test('left and right are compared without a model', () => {
+  const k = 'The pain is in my right knee.', d = (v, s = k) => sideDifference(s, v); for (const v of ['The pain is right in my knee.', 'My knee hurts.', 'My left knee hurts.', 'Both knees hurt.']) assert.ok(d(v), v);
+  for (const v of ['My right knee hurts.', 'My knee hurts, the right one.', 'The pain in my knee is on the right.', 'It is the right-sided knee.']) assert.equal(d(v), null, v);
+  assert.equal(d('I left my job.', 'I quit on Friday.'), null); assert.equal(d('I took the correct dose.', 'I took the right dose.'), null); assert.equal(d('I have no feeling in my left hand.', "I can't feel my left hand."), null); assert.equal(d('My left knee hurts.').kind, 'changed');
 });

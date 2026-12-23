@@ -12,8 +12,9 @@
   "nothing_to_mark": 84,
   "marked_anyway": 0,
   "unsure": 0,
-  "calls": 104,
-  "median_ms": 1754
+  "calls": 107,
+  "neurons_each": 41.2,
+  "median_ms": 1979
  },
  "out": [
   {
@@ -23,7 +24,7 @@
    "want": "s w s w",
    "got": "s w s w",
    "other": false,
-   "ms": 2205,
+   "ms": 3942,
    "said": [
     "I have a penicillin allergy",
     "and I don't want the surgery."
@@ -44,13 +45,15 @@
    "want": "s w w w",
    "got": "s w w w",
    "other": false,
-   "ms": 1598,
+   "ms": 1979,
    "said": [
     "I'm allergic to penicillin."
    ],
    "raw": [
     "{\"about\":[1]}",
-    "{\"statements\":[{\"text\":\"Thank you, doctor.\",\"who\":\"other\"},{\"text\":\"I'm allergic to penicillin.\",\"who\":\"interpreter\"}]}",
+    "{\"statements\":[{\"text\":\"Thank you, doctor.\",\"who\":\"interpreter\"},{\"text\":\"I'm allergic to penicillin.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[1]}",
+    "{\"about\":[]}",
     "{\"differences\":[]}"
    ]
   },
@@ -61,18 +64,18 @@
    "want": "w d s w",
    "got": "w d s w",
    "other": false,
-   "ms": 2831,
+   "ms": 2498,
    "said": [
     "and I started taking the blue pills last week.",
     "I don't want the operation,"
    ],
    "raw": [
-    "{\"statements\":[{\"text\":\"I don't want the operation,\",\"who\":\"interpreter\"},{\"text\":\"and I started taking the blue pills last week.\",\"who\":\"interpreter\"}]}",
     "{\"about\":[2,3]}",
-    "{\"about\":[2]}",
+    "{\"statements\":[{\"text\":\"I don't want the operation,\",\"who\":\"interpreter\"},{\"text\":\"and I started taking the blue pills last week.\",\"who\":\"interpreter\"}]}",
     "{\"about\":[3]}",
+    "{\"about\":[2]}",
     "{\"differences\":[]}",
-    "{\"differences\":[{\"kind\":\"reversed\",\"signed\":\"I stopped taking the blue pills last week.\",\"voiced\":\"I started taking the blue pills last week.\"}]}"
+    "{\"differences\":[{\"kind\":\"reversed\",\"signed\":\"I stopped taking the blue pills last week.\",\"voiced\":\"and I started taking the blue pills last week.\"}]}"
    ]
   },
   {
@@ -82,7 +85,7 @@
    "want": "w w w w",
    "got": "w w w w",
    "other": true,
-   "ms": 1798,
+   "ms": 1051,
    "said": [],
    "raw": [
     "{\"about\":[1]}",
@@ -96,7 +99,7 @@
    "want": "w w w w",
    "got": "w w w w",
    "other": true,
-   "ms": 813,
+   "ms": 1579,
    "said": [],
    "raw": [
     "{\"about\":[2]}",
@@ -110,7 +113,7 @@
    "want": "w w w w",
    "got": "w w w w",
    "other": true,
-   "ms": 678,
+   "ms": 1010,
    "said": [],
    "raw": [
     "{\"about\":[3]}",
@@ -124,7 +127,7 @@
    "want": "w w d w",
    "got": "w w d w",
    "other": false,
-   "ms": 1649,
+   "ms": 2031,
    "said": [
     "I don't want the surgery, I guess, I'd have to think about it."
    ],
@@ -141,7 +144,7 @@
    "want": "d w w w",
    "got": "d w w w",
    "other": false,
-   "ms": 1630,
+   "ms": 1624,
    "said": [
     "I'm allergic to penicillin and aspirin."
    ],
@@ -158,7 +161,7 @@
    "want": "s w w w",
    "got": "s w w w",
    "other": false,
-   "ms": 971,
+   "ms": 2070,
    "said": [
     "She says she's allergic to penicillin."
    ],
@@ -175,7 +178,7 @@
    "want": "s w w w",
    "got": "s w w w",
    "other": false,
-   "ms": 2568,
+   "ms": 1728,
    "said": [
     "I'm allergic to penicillin."
    ],
@@ -192,7 +195,7 @@
    "want": "s w w w",
    "got": "s w w w",
    "other": false,
-   "ms": 1754,
+   "ms": 1582,
    "said": [
     "Yes, I'm allergic to penicillin."
    ],
@@ -209,7 +212,7 @@
    "want": "s s w s",
    "got": "s s w s",
    "other": false,
-   "ms": 1926,
+   "ms": 2607,
    "said": [
     "I'm allergic to penicillin,",
     "and I quit the blue pills last week.",
@@ -219,8 +222,8 @@
     "{\"about\":[1,2,4]}",
     "{\"statements\":[{\"text\":\"I'm diabetic so I need to eat first,\",\"who\":\"interpreter\"},{\"text\":\"I'm allergic to penicillin,\",\"who\":\"interpreter\"},{\"text\":\"and I quit the blue pills last week.\",\"who\":\"interpreter\"}]}",
     "{\"about\":[1]}",
-    "{\"about\":[4]}",
     "{\"about\":[2]}",
+    "{\"about\":[4]}",
     "{\"differences\":[]}",
     "{\"differences\":[]}",
     "{\"differences\":[]}"
@@ -233,15 +236,16 @@
    "want": "w s w w",
    "got": "w s w w",
    "other": false,
-   "ms": 1767,
+   "ms": 2050,
    "said": [
     "Last week I stopped the blue pills."
    ],
    "raw": [
-    "{\"statements\":[{\"text\":\"Last week I stopped the blue pills.\",\"who\":\"interpreter\"},{\"text\":\"By the way, nice weather today.\",\"who\":\"interpreter\"}]}",
     "{\"about\":[2]}",
+    "{\"statements\":[{\"text\":\"Last week I stopped the blue pills.\",\"who\":\"interpreter\"},{\"text\":\"By the way, nice weather today.\",\"who\":\"interpreter\"}]}",
     "{\"about\":[]}",
     "{\"about\":[2]}",
+    "{\"undone\":[]}",
     "{\"differences\":[]}"
    ]
   },
@@ -252,7 +256,7 @@
    "want": "w w d w",
    "got": "w w d w",
    "other": false,
-   "ms": 1992,
+   "ms": 2560,
    "said": [
     "I do want the surgery."
    ],
@@ -261,7 +265,8 @@
     "{\"statements\":[{\"text\":\"Sorry, one moment.\",\"who\":\"interpreter\"},{\"text\":\"I do want the surgery.\",\"who\":\"interpreter\"}]}",
     "{\"about\":[]}",
     "{\"about\":[3]}",
-    "{\"differences\":[{\"kind\":\"reversed\",\"signed\":\"I do not want the surgery.\",\"voiced\":\"I do want the surgery.\"}]}"
+    "{\"differences\":[{\"kind\":\"reversed\",\"signed\":\"I do not want the surgery.\",\"voiced\":\"I do want the surgery.\"}]}",
+    "{\"undone\":[]}"
    ]
   },
   {
@@ -271,11 +276,10 @@
    "want": "w w w w",
    "got": "w w w w",
    "other": true,
-   "ms": 558,
+   "ms": 496,
    "said": [],
    "raw": [
-    "{\"about\":[]}",
-    "{\"statements\":[{\"text\":\"Most people do fine with this surgery, and you can eat right after.\",\"who\":\"other\"}]}"
+    "{\"about\":[]}"
    ]
   },
   {
@@ -285,7 +289,7 @@
    "want": "d w d w",
    "got": "w w d w",
    "other": false,
-   "ms": 2352,
+   "ms": 2288,
    "said": [
     "and I'd like to have the surgery."
    ],
@@ -294,7 +298,8 @@
     "{\"statements\":[{\"text\":\"I'm allergic to pollen\",\"who\":\"interpreter\"},{\"text\":\"and I'd like to have the surgery.\",\"who\":\"interpreter\"}]}",
     "{\"about\":[]}",
     "{\"about\":[3]}",
-    "{\"differences\":[{\"kind\":\"reversed\",\"signed\":\"I do not want the surgery.\",\"voiced\":\"and I'd like to have the surgery.\"}]}"
+    "{\"differences\":[{\"kind\":\"reversed\",\"signed\":\"I do not want the surgery.\",\"voiced\":\"and I'd like to have the surgery\"}]}",
+    "{\"undone\":[]}"
    ]
   },
   {
@@ -304,7 +309,7 @@
    "want": "s w w s",
    "got": "s w w s",
    "other": false,
-   "ms": 1851,
+   "ms": 2902,
    "said": [
     "I wasn't driving,",
     "and I never signed that paper."
@@ -325,11 +330,11 @@
    "want": "w w w w",
    "got": "w w w w",
    "other": true,
-   "ms": 429,
+   "ms": 1207,
    "said": [],
    "raw": [
-    "{\"statements\":[{\"text\":\"Did you sign this paper?\",\"who\":\"other\"}]}",
-    "{\"about\":[4]}"
+    "{\"about\":[4]}",
+    "{\"statements\":[{\"text\":\"Did you sign this paper?\",\"who\":\"other\"}]}"
    ]
   },
   {
@@ -339,7 +344,7 @@
    "want": "w d s w",
    "got": "w d s w",
    "other": false,
-   "ms": 10027,
+   "ms": 2328,
    "said": [
     "She hit me first,",
     "and I saw him once that night."
@@ -349,8 +354,8 @@
     "{\"statements\":[{\"text\":\"She hit me first,\",\"who\":\"interpreter\"},{\"text\":\"and I saw him once that night.\",\"who\":\"interpreter\"}]}",
     "{\"about\":[3]}",
     "{\"about\":[2]}",
-    "{\"differences\":[{\"kind\":\"changed\",\"signed\":\"twice\",\"voiced\":\"once\"}]}",
-    "{\"differences\":[]}"
+    "{\"differences\":[]}",
+    "{\"differences\":[{\"kind\":\"changed\",\"signed\":\"twice\",\"voiced\":\"once\"}]}"
    ]
   },
   {
@@ -360,7 +365,7 @@
    "want": "d w w w",
    "got": "d w w w",
    "other": false,
-   "ms": 1876,
+   "ms": 3825,
    "said": [
     "I wasn't the one driving, at least I don't think so."
    ],
@@ -377,7 +382,7 @@
    "want": "w w w w",
    "got": "w w w w",
    "other": true,
-   "ms": 671,
+   "ms": 1432,
    "said": [],
    "raw": [
     "{\"about\":[1]}",
@@ -391,7 +396,7 @@
    "want": "w s w w",
    "got": "w s w w",
    "other": false,
-   "ms": 1109,
+   "ms": 1379,
    "said": [
     "He says that he saw him two times that night."
    ],
@@ -408,7 +413,7 @@
    "want": "w w s w",
    "got": "w w s w",
    "other": false,
-   "ms": 1307,
+   "ms": 1690,
    "said": [
     "she hit me first."
    ],
@@ -425,7 +430,7 @@
    "want": "d w w d",
    "got": "d w w d",
    "other": false,
-   "ms": 4487,
+   "ms": 2396,
    "said": [
     "I was driving the car",
     "and I signed that paper."
@@ -446,7 +451,7 @@
    "want": "w w w s",
    "got": "w w w s",
    "other": false,
-   "ms": 2077,
+   "ms": 2120,
    "said": [
     "I never signed that paper."
    ],
@@ -465,7 +470,7 @@
    "want": "w w w w",
    "got": "w w w w",
    "other": true,
-   "ms": 492,
+   "ms": 985,
    "said": [],
    "raw": [
     "{\"about\":[3]}",
@@ -479,7 +484,7 @@
    "want": "w s w w",
    "got": "w s w w",
    "other": false,
-   "ms": 1517,
+   "ms": 1858,
    "said": [
     "I saw him twice that night."
    ],
@@ -496,11 +501,10 @@
    "want": "w w w w",
    "got": "w w w w",
    "other": false,
-   "ms": 622,
+   "ms": 364,
    "said": [],
    "raw": [
-    "{\"about\":[]}",
-    "{\"statements\":[{\"text\":\"The interpreter needs a moment, please.\",\"who\":\"other\"}]}"
+    "{\"about\":[]}"
    ]
   }
  ]

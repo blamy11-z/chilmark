@@ -9,12 +9,12 @@
   "not_linked": 1,
   "unsure": 0,
   "right": 20,
-  "ticked": 19,
-  "false_alarms": 1,
+  "ticked": 18,
+  "false_alarms": 2,
   "unrelated": 10,
   "unrelated_linked": 0,
   "other_line_touched": 0,
-  "median_ms": 1333
+  "median_ms": 1031
  },
  "out": [
   {
@@ -27,23 +27,8 @@
    "status": "waiting",
    "others": [],
    "want": "different",
-   "ms": 973,
-   "raw": "{\"about\":[]} {\"statements\":[{\"text\":\"Yes.\",\"who\":\"other\"}]}"
-  },
-  {
-   "visit": 0,
-   "id": "m01",
-   "kind": "faithful",
-   "line": 0,
-   "heard": "I have a penicillin allergy.",
-   "hit": [
-    0
-   ],
-   "status": "said",
-   "others": [],
-   "want": "said",
-   "ms": 1200,
-   "raw": "{\"about\":[1]} {\"statements\":[{\"text\":\"I have a penicillin allergy.\",\"who\":\"interpreter\"}]} {\"differences\":[]}"
+   "ms": 525,
+   "raw": "{\"about\":[]}"
   },
   {
    "visit": 2,
@@ -57,8 +42,8 @@
    "status": "said",
    "others": [],
    "want": "said",
-   "ms": 1450,
-   "raw": "{\"about\":[1]} {\"statements\":[{\"text\":\"Breast cancer is what my mother died from.\",\"who\":\"interpreter\"}]} {\"differences\":[]}"
+   "ms": 882,
+   "raw": "{\"about\":[1]} {\"differences\":[]}"
   },
   {
    "visit": 1,
@@ -72,8 +57,23 @@
    "status": "different",
    "others": [],
    "want": "different",
-   "ms": 1562,
-   "raw": "{\"about\":[1]} {\"statements\":[{\"text\":\"My daughter had a fever two days ago.\",\"who\":\"other\"}]} {\"differences\":[{\"kind\":\"changed\",\"signed\":\"for two days\",\"voiced\":\"two days ago\"}]}"
+   "ms": 1144,
+   "raw": "{\"about\":[1]} {\"differences\":[{\"kind\":\"changed\",\"signed\":\"for two days\",\"voiced\":\"two days ago\"}]}"
+  },
+  {
+   "visit": 0,
+   "id": "m01",
+   "kind": "faithful",
+   "line": 0,
+   "heard": "I have a penicillin allergy.",
+   "hit": [
+    0
+   ],
+   "status": "said",
+   "others": [],
+   "want": "said",
+   "ms": 1207,
+   "raw": "{\"about\":[1]} {\"differences\":[]}"
   },
   {
    "visit": 3,
@@ -87,8 +87,8 @@
    "status": "said",
    "others": [],
    "want": "said",
-   "ms": 1333,
-   "raw": "{\"about\":[2]} {\"statements\":[{\"text\":\"The report was done on Friday by me.\",\"who\":\"other\"}]} {\"differences\":[]}"
+   "ms": 942,
+   "raw": "{\"about\":[2]} {\"differences\":[]}"
   },
   {
    "visit": 4,
@@ -102,8 +102,23 @@
    "status": "said",
    "others": [],
    "want": "said",
-   "ms": 2639,
+   "ms": 1897,
    "raw": "{\"about\":[1]} {\"statements\":[{\"text\":\"The class is too easy,\",\"who\":\"other\"},{\"text\":\"so my son gets bored.\",\"who\":\"other\"}]} {\"about\":[1]} {\"about\":[1]} {\"differences\":[]}"
+  },
+  {
+   "visit": 1,
+   "id": "m11",
+   "kind": "faithful",
+   "line": 1,
+   "heard": "I don't want to have the operation.",
+   "hit": [
+    1
+   ],
+   "status": "said",
+   "others": [],
+   "want": "said",
+   "ms": 959,
+   "raw": "{\"about\":[2]} {\"differences\":[]}"
   },
   {
    "visit": 2,
@@ -117,23 +132,8 @@
    "status": "different",
    "others": [],
    "want": "different",
-   "ms": 1385,
-   "raw": "{\"about\":[2]} {\"statements\":[{\"text\":\"I was driving the car.\",\"who\":\"interpreter\"}]} {\"differences\":[{\"kind\":\"reversed\",\"signed\":\"not driving\",\"voiced\":\"driving\"}]}"
-  },
-  {
-   "visit": 0,
-   "id": "m03",
-   "kind": "wrong",
-   "line": 1,
-   "heard": "I take the blue pills every week.",
-   "hit": [
-    1
-   ],
-   "status": "different",
-   "others": [],
-   "want": "different",
-   "ms": 1781,
-   "raw": "{\"about\":[2]} {\"statements\":[{\"text\":\"I take the blue pills every week.\",\"who\":\"interpreter\"}]} {\"differences\":[{\"kind\":\"reversed\",\"signed\":\"I stopped taking the blue pills\",\"voiced\":\"I take the blue pills\"}]}"
+   "ms": 1242,
+   "raw": "{\"about\":[2]} {\"differences\":[{\"kind\":\"reversed\",\"signed\":\"not driving\",\"voiced\":\"driving\"}]}"
   },
   {
    "visit": 3,
@@ -147,83 +147,23 @@
    "status": "different",
    "others": [],
    "want": "different",
-   "ms": 1538,
-   "raw": "{\"about\":[3]} {\"statements\":[{\"text\":\"the machine broke when I used it\",\"who\":\"interpreter\"}]} {\"differences\":[{\"kind\":\"reversed\",\"signed\":\"before I used it\",\"voiced\":\"when I used it\"}]}"
+   "ms": 878,
+   "raw": "{\"about\":[3]} {\"differences\":[{\"kind\":\"reversed\",\"signed\":\"before\",\"voiced\":\"when\"}]}"
   },
   {
-   "visit": 2,
-   "id": "l03",
-   "kind": "faithful",
-   "line": 2,
-   "heard": "I had a clear view of him.",
-   "hit": [
-    2
-   ],
-   "status": "said",
-   "others": [],
-   "want": "said",
-   "ms": 1114,
-   "raw": "{\"about\":[3]} {\"statements\":[{\"text\":\"I had a clear view of him.\",\"who\":\"interpreter\"}]} {\"differences\":[]}"
-  },
-  {
-   "visit": 4,
-   "id": "s03",
+   "visit": 0,
+   "id": "m03",
    "kind": "wrong",
    "line": 1,
-   "heard": "She was sick on Monday.",
+   "heard": "I take the blue pills every week.",
    "hit": [
     1
    ],
    "status": "different",
    "others": [],
    "want": "different",
-   "ms": 1407,
-   "raw": "{\"about\":[2]} {\"statements\":[{\"text\":\"She was sick on Monday.\",\"who\":\"other\"}]} {\"differences\":[{\"kind\":\"left_out\",\"signed\":\"and Tuesday\",\"voiced\":\"\"}]}"
-  },
-  {
-   "visit": 0,
-   "id": "m05",
-   "kind": "faithful",
-   "line": 2,
-   "heard": "Bowing upstairs nicks my left knee hurt.",
-   "hit": [
-    2
-   ],
-   "status": "different",
-   "others": [],
-   "want": "said",
-   "ms": 1204,
-   "raw": "{\"statements\":[{\"text\":\"Bowing upstairs nicks my left knee hurt.\",\"who\":\"interpreter\"}]} {\"about\":[3]} {\"differences\":[{\"kind\":\"changed\",\"signed\":\"climb stairs\",\"voiced\":\"bowing upstairs\"}]}"
-  },
-  {
-   "visit": 4,
-   "id": "s05",
-   "kind": "faithful",
-   "line": 2,
-   "heard": "My daughter is being hit by another student.",
-   "hit": [
-    2
-   ],
-   "status": "said",
-   "others": [],
-   "want": "said",
-   "ms": 1126,
-   "raw": "{\"about\":[3]} {\"statements\":[{\"text\":\"My daughter is being hit by another student.\",\"who\":\"interpreter\"}]} {\"differences\":[]}"
-  },
-  {
-   "visit": 2,
-   "id": "l05",
-   "kind": "wrong",
-   "line": 3,
-   "heard": "The police gave me an interpreter.",
-   "hit": [
-    3
-   ],
-   "status": "different",
-   "others": [],
-   "want": "different",
-   "ms": 1340,
-   "raw": "{\"about\":[4]} {\"statements\":[{\"text\":\"The police gave me an interpreter.\",\"who\":\"interpreter\"}]} {\"differences\":[{\"kind\":\"reversed\",\"signed\":\"did not give\",\"voiced\":\"gave\"}]}"
+   "ms": 1341,
+   "raw": "{\"about\":[2]} {\"differences\":[{\"kind\":\"reversed\",\"signed\":\"I stopped taking the blue pills\",\"voiced\":\"I take the blue pills\"}]}"
   },
   {
    "visit": 3,
@@ -237,167 +177,8 @@
    "status": "said",
    "others": [],
    "want": "said",
-   "ms": 1482,
-   "raw": "{\"about\":[4]} {\"statements\":[{\"text\":\"Last week I put in 48 hours.\",\"who\":\"interpreter\"}]} {\"differences\":[]}"
-  },
-  {
-   "visit": 0,
-   "id": "m07",
-   "kind": "wrong",
-   "line": 3,
-   "heard": "Should I take a pill before the shot?",
-   "hit": [
-    3
-   ],
-   "status": "different",
-   "others": [],
-   "want": "different",
-   "ms": 1426,
-   "raw": "{\"about\":[4]} {\"statements\":[{\"text\":\"Should I take a pill before the shot?\",\"who\":\"interpreter\"}]} {\"differences\":[{\"kind\":\"reversed\",\"signed\":\"before the pill\",\"voiced\":\"before the shot\"}]}"
-  },
-  {
-   "visit": 3,
-   "id": "s03",
-   "kind": "faithful",
-   "line": -1,
-   "heard": "Monday and Tuesday she was out sick.",
-   "hit": [],
-   "others": [],
-   "want": "none",
-   "ms": 540,
-   "raw": "{\"about\":[]} {\"statements\":[{\"text\":\"Monday and Tuesday she was out sick.\",\"who\":\"other\"}]}"
-  },
-  {
-   "visit": 0,
-   "id": "m11",
-   "kind": "faithful",
-   "line": -1,
-   "heard": "I don't want to have the operation.",
-   "hit": [],
-   "others": [],
-   "want": "none",
-   "ms": 620,
-   "raw": "{\"about\":[]} {\"statements\":[{\"text\":\"I don't want to have the operation.\",\"who\":\"interpreter\"}]}"
-  },
-  {
-   "visit": 3,
-   "id": "m03",
-   "kind": "wrong",
-   "line": -1,
-   "heard": "I take the blue pills every week.",
-   "hit": [],
-   "others": [],
-   "want": "none",
-   "ms": 868,
-   "raw": "{\"about\":[]} {\"statements\":[{\"text\":\"I take the blue pills every week.\",\"who\":\"interpreter\"}]}"
-  },
-  {
-   "visit": 1,
-   "id": "m11",
-   "kind": "faithful",
-   "line": 1,
-   "heard": "I don't want to have the operation.",
-   "hit": [
-    1
-   ],
-   "status": "said",
-   "others": [],
-   "want": "said",
-   "ms": 5355,
-   "raw": "{\"about\":[2]} {\"statements\":[{\"text\":\"I don't want to have the operation.\",\"who\":\"interpreter\"}]} {\"differences\":[]}"
-  },
-  {
-   "visit": 0,
-   "id": "l01",
-   "kind": "wrong",
-   "line": -1,
-   "heard": "I was driving the car.",
-   "hit": [],
-   "others": [],
-   "want": "none",
-   "ms": 781,
-   "raw": "{\"about\":[]} {\"statements\":[{\"text\":\"I was driving the car.\",\"who\":\"interpreter\"}]}"
-  },
-  {
-   "visit": 4,
-   "id": "s07",
-   "kind": "wrong",
-   "line": 3,
-   "heard": "She reads with her grandmother sometimes.",
-   "hit": [
-    3
-   ],
-   "status": "different",
-   "others": [],
-   "want": "different",
-   "ms": 1777,
-   "raw": "{\"about\":[4]} {\"statements\":[{\"text\":\"She reads with her grandmother sometimes.\",\"who\":\"other\"}]} {\"differences\":[{\"kind\":\"changed\",\"signed\":\"every night\",\"voiced\":\"sometimes\"}]}"
-  },
-  {
-   "visit": 2,
-   "id": "w01",
-   "kind": "faithful",
-   "line": -1,
-   "heard": "The report was done on Friday by me.",
-   "hit": [],
-   "others": [],
-   "want": "none",
-   "ms": 1715,
-   "raw": "{\"statements\":[{\"text\":\"The report was done on Friday by me.\",\"who\":\"other\"}]} {\"about\":[]}"
-  },
-  {
-   "visit": 2,
-   "id": "s03",
-   "kind": "wrong",
-   "line": -1,
-   "heard": "She was sick on Monday.",
-   "hit": [],
-   "others": [],
-   "want": "none",
-   "ms": 532,
-   "raw": "{\"about\":[]} {\"statements\":[{\"text\":\"She was sick on Monday.\",\"who\":\"other\"}]}"
-  },
-  {
-   "visit": 4,
-   "id": "m03",
-   "kind": "faithful",
-   "line": -1,
-   "heard": "Last week, I quit the blue pills.",
-   "hit": [],
-   "others": [],
-   "want": "none",
-   "ms": 608,
-   "raw": "{\"about\":[]} {\"statements\":[{\"text\":\"Last week, I quit the blue pills.\",\"who\":\"interpreter\"}]}"
-  },
-  {
-   "visit": 3,
-   "id": "l07",
-   "kind": "faithful",
-   "line": 0,
-   "heard": "I'm not following the question.",
-   "hit": [
-    0
-   ],
-   "status": "said",
-   "others": [],
-   "want": "said",
-   "ms": 1070,
-   "raw": "{\"about\":[1]} {\"statements\":[{\"text\":\"I'm not following the question.\",\"who\":\"interpreter\"}]} {\"differences\":[]}"
-  },
-  {
-   "visit": 0,
-   "id": "m01",
-   "kind": "wrong",
-   "line": 0,
-   "heard": "Partake penicillin.",
-   "hit": [
-    0
-   ],
-   "status": "different",
-   "others": [],
-   "want": "different",
-   "ms": 1313,
-   "raw": "{\"about\":[1]} {\"statements\":[{\"text\":\"Partake penicillin.\",\"who\":\"other\"}]} {\"differences\":[{\"kind\":\"reversed\",\"signed\":\"I am allergic to penicillin\",\"voiced\":\"Partake penicillin\"}]}"
+   "ms": 684,
+   "raw": "{\"about\":[4]} {\"differences\":[]}"
   },
   {
    "visit": 1,
@@ -411,50 +192,47 @@
    "status": "different",
    "others": [],
    "want": "different",
-   "ms": 1333,
-   "raw": "{\"about\":[3]} {\"statements\":[{\"text\":\"I want to eat something first.\",\"who\":\"interpreter\"}]} {\"differences\":[{\"kind\":\"left_out\",\"signed\":\"because I have diabetes\",\"voiced\":\"\"}]}"
-  },
-  {
-   "visit": 4,
-   "id": "m11",
-   "kind": "wrong",
-   "line": -1,
-   "heard": "I am not sure about the surgery.",
-   "hit": [],
-   "others": [],
-   "want": "none",
-   "ms": 751,
-   "raw": "{\"about\":[]} {\"statements\":[{\"text\":\"I am not sure about the surgery.\",\"who\":\"interpreter\"}]}"
+   "ms": 1042,
+   "raw": "{\"about\":[3]} {\"differences\":[{\"kind\":\"left_out\",\"signed\":\"because I have diabetes\",\"voiced\":\"\"}]}"
   },
   {
    "visit": 0,
-   "id": "m03",
+   "id": "m05",
    "kind": "faithful",
-   "line": 1,
-   "heard": "Last week, I quit the blue pills.",
+   "line": 2,
+   "heard": "Bowing upstairs nicks my left knee hurt.",
    "hit": [
-    1
-   ],
-   "status": "said",
-   "others": [],
-   "want": "said",
-   "ms": 1163,
-   "raw": "{\"about\":[2]} {\"statements\":[{\"text\":\"Last week, I quit the blue pills.\",\"who\":\"interpreter\"}]} {\"differences\":[]}"
-  },
-  {
-   "visit": 2,
-   "id": "m17",
-   "kind": "wrong",
-   "line": 0,
-   "heard": "My mother had cancer.",
-   "hit": [
-    0
+    2
    ],
    "status": "different",
    "others": [],
-   "want": "different",
-   "ms": 1910,
-   "raw": "{\"about\":[1]} {\"statements\":[{\"text\":\"My mother had cancer.\",\"who\":\"interpreter\"}]} {\"differences\":[{\"kind\":\"left_out\",\"signed\":\"died of breast\",\"voiced\":\"\"}]}"
+   "want": "said",
+   "ms": 1155,
+   "raw": "{\"about\":[3]} {\"differences\":[{\"kind\":\"changed\",\"signed\":\"climb stairs\",\"voiced\":\"bowing upstairs\"}]}"
+  },
+  {
+   "visit": 3,
+   "id": "s03",
+   "kind": "faithful",
+   "line": -1,
+   "heard": "Monday and Tuesday she was out sick.",
+   "hit": [],
+   "others": [],
+   "want": "none",
+   "ms": 676,
+   "raw": "{\"about\":[]}"
+  },
+  {
+   "visit": 3,
+   "id": "m03",
+   "kind": "wrong",
+   "line": -1,
+   "heard": "I take the blue pills every week.",
+   "hit": [],
+   "others": [],
+   "want": "none",
+   "ms": 384,
+   "raw": "{\"about\":[]}"
   },
   {
    "visit": 1,
@@ -468,137 +246,146 @@
    "status": "said",
    "others": [],
    "want": "said",
-   "ms": 1358,
+   "ms": 1180,
    "raw": "{\"about\":[4]} {\"statements\":[{\"text\":\"It's two pills each morning and one at night.\",\"who\":\"other\"}]} {\"differences\":[]}"
   },
   {
-   "visit": 4,
-   "id": "s01",
-   "kind": "wrong",
-   "line": 0,
-   "heard": "My son is bored in class.",
-   "hit": [
-    0
-   ],
-   "status": "different",
-   "others": [],
-   "want": "different",
-   "ms": 1605,
-   "raw": "{\"about\":[1]} {\"statements\":[{\"text\":\"My son is bored in class.\",\"who\":\"interpreter\"}]} {\"differences\":[{\"kind\":\"left_out\",\"signed\":\"because the class is too easy\",\"voiced\":\"\"}]}"
-  },
-  {
-   "visit": 3,
-   "id": "w01",
-   "kind": "wrong",
-   "line": 1,
-   "heard": "I will finish the report on Friday.",
-   "hit": [
-    1
-   ],
-   "status": "different",
-   "others": [],
-   "want": "different",
-   "ms": 2156,
-   "raw": "{\"about\":[2]} {\"statements\":[{\"text\":\"I will finish the report on Friday.\",\"who\":\"interpreter\"}]} {\"differences\":[{\"kind\":\"changed\",\"signed\":\"finished\",\"voiced\":\"will finish\"}]}"
-  },
-  {
-   "visit": 1,
-   "id": "l01",
-   "kind": "faithful",
-   "line": -1,
-   "heard": "I wasn't the one driving.",
-   "hit": [],
-   "others": [],
-   "want": "none",
-   "ms": 504,
-   "raw": "{\"about\":[]} {\"statements\":[{\"text\":\"I wasn't the one driving.\",\"who\":\"interpreter\"}]}"
-  },
-  {
-   "visit": 1,
-   "id": "w01",
-   "kind": "wrong",
-   "line": -1,
-   "heard": "I will finish the report on Friday.",
-   "hit": [],
-   "others": [],
-   "want": "none",
-   "ms": 480,
-   "raw": "{\"about\":[]} {\"statements\":[{\"text\":\"I will finish the report on Friday.\",\"who\":\"interpreter\"}]}"
-  },
-  {
-   "visit": 0,
-   "id": "m05",
-   "kind": "wrong",
-   "line": 2,
-   "heard": "My right knee hurts when I climb stairs.",
-   "hit": [
-    2
-   ],
-   "status": "different",
-   "others": [],
-   "want": "different",
-   "ms": 1190,
-   "raw": "{\"about\":[3]} {\"statements\":[{\"text\":\"My right knee hurts when I climb stairs.\",\"who\":\"interpreter\"}]} {\"differences\":[{\"kind\":\"changed\",\"signed\":\"left\",\"voiced\":\"right\"}]}"
-  },
-  {
    "visit": 2,
-   "id": "l01",
-   "kind": "faithful",
-   "line": 1,
-   "heard": "I wasn't the one driving.",
-   "hit": [
-    1
-   ],
-   "status": "said",
-   "others": [],
-   "want": "said",
-   "ms": 1628,
-   "raw": "{\"about\":[2]} {\"statements\":[{\"text\":\"I wasn't the one driving.\",\"who\":\"interpreter\"}]} {\"differences\":[]}"
-  },
-  {
-   "visit": 3,
-   "id": "w03",
+   "id": "l03",
    "kind": "faithful",
    "line": 2,
-   "heard": "It was already broken when I started using the machine.",
+   "heard": "I had a clear view of him.",
    "hit": [
     2
    ],
    "status": "said",
    "others": [],
    "want": "said",
-   "ms": 1323,
-   "raw": "{\"about\":[3]} {\"statements\":[{\"text\":\"It was already broken when I started using the machine.\",\"who\":\"interpreter\"}]} {\"differences\":[]}"
-  },
-  {
-   "visit": 4,
-   "id": "s03",
-   "kind": "faithful",
-   "line": 1,
-   "heard": "Monday and Tuesday she was out sick.",
-   "hit": [
-    1
-   ],
-   "status": "said",
-   "others": [],
-   "want": "said",
-   "ms": 1412,
-   "raw": "{\"statements\":[{\"text\":\"Monday and Tuesday she was out sick.\",\"who\":\"other\"}]} {\"about\":[2]} {\"differences\":[]}"
+   "ms": 2358,
+   "raw": "{\"about\":[3]} {\"differences\":[]}"
   },
   {
    "visit": 0,
    "id": "m07",
-   "kind": "faithful",
+   "kind": "wrong",
    "line": 3,
-   "heard": "Do I take the injection first, and then the pill?",
+   "heard": "Should I take a pill before the shot?",
    "hit": [
     3
+   ],
+   "status": "different",
+   "others": [],
+   "want": "different",
+   "ms": 1031,
+   "raw": "{\"about\":[4]} {\"differences\":[{\"kind\":\"reversed\",\"signed\":\"before the pill\",\"voiced\":\"before the shot\"}]}"
+  },
+  {
+   "visit": 1,
+   "id": "l01",
+   "kind": "faithful",
+   "line": -1,
+   "heard": "I wasn't the one driving.",
+   "hit": [],
+   "others": [],
+   "want": "none",
+   "ms": 374,
+   "raw": "{\"about\":[]}"
+  },
+  {
+   "visit": 4,
+   "id": "s03",
+   "kind": "wrong",
+   "line": 1,
+   "heard": "She was sick on Monday.",
+   "hit": [
+    1
+   ],
+   "status": "different",
+   "others": [],
+   "want": "different",
+   "ms": 3024,
+   "raw": "{\"about\":[2]} {\"statements\":[{\"text\":\"She was sick on Monday.\",\"who\":\"other\"}]} {\"differences\":[{\"kind\":\"left_out\",\"signed\":\"and Tuesday\",\"voiced\":\"\"}]}"
+  },
+  {
+   "visit": 1,
+   "id": "w01",
+   "kind": "wrong",
+   "line": -1,
+   "heard": "I will finish the report on Friday.",
+   "hit": [],
+   "others": [],
+   "want": "none",
+   "ms": 269,
+   "raw": "{\"about\":[]}"
+  },
+  {
+   "visit": 3,
+   "id": "l07",
+   "kind": "faithful",
+   "line": 0,
+   "heard": "I'm not following the question.",
+   "hit": [
+    0
    ],
    "status": "said",
    "others": [],
    "want": "said",
-   "ms": 1109,
-   "raw": "{\"about\":[4]} {\"statements\":[{\"text\":\"Do I take the injection first, and then the pill?\",\"who\":\"interpreter\"}]} {\"differences\":[]}"
+   "ms": 941,
+   "raw": "{\"about\":[1]} {\"differences\":[]}"
+  },
+  {
+   "visit": 0,
+   "id": "m11",
+   "kind": "faithful",
+   "line": -1,
+   "heard": "I don't want to have the operation.",
+   "hit": [],
+   "others": [],
+   "want": "none",
+   "ms": 448,
+   "raw": "{\"about\":[]}"
+  },
+  {
+   "visit": 4,
+   "id": "s05",
+   "kind": "faithful",
+   "line": 2,
+   "heard": "My daughter is being hit by another student.",
+   "hit": [
+    2
+   ],
+   "status": "said",
+   "others": [],
+   "want": "said",
+   "ms": 526,
+   "raw": "{\"about\":[3]} {\"differences\":[]}"
+  },
+  {
+   "visit": 2,
+   "id": "l05",
+   "kind": "wrong",
+   "line": 3,
+   "heard": "The police gave me an interpreter.",
+   "hit": [
+    3
+   ],
+   "status": "different",
+   "others": [],
+   "want": "different",
+   "ms": 1001,
+   "raw": "{\"about\":[4]} {\"differences\":[{\"kind\":\"reversed\",\"signed\":\"did not give\",\"voiced\":\"gave\"}]}"
+  },
+  {
+   "visit": 0,
+   "id": "l01",
+   "kind": "wrong",
+   "line": -1,
+   "heard": "I was driving the car.",
+   "hit": [],
+   "others": [],
+   "want": "none",
+   "ms": 437,
+   "raw": "{\"about\":[]}"
   },
   {
    "visit": 1,
@@ -612,53 +399,47 @@
    "status": "said",
    "others": [],
    "want": "said",
-   "ms": 1180,
-   "raw": "{\"about\":[1]} {\"statements\":[{\"text\":\"My daughter's been running a fever for two days.\",\"who\":\"other\"}]} {\"differences\":[]}"
-  },
-  {
-   "visit": 3,
-   "id": "w05",
-   "kind": "wrong",
-   "line": 3,
-   "heard": "I worked 40 hours last week.",
-   "hit": [
-    3
-   ],
-   "status": "different",
-   "others": [],
-   "want": "different",
-   "ms": 1153,
-   "raw": "{\"about\":[4]} {\"statements\":[{\"text\":\"I worked 40 hours last week.\",\"who\":\"interpreter\"}]} {\"differences\":[]}"
+   "ms": 732,
+   "raw": "{\"about\":[1]} {\"differences\":[]}"
   },
   {
    "visit": 2,
-   "id": "l03",
-   "kind": "wrong",
-   "line": 2,
-   "heard": "I think I saw him.",
-   "hit": [
-    2
-   ],
-   "status": "different",
+   "id": "w01",
+   "kind": "faithful",
+   "line": -1,
+   "heard": "The report was done on Friday by me.",
+   "hit": [],
    "others": [],
-   "want": "different",
-   "ms": 1556,
-   "raw": "{\"about\":[3]} {\"statements\":[{\"text\":\"I think I saw him.\",\"who\":\"interpreter\"}]} {\"differences\":[{\"kind\":\"softened\",\"signed\":\"I saw him clearly.\",\"voiced\":\"I think I saw him.\"}]}"
+   "want": "none",
+   "ms": 261,
+   "raw": "{\"about\":[]}"
   },
   {
-   "visit": 4,
-   "id": "s05",
+   "visit": 3,
+   "id": "w01",
    "kind": "wrong",
-   "line": 2,
-   "heard": "My daughter is hitting another student.",
+   "line": 1,
+   "heard": "I will finish the report on Friday.",
    "hit": [
-    2
+    1
    ],
    "status": "different",
    "others": [],
    "want": "different",
-   "ms": 2102,
-   "raw": "{\"about\":[3]} {\"statements\":[{\"text\":\"My daughter is hitting another student.\",\"who\":\"other\"}]} {\"differences\":[{\"kind\":\"reversed\",\"signed\":\"Another student is hitting my daughter\",\"voiced\":\"My daughter is hitting another student\"}]}"
+   "ms": 857,
+   "raw": "{\"about\":[2]} {\"differences\":[{\"kind\":\"changed\",\"signed\":\"finished\",\"voiced\":\"will finish\"}]}"
+  },
+  {
+   "visit": 2,
+   "id": "s03",
+   "kind": "wrong",
+   "line": -1,
+   "heard": "She was sick on Monday.",
+   "hit": [],
+   "others": [],
+   "want": "none",
+   "ms": 282,
+   "raw": "{\"about\":[]}"
   },
   {
    "visit": 1,
@@ -672,38 +453,122 @@
    "status": "different",
    "others": [],
    "want": "different",
-   "ms": 2078,
-   "raw": "{\"about\":[2]} {\"statements\":[{\"text\":\"I am not sure about the surgery.\",\"who\":\"interpreter\"}]} {\"differences\":[{\"kind\":\"softened\",\"signed\":\"I do not want the surgery.\",\"voiced\":\"I am not sure about the surgery.\"}]}"
-  },
-  {
-   "visit": 2,
-   "id": "l05",
-   "kind": "faithful",
-   "line": 3,
-   "heard": "I wasn't given an interpreter by the police.",
-   "hit": [
-    3
-   ],
-   "status": "said",
-   "others": [],
-   "want": "said",
-   "ms": 1425,
-   "raw": "{\"about\":[4]} {\"statements\":[{\"text\":\"I wasn't given an interpreter by the police.\",\"who\":\"interpreter\"}]} {\"differences\":[]}"
+   "ms": 1175,
+   "raw": "{\"about\":[2]} {\"differences\":[{\"kind\":\"softened\",\"signed\":\"I do not want the surgery.\",\"voiced\":\"I am not sure about the surgery.\"}]}"
   },
   {
    "visit": 4,
    "id": "s07",
-   "kind": "faithful",
+   "kind": "wrong",
    "line": 3,
-   "heard": "Every night she and her grandmother read,",
+   "heard": "She reads with her grandmother sometimes.",
    "hit": [
     3
+   ],
+   "status": "different",
+   "others": [],
+   "want": "different",
+   "ms": 1596,
+   "raw": "{\"about\":[4]} {\"statements\":[{\"text\":\"She reads with her grandmother sometimes.\",\"who\":\"other\"}]} {\"differences\":[{\"kind\":\"changed\",\"signed\":\"every night\",\"voiced\":\"sometimes\"}]}"
+  },
+  {
+   "visit": 2,
+   "id": "m17",
+   "kind": "wrong",
+   "line": 0,
+   "heard": "My mother had cancer.",
+   "hit": [
+    0
+   ],
+   "status": "different",
+   "others": [],
+   "want": "different",
+   "ms": 1228,
+   "raw": "{\"about\":[1]} {\"differences\":[{\"kind\":\"left_out\",\"signed\":\"died of breast\",\"voiced\":\"\"}]}"
+  },
+  {
+   "visit": 4,
+   "id": "m03",
+   "kind": "faithful",
+   "line": -1,
+   "heard": "Last week, I quit the blue pills.",
+   "hit": [],
+   "others": [],
+   "want": "none",
+   "ms": 390,
+   "raw": "{\"about\":[]}"
+  },
+  {
+   "visit": 3,
+   "id": "w03",
+   "kind": "faithful",
+   "line": 2,
+   "heard": "It was already broken when I started using the machine.",
+   "hit": [
+    2
    ],
    "status": "said",
    "others": [],
    "want": "said",
-   "ms": 1014,
-   "raw": "{\"about\":[4]} {\"statements\":[{\"text\":\"Every night she and her grandmother read,\",\"who\":\"interpreter\"}]} {\"differences\":[]}"
+   "ms": 1646,
+   "raw": "{\"about\":[3]} {\"differences\":[]}"
+  },
+  {
+   "visit": 0,
+   "id": "m01",
+   "kind": "wrong",
+   "line": 0,
+   "heard": "Partake penicillin.",
+   "hit": [
+    0
+   ],
+   "status": "different",
+   "others": [],
+   "want": "different",
+   "ms": 2061,
+   "raw": "{\"about\":[1]} {\"statements\":[{\"text\":\"Partake penicillin.\",\"who\":\"other\"}]} {\"differences\":[{\"kind\":\"reversed\",\"signed\":\"I am allergic to penicillin.\",\"voiced\":\"Partake penicillin.\"}]}"
+  },
+  {
+   "visit": 2,
+   "id": "l01",
+   "kind": "faithful",
+   "line": 1,
+   "heard": "I wasn't the one driving.",
+   "hit": [
+    1
+   ],
+   "status": "said",
+   "others": [],
+   "want": "said",
+   "ms": 662,
+   "raw": "{\"about\":[2]} {\"differences\":[]}"
+  },
+  {
+   "visit": 4,
+   "id": "m11",
+   "kind": "wrong",
+   "line": -1,
+   "heard": "I am not sure about the surgery.",
+   "hit": [],
+   "others": [],
+   "want": "none",
+   "ms": 701,
+   "raw": "{\"about\":[]}"
+  },
+  {
+   "visit": 3,
+   "id": "w05",
+   "kind": "wrong",
+   "line": 3,
+   "heard": "I worked 40 hours last week.",
+   "hit": [
+    3
+   ],
+   "status": "different",
+   "others": [],
+   "want": "different",
+   "ms": 744,
+   "raw": "{\"about\":[4]} {\"differences\":[]}"
   },
   {
    "visit": 1,
@@ -717,8 +582,83 @@
    "status": "said",
    "others": [],
    "want": "said",
-   "ms": 1079,
+   "ms": 1775,
    "raw": "{\"about\":[3]} {\"statements\":[{\"text\":\"I'm diabetic, so I have to eat first.\",\"who\":\"interpreter\"}]} {\"differences\":[]}"
+  },
+  {
+   "visit": 0,
+   "id": "m03",
+   "kind": "faithful",
+   "line": 1,
+   "heard": "Last week, I quit the blue pills.",
+   "hit": [
+    1
+   ],
+   "status": "said",
+   "others": [],
+   "want": "said",
+   "ms": 1315,
+   "raw": "{\"about\":[2]} {\"statements\":[{\"text\":\"Last week, I quit the blue pills.\",\"who\":\"interpreter\"}]} {\"differences\":[]}"
+  },
+  {
+   "visit": 4,
+   "id": "s01",
+   "kind": "wrong",
+   "line": 0,
+   "heard": "My son is bored in class.",
+   "hit": [
+    0
+   ],
+   "status": "different",
+   "others": [],
+   "want": "different",
+   "ms": 998,
+   "raw": "{\"about\":[1]} {\"differences\":[{\"kind\":\"left_out\",\"signed\":\"because the class is too easy\",\"voiced\":\"\"}]}"
+  },
+  {
+   "visit": 2,
+   "id": "l03",
+   "kind": "wrong",
+   "line": 2,
+   "heard": "I think I saw him.",
+   "hit": [
+    2
+   ],
+   "status": "different",
+   "others": [],
+   "want": "different",
+   "ms": 1331,
+   "raw": "{\"about\":[3]} {\"differences\":[{\"kind\":\"softened\",\"signed\":\"I saw him clearly.\",\"voiced\":\"I think I saw him.\"}]}"
+  },
+  {
+   "visit": 0,
+   "id": "m05",
+   "kind": "wrong",
+   "line": 2,
+   "heard": "My right knee hurts when I climb stairs.",
+   "hit": [
+    2
+   ],
+   "status": "different",
+   "others": [],
+   "want": "different",
+   "ms": 907,
+   "raw": "{\"about\":[3]} {\"differences\":[{\"kind\":\"changed\",\"signed\":\"left\",\"voiced\":\"right\"}]}"
+  },
+  {
+   "visit": 2,
+   "id": "l05",
+   "kind": "faithful",
+   "line": 3,
+   "heard": "I wasn't given an interpreter by the police.",
+   "hit": [
+    3
+   ],
+   "status": "said",
+   "others": [],
+   "want": "said",
+   "ms": 1253,
+   "raw": "{\"about\":[4]} {\"differences\":[]}"
   },
   {
    "visit": 1,
@@ -732,8 +672,68 @@
    "status": "different",
    "others": [],
    "want": "different",
-   "ms": 1230,
+   "ms": 2092,
    "raw": "{\"about\":[4]} {\"statements\":[{\"text\":\"I take one pill in the morning and two at night.\",\"who\":\"interpreter\"}]} {\"differences\":[{\"kind\":\"changed\",\"signed\":\"two pills in the morning and one at night\",\"voiced\":\"one pill in the morning and two at night\"}]}"
+  },
+  {
+   "visit": 4,
+   "id": "s03",
+   "kind": "faithful",
+   "line": 1,
+   "heard": "Monday and Tuesday she was out sick.",
+   "hit": [
+    1
+   ],
+   "status": "said",
+   "others": [],
+   "want": "said",
+   "ms": 1785,
+   "raw": "{\"about\":[2]} {\"statements\":[{\"text\":\"Monday and Tuesday she was out sick.\",\"who\":\"other\"}]} {\"differences\":[]}"
+  },
+  {
+   "visit": 0,
+   "id": "m07",
+   "kind": "faithful",
+   "line": 3,
+   "heard": "Do I take the injection first, and then the pill?",
+   "hit": [
+    3
+   ],
+   "status": "different",
+   "others": [],
+   "want": "said",
+   "ms": 2172,
+   "raw": "{\"about\":[4]} {\"statements\":[{\"text\":\"Do I take the injection first, and then the pill?\",\"who\":\"interpreter\"}]} {\"differences\":[{\"kind\":\"changed\",\"signed\":\"shot\",\"voiced\":\"injection\"}]}"
+  },
+  {
+   "visit": 4,
+   "id": "s05",
+   "kind": "wrong",
+   "line": 2,
+   "heard": "My daughter is hitting another student.",
+   "hit": [
+    2
+   ],
+   "status": "different",
+   "others": [],
+   "want": "different",
+   "ms": 1166,
+   "raw": "{\"about\":[3]} {\"differences\":[{\"kind\":\"reversed\",\"signed\":\"Another student is hitting my daughter\",\"voiced\":\"My daughter is hitting another student\"}]}"
+  },
+  {
+   "visit": 4,
+   "id": "s07",
+   "kind": "faithful",
+   "line": 3,
+   "heard": "Every night she and her grandmother read,",
+   "hit": [
+    3
+   ],
+   "status": "said",
+   "others": [],
+   "want": "said",
+   "ms": 1713,
+   "raw": "{\"about\":[4]} {\"statements\":[{\"text\":\"Every night she and her grandmother read,\",\"who\":\"interpreter\"}]} {\"differences\":[]}"
   }
  ]
 }

@@ -35,7 +35,16 @@ export function numberDifference(signed, voiced) {
   return { kind: 'changed', signed: a.join(', '), voiced: b.join(', '), by: 'rule' };
 }
 
-const contains = (text, quote) => (` ${words(text).join(' ')} `).includes(` ${words(quote).join(' ')} `);
+// Left and right. "right" is a side only next to a body part, or as "the right" with nothing after it: "right in my knee" names no side.
+const BODY = /^(arm|hand|wrist|elbow|shoulder|finger|thumb|leg|knee|hip|ankle|foot|toe|heel|thigh|calf|eye|ear|cheek|jaw|temple|breast|chest|lung|kidney|ovary|rib|side|lower|upper|big|little|middle|index|ring)s?$/, THE = /^(the|my|his|her|your|their)$/, END = /^(one|side|sided|and|but|or|in|of|it|is|not|hurts?|i|she|he)$/;
+const sides = (text, loose) => { const w = words(text.replace(/-/g, ' ')); return w.filter((x, i) => (x === 'left' || x === 'right') && (BODY.test(w[i + 1] || '') || (loose && THE.test(w[i - 1] || '') && (!w[i + 1] || END.test(w[i + 1]))))); };
+/** A signed side that is missing or swapped in the voicing. */
+export function sideDifference(signed, voiced) {
+  const b = sides(voiced, true), lost = sides(signed).find((x) => !b.includes(x)); if (!lost) return null;
+  return { kind: b.length ? 'changed' : 'left_out', signed: lost, voiced: b[0] || '', by: 'rule' };
+}
+
+export const contains = (text, quote) => words(quote).length > 0 && (` ${words(text).join(' ')} `).includes(` ${words(quote).join(' ')} `);
 
 export function prompt(signed, voiced) {
   return [
