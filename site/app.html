@@ -11,7 +11,7 @@
 <main id="lines" class="view">
 <div class="wrap two"><div class="head"><h1 tabindex="-1">What must they get right?</h1><p class="lead">Three to six lines. Sign or type each one, then check every word.</p></div>
 <section class="list"><ol class="mine" id="mine"></ol>
-<div class="none" id="none"><p>No lines yet. Start with the one that would hurt most if it came out wrong.</p><button class="btn line" id="dana">Use Dana’s four lines</button></div>
+<div class="none" id="none"><p>No lines yet. Start with the one that would hurt most if it came out wrong.</p><div class="begin cc" id="begin" role="group" aria-label="Ways to begin a line"><button><span>I am allergic to…</span></button><button><span>I do not want…</span></button><button><span>I stopped taking…</span></button></div><p class="hint">Press one and finish it. Or look around first with four sample lines.</p><button class="btn line" id="dana">Use Dana’s four lines</button></div>
 <div class="foot" id="foot" hidden><button class="btn" data-go="room">Take them to the room</button><p id="count"></p></div>
 <div class="who" id="whoBox" hidden><p id="whoLabel">When it has to speak up, your phone uses</p><div role="group" aria-labelledby="whoLabel"><button data-who="female">a woman’s voice</button><button data-who="male">a man’s voice</button></div></div></section>
 <section class="booth" id="booth" aria-label="Add a line"><div class="seg" role="group" aria-label="How to add a line"><button id="bySign" aria-pressed="true">Sign it</button><button id="byType" aria-pressed="false">Type it</button></div>
@@ -23,7 +23,7 @@
 
 <main id="room" class="view dark" hidden><div class="wrap">
 <div class="top"><div><h1 tabindex="-1" id="roomTitle">Put the phone on the table.</h1><p class="lead" id="roomLead">It listens to your interpreter and checks your lines. No recording is kept.</p></div>
-<div class="start" id="start"><label class="ok"><input type="checkbox" id="agree"><span>Everyone here knows this phone is listening</span></label><button class="btn sun" id="listen">Start listening</button><button class="btn ghost" id="resume" hidden>Go on with the last visit</button><p class="hint" id="startNote" hidden>A new visit clears the last one. Copy it from “After” if you need it.</p><button class="btn ghost" id="practice">Practice with a sample interpreter</button></div>
+<div class="start" id="start"><label class="ok"><input type="checkbox" id="agree"><span>Everyone here has agreed to it</span></label><button class="show" id="showCard">Not asked yet? Show them this card</button><button class="btn sun" id="listen">Start listening</button><button class="btn ghost" id="resume" hidden>Go on with the last visit</button><p class="hint" id="startNote" hidden>A new visit clears the last one. Copy it from “After” if you need it.</p><button class="btn ghost" id="practice">Practice with a sample interpreter</button></div>
 <div class="start" id="stopBox" hidden><div class="level" id="level" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><button class="btn sun" id="again" hidden>Listen again</button><button class="btn sun" id="stopBtn">Stop listening</button></div></div>
 <p class="oops" id="roomOops" role="alert" hidden></p>
 <div class="visit"><div class="lines" id="status"></div><div class="ear"><h2>Heard in the room</h2><ol id="heard"></ol><p id="earNote">Small talk shows up here and is not checked.</p></div></div></div></main>
@@ -32,5 +32,6 @@
 <div class="foot"><button class="btn" id="toRoom" data-go="room">Go to the room</button><button class="btn" id="copy">Copy this</button><button class="btn line" id="print">Print it</button><button class="btn line" id="erase">Erase everything</button><p id="afterNote" role="status"></p></div></div></main>
 
 <dialog id="cry" aria-labelledby="crySay"><small id="cryNote" role="status"></small><p id="crySay"></p><div class="pair"><button class="btn" id="cryAgain">Say it again</button><button class="btn line" id="cryClose">Back to listening</button></div></dialog>
+<dialog id="card" aria-labelledby="cardAsk"><div><h2 id="cardAsk">Is it OK if my phone listens?</h2><p>It checks how my interpreter says a few lines I prepared. The sound goes to a server to be turned into words. No recording is kept.</p></div><button class="btn" id="cardClose">Back</button></dialog>
 <dialog id="back" aria-label="Your line, signed back"><video id="backVideo" playsinline muted loop></video><div class="cc"><small>Signed back to you</small><span id="backText"></span></div><p id="backNote" role="status"></p><button class="btn" id="backClose">Close</button></dialog>
 <script type="module" src="/app.js"></script></body></html>
