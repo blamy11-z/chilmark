@@ -53,3 +53,9 @@ test('words called "taken back" that nothing replaced still undo the line before
   const g = 'I want it, sorry, I do not want the surgery.', [seen, ok] = brain({ cuts: [B('I want it,'), I('sorry, I do not want the surgery.')], about: { [g]: [2] } }); assert.deepEqual(states(await listen(L, g, ok)), [[1, 'same']]); assert.ok(!seen.some((s) => s[0] === 'undo'));
   const only = 'I want the surgery, sorry.', [, all] = brain({ cuts: [B(only)], about: { [only]: [2] }, diff: { [only]: [{ kind: 'reversed', signed: 'do not want', voiced: 'want' }] } }); assert.deepEqual(states(await listen(L, only, all)), [[1, 'different']]);
 });
+test('a second fact in the same breath is not held against the line, unless it undoes it', async () => {
+  const go = async (h, added, undone = '{"undone":[]}') => { const [seen, ask] = brain({ cuts: [I(h)], about: { [h]: [2] }, diff: { [h]: [{ kind: 'added', signed: '', voiced: added }] }, undone }); const r = await listen(L, h, ask); return [states(r)[0][1], seen.filter((s) => s[0] === 'undo').length]; };
+  assert.deepEqual(await go("I don't want the surgery, it's against my faith.", "it's against my faith"), ['same', 1]); assert.deepEqual(await go("I don't want the surgery, and my wife agrees.", 'and my wife agrees'), ['same', 1]);
+  assert.deepEqual(await go("I don't want the surgery, it was a joke.", 'it was a joke', '{"undone":["a joke"]}'), ['different', 1]); assert.deepEqual(await go("I don't want the surgery, it was a joke.", 'it was a joke', 'hm'), ['unknown', 1]);
+  assert.deepEqual(await go("I don't want the surgery and the pills.", 'and the pills'), ['different', 0]); assert.deepEqual(await go("I don't want the surgery it was dark.", 'it was dark'), ['different', 0]); assert.deepEqual(await go("I don't want the surgery, today.", 'today'), ['different', 0]);
+});

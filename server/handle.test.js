@@ -8,7 +8,7 @@ function world({ ai = async () => ({ response: '{"about":[]}' }), net = async ()
     io: { now: () => now, fetch: async (u, i) => { calls.push([u, i]); return net(u, i); }, sleep: async () => {}, later: (p) => later.push(p) } };
 }
 const post = (path, body, h = {}) => new Request(`${HOST}/api/${path}`, { method: 'POST', headers: { Origin: HOST, ...(body instanceof FormData ? {} : { 'Content-Type': 'application/json' }), ...h }, body: body instanceof FormData ? body : JSON.stringify(body) });
-const form = (o) => { const f = new FormData(); f.set('lines', JSON.stringify(o.lines ?? LINES)); if (o.text !== undefined) f.set('text', o.text); if (o.audio) f.set('audio', new Blob([new Uint8Array(o.audio)], { type: 'audio/wav' }), 'a.wav'); return f; };
+const form = (o) => { const f = new FormData(); f.set('lines', JSON.stringify(o.lines ?? LINES)); if (o.text !== undefined) f.set('text', o.text); if (o.after) f.set('after', JSON.stringify(o.after)); if (o.asked) f.set('asked', o.asked); if (o.audio) f.set('audio', new Blob([new Uint8Array(o.audio)], { type: 'audio/wav' }), 'a.wav'); return f; };
 const brain = (about, differences, heard) => async (model, p) => model.includes('whisper') ? { text: heard } : /numbered list/.test(p.messages[0].content) ? { response: JSON.stringify({ about }) } : { response: JSON.stringify({ differences }) };
 
 test('a wrong sentence comes back with its line and the words that differ', async () => {
@@ -18,7 +18,7 @@ test('a wrong sentence comes back with its line and the words that differ', asyn
 });
 test('silence that Whisper filled with "Thank you." is dropped before any check', async () => {
   let asked = 0; const w = world({ ai: async (m) => { if (!m.includes('whisper')) asked++; return { text: 'Thank you.' }; } });
-  assert.deepEqual(await (await handle(post('hear', form({ audio: 900 })), w.env, w.io)).json(), { heard: '', unread: false, other: false, hits: [] }); assert.equal(asked, 0);
+  assert.deepEqual(await (await handle(post('hear', form({ audio: 900 })), w.env, w.io)).json(), { heard: '', unread: false, other: false, loose: '', hits: [] }); assert.equal(asked, 0);
 });
 test('a comparison with invented quotes comes back as "unread", and a question from the doctor as "other"', async () => {
   const bad = world({ ai: brain([1], [{ kind: 'changed', signed: 'aspirin', voiced: 'ibuprofen' }]) }), r = await (await handle(post('hear', form({ text: 'I have a penicillin allergy.' })), bad.env, bad.io)).json(); assert.deepEqual([r.hits.length, r.unread], [0, true]);
@@ -54,3 +54,9 @@ test('one dropped request to the model is tried again, two give an honest answer
 test('forty requests at the same moment cannot pass a limit of a visitor', async () => { const w = world({ net: async () => new Response('mp3') }), all = await Promise.all(Array.from({ length: 40 }, () => handle(post('speak', { text: 'hi' }), w.env, w.io))); assert.equal(all.filter((r) => r.status === 200).length, VISITOR.speak); assert.equal(w.calls.length, VISITOR.speak); });
 test('one camera pass opens one call, also when it is sent many times at once', async () => { const w = world({ net: async () => new Response('v=0 a', { status: 201, headers: { Location: '/v1/realtime/calls/c1' } }) }), pass = await seal(w.env, 's', w.io.now() + 50000), all = await Promise.all(Array.from({ length: 6 }, () => handle(post('call', { sdp: 'v=0', pass }), w.env, w.io))); assert.equal(all.filter((r) => r.status === 200).length, 1); assert.equal(w.calls.filter(([, i]) => i.method === 'POST').length, 1); });
 test('changing the address inside one IPv6 network does not make a new visitor', () => { assert.equal(network('2001:db8:1:2:aaaa::1'), network('2001:0db8:0001:0002:ffff:1:2:3')); assert.notEqual(network('2001:db8:1:2::1'), network('2001:db8:1:3::1')); assert.equal(network('2001:db8::1'), '2001:db8:0:0::/64'); assert.equal(network('::ffff:203.0.113.9'), '203.0.113.9'); assert.equal(network('203.0.113.9'), '203.0.113.9'); });
+test('words after a pause are checked against the lines that were just ticked', async () => {
+  const ask = async (f, response) => { const w = world({ ai: async () => ({ response }) }), r = await handle(post('hear', form(f)), w.env, w.io); return [r.status, await r.json()]; }, f = { text: "No, that's wrong.", after: ['I have a penicillin allergy.', "I don't want the operation."] };
+  const [, r] = await ask(f, `{"undone":["that's wrong"]}`); assert.deepEqual(r.hits.map((h) => [h.line, h.verdict]), [[0, 'different'], [1, 'different']]); assert.equal(r.hits[0].said, "I have a penicillin allergy. No, that's wrong.");
+  assert.deepEqual((await ask(f, 'hm'))[1].hits.map((h) => h.verdict), ['unknown', 'unknown']); for (const after of [['one'], 'x', [' ', 'b'], ['a'.repeat(401), 'b']]) assert.equal((await ask({ ...f, after }, '{"undone":[]}'))[0], 400);
+});
+test('when the free day of the models is over, nobody is told to ask once more', async () => { let n = 0; const w = world({ ai: async () => { n++; throw new Error('4006: you have used up your daily free allocation of 10,000 neurons'); } }), r = await handle(post('hear', form({ text: 'I fell.' })), w.env, w.io), b = await r.json(); assert.deepEqual([r.status, b.error.code, n], [429, 'limit_day', 1]); assert.match(b.error.message, /tomorrow/); });

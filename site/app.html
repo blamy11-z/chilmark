@@ -12,7 +12,8 @@
 <div class="wrap two"><div class="head"><h1 tabindex="-1">What must they get right?</h1><p class="lead">Three to six lines. Sign or type each one, then check every word.</p></div>
 <section class="list"><ol class="mine" id="mine"></ol>
 <div class="none" id="none"><p>No lines yet. Start with the one that would hurt most if it came out wrong.</p><button class="btn line" id="dana">Use Dana’s four lines</button></div>
-<div class="foot" id="foot" hidden><button class="btn" data-go="room">Take them to the room</button><p id="count"></p></div></section>
+<div class="foot" id="foot" hidden><button class="btn" data-go="room">Take them to the room</button><p id="count"></p></div>
+<div class="who" id="whoBox" hidden><p id="whoLabel">When it has to speak up, your phone uses</p><div role="group" aria-labelledby="whoLabel"><button data-who="female">a woman’s voice</button><button data-who="male">a man’s voice</button></div></div></section>
 <section class="booth" id="booth" aria-label="Add a line"><div class="seg" role="group" aria-label="How to add a line"><button id="bySign" aria-pressed="true">Sign it</button><button id="byType" aria-pressed="false">Type it</button></div>
 <div class="cam" id="cam"><video id="me" muted playsinline aria-label="Your camera"></video><div class="ph" id="ph"><img src="/img/d03.webp" alt=""><p>The picture goes to Sign-Speak to be read. We don’t keep it.</p></div><div class="cc live" id="live" hidden><small>Reading</small><span id="liveText"></span></div><b class="clock" id="clock" hidden></b></div>
 <div class="act" id="signAct"><button class="btn" id="rec">Open the camera</button><p id="recNote">Both hands in the picture. One sentence at a time.</p></div>
@@ -22,7 +23,7 @@
 
 <main id="room" class="view dark" hidden><div class="wrap">
 <div class="top"><div><h1 tabindex="-1" id="roomTitle">Put the phone on the table.</h1><p class="lead" id="roomLead">It listens to your interpreter and checks your lines. No recording is kept.</p></div>
-<div class="start" id="start"><label class="ok"><input type="checkbox" id="agree"><span>Everyone here knows this phone is listening</span></label><button class="btn sun" id="listen">Start listening</button><button class="btn ghost" id="practice">Practice with a sample interpreter</button></div>
+<div class="start" id="start"><label class="ok"><input type="checkbox" id="agree"><span>Everyone here knows this phone is listening</span></label><button class="btn sun" id="listen">Start listening</button><button class="btn ghost" id="resume" hidden>Go on with the last visit</button><p class="hint" id="startNote" hidden>A new visit clears the last one. Copy it from “After” if you need it.</p><button class="btn ghost" id="practice">Practice with a sample interpreter</button></div>
 <div class="start" id="stopBox" hidden><div class="level" id="level" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><button class="btn sun" id="again" hidden>Listen again</button><button class="btn sun" id="stopBtn">Stop listening</button></div></div>
 <p class="oops" id="roomOops" role="alert" hidden></p>
 <div class="visit"><div class="lines" id="status"></div><div class="ear"><h2>Heard in the room</h2><ol id="heard"></ol><p id="earNote">Small talk shows up here and is not checked.</p></div></div></div></main>

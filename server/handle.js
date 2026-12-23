@@ -1,6 +1,6 @@
 // The whole server. env: AI (Workers AI), COUNT (daily counters, counter/worker.js), SIGN_SPEAK_API_KEY, SALT. Nothing a visitor says is stored or logged.
 import { words } from '../core/compare.js';
-import { listen } from '../core/listen.js';
+import { after, listen } from '../core/listen.js';
 import { narrow } from '../core/narrow.js';
 import { MAX, once, take, visitor } from './limits.js';
 
@@ -14,10 +14,11 @@ const text = (v, max, what) => { if (typeof v !== 'string' || !v.trim()) throw n
 const lineList = (v) => { if (!Array.isArray(v) || !v.length || v.length > MAX.lines) throw new Stop(400, 'lines', `Send 1 to ${MAX.lines} lines.`); return v.map((l) => text(l, MAX.line, 'line')); };
 const time = (p, ms, message) => { let t; return Promise.race([p, new Promise((_, no) => { t = setTimeout(() => no(new Stop(504, 'slow', message)), ms); })]).finally(() => clearTimeout(t)); };
 
-/** Workers AI now and then drops a request. One more try, then an honest answer. */
+/** Workers AI now and then drops a request. One more try, then an honest answer. When the free day of the models is over (4006), trying again helps nobody. */
 async function ai(env, model, input, message) {
   const go = () => time(env.AI.run(model, input), 12000, message);
-  return go().catch((e) => { if (e instanceof Stop) throw e; return go(); }).catch((e) => { if (e instanceof Stop) throw e; console.error('chilmark ai', e?.name); throw new Stop(503, 'ai', message); });
+  const over = (e) => { if (e instanceof Stop) throw e; if (/\b4006\b|daily free allocation/.test(e?.message)) throw new Stop(429, 'limit_day', FULL.day[0]); };
+  return go().catch((e) => { over(e); return go(); }).catch((e) => { over(e); console.error('chilmark ai', e?.name); throw new Stop(503, 'ai', message); });
 }
 async function llm(env, messages) {
   const r = await ai(env, LLM, { messages, temperature: 0, max_tokens: 500 }, 'That sentence was not checked. Ask for the line once more.');
@@ -26,7 +27,13 @@ async function llm(env, messages) {
 /** Which confirmed lines the words are about, and whether each one was said right. See core/listen.js. */
 export async function check(env, lines, heard) {
   const r = await listen(lines, heard, (messages) => llm(env, messages)), hits = r.hits.filter((h) => h.verdict !== 'unknown');
-  return { heard: words(heard).length ? heard : '', unread: r.unread || hits.length < r.hits.length, other: r.other, hits: hits.map((h) => ({ ...h, differences: h.differences.map((d) => ({ ...d, voiced: narrow(d.signed, d.voiced) })) })) };
+  return { heard: words(heard).length ? heard : '', unread: r.unread || hits.length < r.hits.length, other: r.other, loose: r.loose, hits: hits.map((h) => ({ ...h, differences: h.differences.map((d) => ({ ...d, voiced: narrow(d.signed, d.voiced) })) })) };
+}
+/** Words after a pause, against lines that were just ticked: { lines, after: what was said for each of them, text, asked }. "unknown" goes back too, so the page can take the tick away. */
+async function later(f, env, lines) {
+  let said; try { said = JSON.parse(f.get('after')); } catch { /* said stays empty */ } if (!Array.isArray(said) || said.length !== lines.length) throw new Stop(400, 'after', 'Send what was said for each line.');
+  const before = said.map((t) => text(t, MAX.heard, 'sentence')), more = text(f.get('text'), MAX.heard, 'sentence'), asked = f.get('asked') ? text(f.get('asked'), MAX.heard, 'question') : '';
+  return { heard: more, unread: false, other: false, loose: '', hits: await Promise.all(before.map(async (t, line) => ({ line, ...(await after(t, more, asked, (messages) => llm(env, messages))) }))) };
 }
 // Whisper fills silence with polite phrases. A lone one of these is not something an interpreter said.
 const GHOST = /^(thank you( very much| for watching)?|thanks( for watching)?|you|bye( bye)?|okay|please subscribe|\.+)[.!]?$/i;
@@ -34,12 +41,13 @@ const b64 = (buf) => { let s = ''; const b = new Uint8Array(buf); for (let i = 0
 async function hearRoom(req, env) {
   const f = await req.formData().catch(() => { throw new Stop(400, 'form', 'Send the sound and the lines as a form.'); }), audio = f.get('audio');
   const lines = lineList((() => { try { return JSON.parse(f.get('lines')); } catch { return null; } })());
+  if (f.has('after')) return later(f, env, lines);
   if (typeof f.get('text') === 'string') return check(env, lines, text(f.get('text'), MAX.heard, 'sentence'));
   if (!audio || typeof audio === 'string' || !audio.size) throw new Stop(400, 'audio', 'No sound came through.');
   if (audio.size > MAX.audio) throw new Stop(413, 'audio_long', 'That piece of sound is too long.');
   const r = await ai(env, EAR, { audio: b64(await audio.arrayBuffer()), language: 'en' }, 'That sentence was not heard. Ask for the line once more.');
   const heard = (r.text || '').replace(/\s+/g, ' ').trim().slice(0, MAX.heard);
-  return GHOST.test(heard) ? { heard: '', unread: false, other: false, hits: [] } : check(env, lines, heard);
+  return GHOST.test(heard) ? { heard: '', unread: false, other: false, loose: '', hits: [] } : check(env, lines, heard);
 }
 
 async function signSpeak(env, path, init = {}, fetcher = fetch) {

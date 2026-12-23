@@ -48,15 +48,26 @@ Hearing the room is Whisper, and the check is Llama 3.3, both on Cloudflare Work
 
 What comes from the microphone is not one neat sentence. So a few short questions are asked, about two seconds in total:
 
-1. **Cut.** The words are cut into statements, and each gets a speaker. A question to the signer is skipped. The cut is used only if it gives back exactly the words that were heard. This question never sees your lines, because when it did, it bent the text towards them.
-2. **Route.** Which of your lines is it about, if any?
+1. **Route.** Which of your lines is this about, if any? Most talk in a room is about none, and stops here.
+2. **Cut.** The words are cut into statements, and each gets a speaker. A question to the signer is skipped. The cut is used only if it gives back exactly the words that were heard. This question never sees your lines, because when it did, it bent the text towards them.
 3. **Compare.** What did it change? The model may point at a difference only by quoting both sides.
+4. **Undo.** Do the words around a line take it back? "I don't want the surgery. No, that's wrong." must not get a tick, also when the second half comes after a pause.
 
-Then plain code decides (`core/listen.js`, `core/compare.js`). Numbers are compared without a model. If a quote is not in the text, or an answer can't be read, the line gets no tick. One bit of sound can ask at most 14 questions.
+Then plain code decides (`core/listen.js`, `core/compare.js`). Numbers and left or right are compared without a model. If a quote is not in the text, or an answer can't be read, the line gets no tick. One bit of sound can ask at most 14 questions.
 
 ## Privacy
 
-Your lines are saved only in your browser. While the phone listens, each bit of sound is sent to the server together with your lines, turned into words by Whisper and compared. Neither is stored or logged. To stop abuse the server counts uses per day under a hash that changes daily.
+Your lines are saved only in your browser. What leaves it, and when:
+
+- **At home:** the camera picture goes to Sign-Speak while it reads you, and so does a line you want signed back.
+- **In the room:** each bit of sound goes to the server together with your lines. Whisper and Llama run on Cloudflare Workers AI.
+- **When you press "Say it out loud":** that line goes to Sign-Speak for its voice, a woman's or a man's. The opening words, "Please stop. That's not what I signed.", are already on the phone, so it speaks up at once and the line follows. Dana's four sample lines and the interpreter in the practice visit are recordings made with Gemini.
+
+Our server stores and logs none of it. To stop abuse it counts uses per day under a hash that changes daily. "Erase everything" clears the lines and the visit in every open tab.
+
+## The trial is small
+
+It runs on free quotas: 60 bits of speech a day for one visitor, 150 for everybody together. When they run out, the microphone goes off, the page says so, and the practice visit still plays with recorded answers. A real service needs a paid quota.
 
 ## Run it
 
@@ -70,6 +81,6 @@ npx wrangler pages dev                       # the site, in another
 
 ## What it can't do
 
-ASL and English only. It checks the lines you prepared and nothing else. It goes by the words and doesn't know voices, so it can't tell who said your line. A correction in the middle of a sentence can leave a line red until it is said again. It can mishear: it once heard "heart" as "Hark", which is why you see the words and not only a red mark. It listens, so everyone in the room has to agree first.
+ASL and English only. It checks the lines you prepared and nothing else. It goes by the words and doesn't know voices, so it can't tell who said your line. A doctor's remark about the same thing can turn a line red. A correction in the middle of a sentence can leave a line red until it is said again. It can mishear: it once heard "heart" as "Hark", which is why you see the words and not only a red mark. It listens, so everyone in the room has to agree first.
 
 Code is under the [MIT license](LICENSE). The people on the page are Sign-Speak avatars.

@@ -86,6 +86,10 @@ export function stands(raw, rest) {
   const t = typeof raw === 'string' ? raw : JSON.stringify(raw ?? ''), a = t.indexOf('{"undone"') >= 0 ? t.indexOf('{"undone"') : t.indexOf('{'), b = t.lastIndexOf('}'); if (a < 0 || b < a) return null;
   try { const u = JSON.parse(t.slice(a, b + 1)).undone; if (!Array.isArray(u)) return null; if (!u.length) return true; const real = u.filter((q) => typeof q === 'string' && words(q).length && rest.some((x) => contains(x, q))); return real.length ? real : null; } catch { return null; }
 }
+// "I didn't see the gun, it was dark outside." The second clause is a fact of its own: it has its own subject and stands between commas or periods.
+// The line is only a part of what the person says, so such a clause is not held against it, unless it undoes the line. "Penicillin and aspirin" stays a difference.
+const OWN = /^(and |but )?(i|it|he|she|they|we|that|this|there|you|(my|his|her|our|their|the) [a-z]+)(['’](s|m|re|ve|d|ll))?\b/i, clauses = (t) => t.split(/(?<=[.?!;])\s+|,\s+(?:and\s+|but\s+)?/);
+const ownFact = (d, text) => d.kind === 'added' && d.by === 'model' && !words(d.signed).length && words(d.voiced).length >= 3 && OWN.test(d.voiced.trim()) && clauses(text).some((c) => { const a = words(c).join(' '), b = words(d.voiced).join(' ').replace(/^(and|but) /, ''); return a === b; });
 const undoing = (list) => list.map((voiced) => ({ kind: 'softened', signed: '', voiced, by: 'rest' }));
 /** Words that came in the next piece of sound, after a pause, against a line that already has its tick. asked: what somebody else said in between. */
 export async function after(said, text, asked, model) {
@@ -116,7 +120,9 @@ export async function listen(lines, heard, model) {
     const undo = rest.length ? ask(undoPrompt(said, own.filter((s) => s.other || rest.includes(s) || named.includes(s)).map((s) => ({ who: s.other ? 'other' : 'interpreter', text: s.text })))) : null; undo?.catch(() => {});
     let r = await check(i, said);
     if (said !== whole && r.verdict === 'different' && r.differences.every((d) => d.kind === 'left_out')) { const again = await check(i, whole); if (again.verdict === 'same') { r = again; said = whole; } }   // the rest of the line was in the next statement
-    if (r.verdict === 'same' && undo) { const s = stands(await undo, rest.map((x) => x.text)); if (s !== true) { r = { verdict: s ? 'different' : 'unknown', differences: s ? undoing(s) : [] }; said = own.filter((x) => named.includes(x) || rest.includes(x)).map((x) => x.text).join(' '); } }
+    let more = rest.map((x) => x.text), asking = undo; const extra = r.verdict === 'different' && r.differences.every((d) => ownFact(d, said)) ? r.differences.map((d) => d.voiced) : [];
+    if (extra.length) { const line = clauses(said).filter((c) => !extra.some((x) => contains(c, x.replace(/^(and|but) /i, '')))).join(' '); more = [...more, ...extra]; asking = words(line).length ? ask(undoPrompt(line, own.filter((s) => s.other || rest.includes(s) || named.includes(s)).map((s) => ({ who: s.other ? 'other' : 'interpreter', text: s.text })))) : null; if (asking) r = { ...r, verdict: 'same', differences: [] }; }
+    if (r.verdict === 'same' && asking) { const s = stands(await asking, more); if (s !== true) { r = { verdict: s ? 'different' : 'unknown', differences: s ? undoing(s) : [] }; said = own.filter((x) => named.includes(x) || rest.includes(x)).map((x) => x.text).join(' '); } }
     return { line: i, said, verdict: r.verdict, differences: r.differences };
   }));
   const lead = []; for (const s of talk) { if (!free(s)) break; lead.push(s.text); }
