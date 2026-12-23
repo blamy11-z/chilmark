@@ -92,23 +92,29 @@ function drawRoom() {
 }
 const stopText = (line) => `Please stop. That is not what I signed. ${line}`;
 function take(r, v) {
-  if (v !== visit || !r.heard) return; const at = clock(); v.heard.push({ at, text: r.heard, note: r.other ? 'said to you, not for you' : r.hits.length ? '' : r.unread ? 'could not be checked, ask for it again' : 'about something else' });
-  for (const h of r.hits) { const ok = h.verdict === 'same'; v.marks[h.line] = { ...blank(), status: ok ? 'said' : 'different', heard: h.said || r.heard, at, differences: h.differences }; if (!ok) { navigator.vibrate?.([220, 90, 220]); if (!v.sample) fetchVoice(stopText(v.list[h.line])).catch(() => {}); } }
+  if (v !== visit || !r.heard) return; const at = clock(); v.heard.push({ at, text: r.heard, note: r.other ? 'said to you, not for you' : r.unread ? (r.hits.length ? 'part of this could not be checked' : 'could not be checked, ask for it again') : r.hits.length ? '' : 'about something else' }); if (r.unread) v.missed++;
+  for (const h of r.hits) { const ok = h.verdict === 'same'; v.marks[h.line] = { ...blank(), status: ok ? 'said' : 'different', heard: h.said || r.heard, at, differences: h.differences }; if (!ok) navigator.vibrate?.([220, 90, 220]); }
   if (r.hits.length) tell(r.hits.map((h) => `${NAME[h.verdict === 'same' ? 'said' : 'different'][1]}: ${v.list[h.line]}${h.verdict === 'same' ? '' : ` They said: ${h.said || r.heard}`}`).join(' ')); remember(); draw();
 }
 const SMALL = $('earNote').textContent;
 const send = (blob, list) => { const f = new FormData(); f.set('lines', JSON.stringify(list)); f.set('audio', blob, 'room.wav'); return api('hear', f); };
-const awake = async () => { lock = await navigator.wakeLock?.request('screen').catch(() => null); }, stopEar = (drop) => { ear?.close(drop); ear = null; lock?.release?.().catch(() => {}); lock = null; };
+/** Changes with every start and stop. A microphone that opens late, after a stop, finds another number and is closed again. */
+let turn = 0;
+const awake = async () => { lock = await navigator.wakeLock?.request('screen').catch(() => null); }, stopEar = (drop) => { turn++; ear?.close(drop); ear = null; lock?.release?.().catch(() => {}); lock = null; };
 /** Pieces are sent at once and taken in the order they were said. What is still on its way when the visit ends is waited for. */
-const piece = (v) => (sound) => { const job = send(sound, v.list); v.pending++; job.catch(() => {}); queue = queue.then(async () => { try { const r = await job; v.pending--; if (v === visit) oops('roomOops'); take(r, v); } catch (e) { v.pending--; v.missed++; if (v === visit) oops('roomOops', e); } if (v === visit) { remember(); draw(); } }); };
+const piece = (v) => (sound) => { if (v !== visit || !v.on) return; const job = send(sound, v.list); v.pending++; job.catch(() => {}); queue = queue.then(async () => { try { const r = await job; v.pending--; if (v === visit) oops('roomOops'); take(r, v); } catch (e) { v.pending--; v.missed++; if (v === visit) oops('roomOops', e); } if (v === visit) { remember(); draw(); } }); };
 const level = (x, on) => { const l = $('level'); l.classList.toggle('on', on); [...l.children].forEach((b, i) => { b.style.transform = `scaleY(${Math.max(.16, Math.min(1, x * [.6, .9, 1.1, .85, .55][i] * 1.2))})`; }); };
-const hearInto = async (get) => { let v = null; const early = []; ear = await openEar((x) => (v ? piece(v)(x) : early.push(x)), level, (kind) => { if (!v || v !== visit) return; v.trouble = kind === 'back' ? '' : kind; if (kind === 'lost') stopEar(); draw(); }); v = get(); early.forEach(piece(v)); await awake(); };
+const hearInto = async (get) => {
+  stopEar(true); const mine = turn, early = []; let v = null;
+  const got = await openEar((x) => (v ? piece(v)(x) : early.push(x)), level, (kind) => { if (!v || v !== visit || mine !== turn) return; v.trouble = kind === 'back' ? '' : kind; if (kind === 'lost') stopEar(); draw(); });
+  if (mine !== turn) return got.close(true); ear = got; v = get(); v.trouble = ''; early.forEach(piece(v)); await awake(); if (mine !== turn) { lock?.release?.().catch(() => {}); lock = null; }
+};
 $('listen').onclick = async () => {
   oops('roomOops'); if (!$('agree').checked) { oops('roomOops', new Error('Ask everyone first, then tick the box.')); return $('agree').focus(); }
   $('listen').disabled = true; $('earNote').textContent = SMALL; try { await hearInto(() => begin(lines, false)); } catch (e) { stopEar(true); oops('roomOops', e); }
   $('listen').disabled = false; draw(); if (ear) $('stopBtn').focus();
 };
-$('again').onclick = async () => { const v = visit; $('again').disabled = true; oops('roomOops'); try { await hearInto(() => v); v.trouble = ''; } catch (e) { stopEar(true); oops('roomOops', e); } $('again').disabled = false; draw(); if (ear) $('stopBtn').focus(); };
+$('again').onclick = async () => { const v = visit; $('again').disabled = true; oops('roomOops'); try { await hearInto(() => v); } catch (e) { stopEar(true); oops('roomOops', e); } $('again').disabled = false; draw(); if (ear) $('stopBtn').focus(); };
 $('stopBtn').onclick = () => { stopEar(); played?.pause(); if (visit) { visit.on = false; visit.trouble = ''; remember(); } $('earNote').textContent = SMALL; oops('roomOops'); go('after'); };
 document.addEventListener('visibilitychange', () => { if (!document.hidden && ear) awake(); }); addEventListener('beforeunload', (e) => { if (ear) e.preventDefault(); });
 
@@ -119,12 +125,12 @@ async function playOne([file, text, hits], v) {
   const blob = await (await fetch(`/practice/${file}.mp3`)).blob(), a = played = new Audio(URL.createObjectURL(blob)), done = new Promise((r) => { a.onended = a.onerror = a.onpause = r; setTimeout(r, 6000); }); a.play().catch(() => {}); const back = () => ({ heard: text, hits: hits.map(([line, verdict, voiced]) => ({ line, verdict, differences: voiced ? [{ voiced, by: 'model' }] : [] })) });
   let r; if (resting) r = back(); else try { r = await send(blob, DANA); if (!r.heard) r = back(); } catch (e) { resting = true; $('earNote').textContent = `${e.message} These are the recorded answers from our test.`; r = back(); } await done; URL.revokeObjectURL(a.src); if (v === visit && v.on) take(r, v);
 }
-$('practice').onclick = async () => { oops('roomOops'); resting = false; const v = begin(DANA, true); $('earNote').textContent = 'A sample voice plays the interpreter. Each sentence is really heard and checked.'; draw(); $('stopBtn').focus(); await wait(500); for (const s of SCRIPT) { if (v !== visit || !v.on) return; await playOne(s, v); await wait(500); } };
+$('practice').onclick = async () => { oops('roomOops'); stopEar(true); resting = false; const v = begin(DANA, true); $('earNote').textContent = 'A sample voice plays the interpreter. Each sentence is really heard and checked.'; draw(); $('stopBtn').focus(); await wait(500); for (const s of SCRIPT) { if (v !== visit || !v.on) return; await playOne(s, v); await wait(500); } };
 
 /* ---- the phone speaks ---- */
 let crying = 0, last = null;
 const voice = new Audio(), said = new Map(), READY = { [stopText(DANA[2])]: '/img/stop.mp3' }, HUSH = URL.createObjectURL(wav(new Float32Array(800), 16000));
-/** Asked for as soon as a line goes red, so the voice is there when the button is pressed. */
+/** The line goes out for its voice only when the button is pressed. */
 function fetchVoice(text) { if (!said.has(text)) { const p = (READY[text] ? fetch(READY[text]).then((r) => (r.ok ? r.blob() : Promise.reject())) : api('speak', { text })).then((b) => URL.createObjectURL(b)); said.set(text, p); p.catch(() => said.delete(text)); } return said.get(text); }
 async function cry(text, line) {
   last = [text, line]; const me = ++crying, c = $('crySay'), w = text.split(' ').map((x) => el('i', x)); c.replaceChildren(...w.flatMap((x) => [x, ' '])); $('cryNote').textContent = 'Getting the voice.'; if (!$('cry').open) $('cry').showModal(); ear?.hush(true); window.speechSynthesis?.cancel();
@@ -150,5 +156,7 @@ function drawAfter() {
   $('sum').replaceChildren(...(done ? visit.list : []).map((t, i) => { const m = visit.marks[i], [c, name] = NAME[m.status], d = el('div', undefined, c); d.append(el('b', t), el('span', m.byHand ? `You marked it right at ${m.at}.` : m.heard ? `${m.at}: “${m.heard}”` : 'The phone did not hear this one.'), el('em', m.status === 'waiting' ? 'Not heard' : name)); return d; }));
 }
 $('copy').onclick = async () => { try { await navigator.clipboard.writeText(report()); $('afterNote').textContent = 'Copied.'; } catch { $('afterNote').textContent = 'The browser did not allow copying. Print it instead.'; } }; $('print').onclick = () => print();
-let sure = 0; $('erase').onclick = (e) => { if (Date.now() - sure > 4000) { sure = Date.now(); e.target.textContent = 'Press again to erase'; setTimeout(() => { e.target.textContent = 'Erase everything'; }, 4000); return; } sure = 0; e.target.textContent = 'Erase everything'; stopEar(true); played?.pause(); lines = []; visit = null; editing = -1; asking(false); try { localStorage.removeItem(KEY); sessionStorage.removeItem(NOW); } catch { /* nothing was kept */ } draw(); $('afterNote').textContent = 'Everything is erased from this browser.'; };
+let sure = 0; $('erase').onclick = (e) => { if (Date.now() - sure > 4000) { sure = Date.now(); e.target.textContent = 'Press again to erase'; setTimeout(() => { e.target.textContent = 'Erase everything'; }, 4000); return; } sure = 0; e.target.textContent = 'Erase everything'; stopEar(true); closeCamera(); played?.pause(); lines = []; visit = null; try { localStorage.removeItem(KEY); sessionStorage.removeItem(NOW); } catch { /* nothing was kept */ }
+  $('typed').value = ''; history.replaceState({ erased: true }, '', '#lines'); location.reload(); };   // a fresh page, so no line stays in a window, a voice or a video
 addEventListener('pagehide', () => { stopEar(true); closeCamera(); }); go(location.hash.slice(1) || 'lines', false);
+if (history.state?.erased) { history.replaceState(null, '', '#lines'); $('none').querySelector('p').textContent = 'Everything is erased from this browser. No lines yet.'; tell('Everything is erased from this browser.'); }

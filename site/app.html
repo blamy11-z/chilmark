@@ -16,7 +16,7 @@
 <section class="booth" id="booth" aria-label="Add a line"><div class="seg" role="group" aria-label="How to add a line"><button id="bySign" aria-pressed="true">Sign it</button><button id="byType" aria-pressed="false">Type it</button></div>
 <div class="cam" id="cam"><video id="me" muted playsinline aria-label="Your camera"></video><div class="ph" id="ph"><img src="/img/d03.webp" alt=""><p>The picture goes to Sign-Speak to be read. We don’t keep it.</p></div><div class="cc live" id="live" hidden><small>Reading</small><span id="liveText"></span></div><b class="clock" id="clock" hidden></b></div>
 <div class="act" id="signAct"><button class="btn" id="rec">Open the camera</button><p id="recNote">Both hands in the picture. One sentence at a time.</p></div>
-<form class="act" id="typeAct" hidden><label for="typed">Your line, in English</label><textarea id="typed" rows="3" maxlength="300" placeholder="I am allergic to penicillin."></textarea><button class="btn">Check it</button></form>
+<form class="act" id="typeAct" hidden><label for="typed">Your line, in English</label><textarea id="typed" autocomplete="off" rows="3" maxlength="300" placeholder="I am allergic to penicillin."></textarea><button class="btn">Check it</button></form>
 <div class="ask" id="ask" hidden><h2 id="askTitle">Is every word right?</h2><div class="words" id="words"></div><p id="askNote">Press a word to change it.</p><div class="pair"><button class="btn" id="yes">Yes, that’s my line</button><button class="btn line" id="no">Start again</button></div></div>
 <p class="oops" id="oops" role="alert" hidden></p></section></div></main>
 
