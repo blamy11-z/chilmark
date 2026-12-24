@@ -68,7 +68,7 @@ Your lines are saved only in your browser. What leaves it, and when:
 
 - **From a computer to your phone:** "Open these lines on your phone" draws a QR code in the browser (`site/qr.js`). The lines are inside the code, after the `#` of the address, so our server never gets them. The phone shows them and saves them only when you say so.
 
-Our server stores and logs none of it. To stop abuse it counts uses per day under a hash of the internet address that changes daily, and the counts are deleted after two days. "Erase everything" clears the lines and the visit in every open tab.
+Our server stores and logs none of it. To stop abuse it counts uses per day under a hash of the internet address that changes daily, and the counts are deleted after two days. "Erase my lines and this visit" clears the lines and the visit in every open tab.
 
 ## The trial is small
 

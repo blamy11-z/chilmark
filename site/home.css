@@ -130,3 +130,15 @@ summary small{display:block;font:500 16px/1.4 Figtree;letter-spacing:0;color:var
 /* on a phone the red card above already says the wrong line */
 @media(max-width:600px){.ln.no{display:none}.hold p,.agree .letter{padding:24px 22px}}
 .letter small:empty{display:none}.flow.in p{color:var(--ink);padding:0}.flow.in .fend{margin-top:22px}
+/* all 80 lines of the test, one mark each. Shape as well as color says how it went */
+.lift{background:#fff3d6}.eighty{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4.4vw,72px);--cc:clamp(24px,2.5vw,37px)}#tested .eighty h3{margin:0}.dots{display:grid;gap:30px}.dots p{font-size:16px;margin:4px 0 12px}.dots [data-w]{display:grid;grid-template-columns:repeat(10,1fr);gap:0;margin-left:-6px;max-width:440px}.dots button{border:0;background:none;padding:6px;aspect-ratio:1;min-width:0}.dots button::before{content:"";box-sizing:border-box;display:block;width:100%;height:100%;transition:transform .2s var(--ease)}.dots button:hover::before{transform:scale(1.12)}
+.dots .s2::before{background:var(--red);border-radius:5px}.dots .s1::before{background:var(--green);border-radius:50%}.dots .s0::before{border:3px solid var(--ink);border-radius:50%}.dots .now::before{box-shadow:0 0 0 3px var(--ground),0 0 0 6px var(--ink)}
+.look{display:flex;flex-direction:column;justify-content:space-between}.look .two{min-height:clamp(230px,21vw,300px)}.look .cc+.cc{margin-top:20px}.nx{display:flex;align-items:center;gap:20px;margin-top:26px}.nx .btn{flex:none}.nx p{font-size:16px;max-width:23em}
+@media(max-width:980px){.eighty{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.eighty{--cc:23px;gap:26px}.dots{gap:22px}.dots [data-w]{max-width:none}.look .two{min-height:212px}.nx{flex-direction:column;align-items:stretch;gap:12px;margin-top:14px}.nx p{text-align:center}}
+/* two answers everybody needs, open. The rest is a list */
+.know{display:grid;grid-template-columns:1fr 1fr;gap:26px clamp(28px,4vw,64px);margin:0 0 40px}.know h3{font:800 clamp(24px,2.1vw,30px)/1.08 Bricolage;letter-spacing:-.032em;margin-bottom:12px;text-wrap:balance}.know p{max-width:38em;color:var(--muted)}.know p+p{margin-top:8px}.know b{color:var(--ink)}@media(max-width:980px){.know{grid-template-columns:minmax(0,1fr)}}
+.flow.in .seg.tri{grid-template-columns:repeat(4,1fr);max-width:880px}@media(max-width:600px){.flow.in .seg.tri{grid-template-columns:1fr 1fr}
+/* on a phone the red runs from edge to edge, as it does in the room, and what the phone says stands above its button */
+.phone{width:auto;margin-inline:-20px;border-radius:0;height:min(78svh,560px)}.phone .alarm b,.phone .alarm p{font-size:37px}.phone .alarm b{margin-top:26px}.phone .alarm p{margin-top:24px}
+.stop{gap:0}.stop>div:last-child{display:contents}.stop h2{order:1}.stop .lead{order:2}.stop .shout{order:3;margin:26px 0 16px}.stop .btn{order:4;margin:0}.sec{padding-block:62px}}
+.slim{display:none}@media(max-width:599px){.slim{display:inline}}
