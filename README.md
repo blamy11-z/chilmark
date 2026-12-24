@@ -66,7 +66,7 @@ Your lines are saved only in your browser. What leaves it, and when:
 - **In the room:** nothing is heard before you showed the card "Is it OK if my phone listens?" and pressed "They agreed". Then each bit of sound goes to the server together with your lines. Whisper and Llama run on Cloudflare Workers AI. What is said after a pause goes there once more with the line before it, to see whether it takes the line back.
 - **When you press "Let the phone say it":** that line goes to Sign-Speak for its voice, a woman's or a man's. The opening words you chose, "Please stop. That's not what I signed." or "One moment, please. That's not what I signed.", are already on the phone, so it speaks up at once and the line follows. Dana's four sample lines and the interpreter in the practice visit are recordings made with Gemini.
 
-- **From a computer to your phone:** "Take them to your phone" draws a QR code in the browser (`site/qr.js`). The lines are inside the code, after the `#` of the address, so our server never gets them. The phone shows them and saves them only when you say so.
+- **From a computer to your phone:** "Open these lines on your phone" draws a QR code in the browser (`site/qr.js`). The lines are inside the code, after the `#` of the address, so our server never gets them. The phone shows them and saves them only when you say so.
 
 Our server stores and logs none of it. To stop abuse it counts uses per day under a hash of the internet address that changes daily, and the counts are deleted after two days. "Erase everything" clears the lines and the visit in every open tab.
 
