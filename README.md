@@ -14,9 +14,9 @@ A Deaf person at a hospital or in court can't tell when an interpreter softens "
 
 | | Lines said wrong (40) | Lines said right (40) |
 |---|---|---|
-| Marked as different | 36 | 3 (false alarms, all misheard words) |
+| Marked as different | 36 | 4 (false alarms, 3 of them misheard words) |
 | Left as "not heard yet" | 4 | 1 |
-| Marked as said right | **0** | 36 |
+| Marked as said right | **0** | 35 |
 
 We looked at these 80 while building. So before the last freeze we wrote 24 new bits of room talk: two facts in one breath, a greeting first, a doctor's question, a correction. They ran once, by voice, on code that was already frozen:
 
@@ -64,7 +64,7 @@ Your lines are saved only in your browser. What leaves it, and when:
 
 - **At home:** the camera picture goes to Sign-Speak while it reads you, and so does a line you want signed back.
 - **In the room:** nothing is heard before you showed the card "Is it OK if my phone listens?" and pressed "They agreed". Then each bit of sound goes to the server together with your lines. Whisper and Llama run on Cloudflare Workers AI. What is said after a pause goes there once more with the line before it, to see whether it takes the line back.
-- **When you press "Let the phone say it":** that line goes to Sign-Speak for its voice, a woman's or a man's. The opening words, "Please stop. That's not what I signed.", are already on the phone, so it speaks up at once and the line follows. Dana's four sample lines and the interpreter in the practice visit are recordings made with Gemini.
+- **When you press "Let the phone say it":** that line goes to Sign-Speak for its voice, a woman's or a man's. The opening words you chose, "Please stop. That's not what I signed." or "One moment, please. That's not what I signed.", are already on the phone, so it speaks up at once and the line follows. Dana's four sample lines and the interpreter in the practice visit are recordings made with Gemini.
 
 - **From a computer to your phone:** "Take them to your phone" draws a QR code in the browser (`site/qr.js`). The lines are inside the code, after the `#` of the address, so our server never gets them. The phone shows them and saves them only when you say so.
 
@@ -100,4 +100,4 @@ Without the two secrets the server answers 503 and the practice visit still play
 
 ASL and English only. It checks the lines you prepared and nothing else. It goes by the words and doesn't know voices, so it can't tell who said your line. A doctor's remark about the same thing can turn a line red. A correction in the middle of a sentence can leave a line red until it is said again. It can mishear: it once heard "heart" as "Hark", which is why you see the words and not only a red mark. It listens, so everyone in the room has to agree first.
 
-Code is under the [MIT license](LICENSE). The people on the page are Sign-Speak avatars.
+Code is under the [MIT license](LICENSE). The people on the page and in the "Watch in ASL" films are Sign-Speak avatars. No Deaf signer has checked those films yet.
