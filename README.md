@@ -5,7 +5,7 @@ Your interpreter speaks for you. Chilmark shows you the words, next to what you 
 A Deaf person at a hospital or in court can't tell when an interpreter softens "I do not want the surgery" into "I am not sure about the surgery". Chilmark is a web app for that moment.
 
 1. **At home** you sign the three to six lines that must come out right. Sign-Speak IRIS 5 reads them live from your camera. You fix any wrong word and confirm. You can also watch the line signed back by an avatar.
-2. **In the room** your phone listens. What the interpreter says is matched to your lines. A line is "said right", "doesn't match" or "not said yet".
+2. **In the room** your phone listens. What the interpreter says is matched to your lines. A line is "said right", "doesn't match" or "not said yet". You watch the interpreter, not the phone, so on a mismatch the whole screen turns red and stays red until you touch it.
 3. **When something is wrong** you press once. The phone asks everyone to stop and says your line in the words you confirmed.
 
 ## What we measured
