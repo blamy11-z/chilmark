@@ -52,3 +52,5 @@ dialog{border:0;padding:0;margin:auto;color:inherit}dialog::backdrop{background:
 .tip{background:#262013;border-radius:16px;padding:13px 18px;margin:-14px 0 28px;font-size:16px}#cryTip{font-size:17px;font-weight:600}@media(max-height:480px){#cryTip{display:none}}
 @media(min-width:1000px) and (min-height:640px){#crySay{font-size:min(9.7vw,16.400vh,160px)}#card h2{font-size:min(14vw,21vh,200px);max-width:8.6em}#cry .btn,#card .btn{padding:20px 34px;font-size:20px;border-radius:24px}#cry small,#cryTip{font-size:21px}}
 #recNote,#cryTip{text-wrap:balance}
+@media(max-width:600px){#card .pair{width:100%}}#erase{padding-right:0}#count:empty{display:none}
+@media(max-width:600px){.ln.no .do{gap:4px 12px}}
