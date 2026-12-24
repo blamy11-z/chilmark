@@ -63,7 +63,7 @@ Then plain code decides (`core/listen.js`, `core/compare.js`). Numbers and left 
 Your lines are saved only in your browser. What leaves it, and when:
 
 - **At home:** the camera picture goes to Sign-Speak while it reads you, and so does a line you want signed back.
-- **In the room:** each bit of sound goes to the server together with your lines. Whisper and Llama run on Cloudflare Workers AI.
+- **In the room:** nothing is heard before you showed the card "Is it OK if my phone listens?" and pressed "They agreed". Then each bit of sound goes to the server together with your lines. Whisper and Llama run on Cloudflare Workers AI.
 - **When you press "Let the phone say it":** that line goes to Sign-Speak for its voice, a woman's or a man's. The opening words, "Please stop. That's not what I signed.", are already on the phone, so it speaks up at once and the line follows. Dana's four sample lines and the interpreter in the practice visit are recordings made with Gemini.
 
 - **From a computer to your phone:** "Take them to your phone" draws a QR code in the browser (`site/qr.js`). The lines are inside the code, after the `#` of the address, so no server gets them. The phone shows them and saves them only when you say so.

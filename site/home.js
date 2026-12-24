@@ -7,7 +7,7 @@ async function play(i) {
   const me = ++run, x = L[now = i % 3], v = $("v"), who = $("who"), ca = $("ca"), cb = $("cb");
   ca.classList.add("off"); cb.classList.add("off"); $("still").src = `/img/${x.id}.webp`; who.setAttribute("aria-label", `${x.who} signing: ${x.a}`); who.classList.remove("run");
   if (!calm && !noAlpha) { v.src = `/img/${x.id}.webm`; await new Promise((r) => { v.onloadeddata = r; v.onerror = r; setTimeout(r, 1500); }); if (me !== run) return; await v.play().then(() => me === run && who.classList.add("run")).catch(() => {}); await wait(Math.min(5000, Math.max(1000, (v.duration || 2.2) * 1000))); if (me !== run) return; }
-  $("a").textContent = x.a; ca.classList.remove("off"); await wait(700); if (me !== run) return;
+  $("a").textContent = x.a; ca.parentNode.classList.toggle("long", x.a.length > 40); ca.classList.remove("off"); await wait(700); if (me !== run) return;
   $("bt").textContent = x.ok ? "Your interpreter said it right" : "Your interpreter said"; $("b").innerHTML = x.b; cb.className = "cc " + (x.ok ? "yes" : "no");
 }
 /* what this is, signed */
@@ -32,13 +32,13 @@ const box=$("lines"),ol=$("heard");box.innerHTML=N.map(n=>`<div class="ln"><b>${
 const ph=$("phone"),put=(i,c,t,h)=>{const l=box.children[i];l.className="ln "+c;l.children[1].textContent=t;l.children[2].innerHTML=h||""},one=k=>{const[t,,i]=T[k];[...ol.children].forEach((l,j)=>l.classList.toggle("on",T.length-1-j<=k));if(i>=0)put(i,i==2?"no":"said",i==2?"Doesn’t match":"Said right",`At ${t}: ${N[i][1]}`);if(i==2)ph.classList.add("hit")},fin=()=>{put(3,"late","Not heard yet","It’s 2:14. There’s still time to say it.");[...ol.children].forEach(l=>l.classList.add("on"))};
 const full=()=>{T.forEach((_,k)=>one(k));fin()};full();
 async function visit(){const me=++vr;if(calm)return full();ph.classList.remove("hit","talk");cr++;snd?.pause();N.forEach((_,i)=>put(i,"","Listening"));[...ol.children].forEach(l=>l.classList.remove("on"));for(let k=0;k<T.length;k++){await wait(k?1150:600);if(me!=vr)return;one(k)}await wait(1300);if(me==vr)fin()}
-$("playvisit").onclick=visit;$("again").onclick=e=>{e.preventDefault();$("room").scrollIntoView({behavior:calm?"auto":"smooth"});setTimeout(visit,calm?0:700)};look(box,()=>vr||visit());$("saynow").onclick=()=>{ph.classList.add("talk");$("saynow").textContent="Play it again";aloud(2,$("saying"))};
+$("playvisit").onclick=visit;$("again").onclick=e=>{e.preventDefault();$("room").scrollIntoView({behavior:calm?"auto":"smooth"});setTimeout(visit,calm?0:700)};look(box,()=>vr||visit());$("saynow").onclick=()=>{ph.classList.add("talk");$("saynow").textContent="Play it again";aloud("stop-2",$("saying"))};
 // a closed answer opens when a link leads to it
 const open=()=>{if(location.hash==="#kept")$("kept").open=true};addEventListener("hashchange",open);document.querySelector("a[href='#kept']").addEventListener("click",()=>$("kept").open=true);open();
-// the phone speaks, in the dark block and in the red card
-const words=(el,t)=>{el.innerHTML=["Please stop. That’s not what I signed.",t].map(x=>`<span>${x.split(" ").map(w=>`<i class="on">${w}</i>`).join(" ")}</span>`).join(" ")};
-async function aloud(k,el){const me=++cr,w=[...el.querySelectorAll("i")];snd?.pause();snd=new Audio(`/voice/stop-${k}.mp3`);snd.play().catch(()=>{});if(calm)return;const{STARTS}=await import("/words.js");if(me!=cr)return;w.forEach((e,i)=>{e.classList.remove("on");setTimeout(()=>{if(me==cr)e.classList.add("on")},STARTS[`stop-${k}`][i]*1000)})}
-words($("saying"),"I do not want the surgery.");words($("cry"),"I do not want the surgery.");$("cryb").onclick=()=>{$("saying").querySelectorAll("i").forEach(e=>e.classList.add("on"));film($("shout").querySelector(".vid"));aloud(2,$("cry"))};
+// the phone speaks: it stops everyone in the dark block, and asks for the skipped line in the red card
+const words=(el,...t)=>{el.innerHTML=t.map(x=>`<span>${x.split(" ").map(w=>`<i class="on">${w}</i>`).join(" ")}</span>`).join(" ")};
+async function aloud(k,el){const me=++cr,w=[...el.querySelectorAll("i")];snd?.pause();snd=new Audio(`/voice/${k}.mp3`);snd.play().catch(()=>{});if(calm)return;const{STARTS}=await import("/words.js");if(me!=cr)return;w.forEach((e,i)=>{e.classList.remove("on");setTimeout(()=>{if(me==cr)e.classList.add("on")},STARTS[k][i]*1000)})}
+words($("saying"),"Please stop. That’s not what I signed.","I do not want the surgery.");words($("cry"),"One more thing.","I stopped taking the blue pills last week.");$("cryb").onclick=()=>{$("saying").querySelectorAll("i").forEach(e=>e.classList.add("on"));film($("shout").querySelector(".vid"));aloud("ask-1",$("cry"))};
 // one checked line at a time, from results/path/*-visits.json
 const say = { 2: ["no", "Said, and marked as different"], 1: ["yes", "Said, and marked as right"], 0: ["", "Said, and left as “not heard yet”"] }, at = { 1: 0, 0: 0 }; let w = 1;
 const list = (k) => CHECKS.filter((c) => c.w === k), show = () => { const all = list(w), c = all[at[w] % all.length], [k, t] = say[c.s]; const curly = (x) => x.replace(/'/g, "’"); $("pa").textContent = curly(c.a); $("pb").textContent = curly(c.h); $("pt").textContent = t; $("pc").className = "cc " + k; $("pn").textContent = `Line ${at[w] % all.length + 1} of 40, ${w ? "said wrong on purpose" : "said right, in other words"}. The words are what the phone heard.`; document.querySelectorAll(".seg button").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.w === w)); };
