@@ -1,11 +1,11 @@
 # Chilmark
 
-Your interpreter speaks for you. Chilmark shows you the words, next to what you signed.
+Your interpreter voices what you sign. Chilmark shows you the words, next to what you signed.
 
 A Deaf person at a hospital or in court can't tell when an interpreter softens "I do not want the surgery" into "I am not sure about the surgery". Chilmark is a web app for that moment.
 
 1. **At home** you sign the three to six lines that must come out right. Sign-Speak IRIS 5 reads them live from your camera. You fix any wrong word and confirm. You can also watch the line signed back by an avatar.
-2. **In the room** your phone listens. What the interpreter says is matched to your lines. A line is "said right", "doesn't match" or "not said yet". You watch the interpreter, not the phone, so on a mismatch the whole screen turns red and stays red until you touch it.
+2. **In the room** your phone listens. What the interpreter says is matched to your lines. A line is "said right", "doesn't match" or "not heard yet". You watch the interpreter, not the phone, so on a mismatch the whole screen turns red and shows what was said.
 3. **When something is wrong** you press once. The phone asks everyone to stop and says your line in the words you confirmed.
 
 ## What we measured
@@ -15,7 +15,7 @@ A Deaf person at a hospital or in court can't tell when an interpreter softens "
 | | Lines said wrong (40) | Lines said right (40) |
 |---|---|---|
 | Marked as different | 36 | 3 (false alarms, all misheard words) |
-| Left as "not said yet" | 4 | 1 |
+| Left as "not heard yet" | 4 | 1 |
 | Marked as said right | **0** | 36 |
 
 We looked at these 80 while building. So before the last freeze we wrote 24 new bits of room talk: two facts in one breath, a greeting first, a doctor's question, a correction. They ran once, by voice, on code that was already frozen:

@@ -5,7 +5,7 @@ const read = (p) => JSON.parse(fs.readFileSync(new URL('../results/path/' + p, i
 const at = (n) => { const i = head.findIndex((h) => n.test(h)); if (i < 0) throw new Error('no column ' + n); return i; }, C = Object.fromEntries(rows.map((r) => [r[0], r])), signed = at(/signed|line/i), right = at(/faithful/i), wrong = at(/wrong/i);
 const own = ['odd', 'even'].flatMap((h) => read(h + '-visits-after.json').out).filter((o) => o.line >= 0), S = { different: 2, said: 1 };
 const list = own.map((o) => ({ id: o.id, w: o.kind === 'wrong' ? 1 : 0, h: o.heard, s: S[o.status] ?? 0, a: C[o.id][signed], v: C[o.id][o.kind === 'wrong' ? wrong : right] })).sort((a, b) => b.w - a.w || a.id.localeCompare(b.id));
-fs.writeFileSync(new URL('../site/checks.js', import.meta.url), '// Written by bench/page.mjs from results/path/*-visits-after.json. s: 2 marked as different, 1 marked as right, 0 not said yet. w: the voicing was wrong on purpose.\nconst CHECKS=' + JSON.stringify(list) + ';\n');
+fs.writeFileSync(new URL('../site/checks.js', import.meta.url), '// Written by bench/page.mjs from results/path/*-visits-after.json. s: 2 marked as different, 1 marked as right, 0 not heard yet. w: the voicing was wrong on purpose.\nconst CHECKS=' + JSON.stringify(list) + ';\n');
 // Four moments the page follows through the check. Each word shown is looked up in the raw results, and a missing one stops this script.
 const FLOW = [
   { name: 'Two facts, one breath', file: 'room-held-after.json', id: 'b03', group: 'B', cut: ['Every morning I take two aspirin,', 'and my father had a heart attack at sixty.'], quotes: ['forty', 'sixty'], got: 'w s w d',
