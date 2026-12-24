@@ -1,4 +1,4 @@
-import { api, openCamera, readLine, openEar } from '/live.js'; import { wav } from '/voice.js'; import { STARTS } from '/words.js';
+import { api, openCamera, readLine, openEar } from '/live.js'; import { wav } from '/voice.js'; import { STARTS } from '/words.js'; import { qr, pack, unpack } from '/qr.js';
 const $ = (i) => document.getElementById(i), el = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; }, wait = (ms) => new Promise((r) => setTimeout(r, ms)), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const DANA = ['I am allergic to penicillin.', 'I stopped taking the blue pills last week.', 'I do not want the surgery.', 'I need to eat something first because I have diabetes.'], MAX = 8, LONG = 160, KEY = 'chilmark.lines', NOW = 'chilmark.visit', VOICE = 'chilmark.voice';
 const load = () => { try { const a = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(a) ? a.filter((x) => typeof x === 'string' && x.trim()).slice(0, MAX) : []; } catch { return []; } };
@@ -20,7 +20,7 @@ function go(v, push = true) {
   for (const x of VIEWS) $(x).hidden = x !== v; document.querySelectorAll('nav button').forEach((b) => b.dataset.go === v ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')); document.title = `${TITLES[v]} · Chilmark`;
   if (push && location.hash !== '#' + v) history.pushState(null, '', '#' + v); scrollTo(0, 0); $(v).querySelector('h1').focus({ preventScroll: true }); draw(); if (v === 'lines') order();
 }
-document.querySelectorAll('[data-go]').forEach((b) => { b.onclick = () => go(b.dataset.go); }); addEventListener('popstate', () => go(location.hash.slice(1), false));
+document.querySelectorAll('[data-go]').forEach((b) => { b.onclick = () => go(b.dataset.go); }); addEventListener('popstate', () => { arrive(); go(location.hash.slice(1), false); });
 /** Lists are drawn anew, so the button that had the keyboard is found again by its name. If it is gone, its line gets the focus, never the same button
  *  of the next line: a second press of Enter would tick, remove or shout something else. */
 function refocus(k) { const i = +k.split(':')[1], seen = (q) => [...document.querySelectorAll(q)].filter((e) => e.offsetParent), rows = seen('[data-k^="row:"]'); (seen(`[data-k="${k}"]`)[0] || rows[Math.min(i, rows.length - 1)] || document.querySelector('main:not([hidden]) h1')).focus({ preventScroll: true }); }
@@ -102,7 +102,7 @@ function drawRoom() {
   // on a phone the line that went wrong comes first, so its button is on the screen without scrolling
   if (narrow.matches) rows.sort((a, b) => b.classList.contains('no') - a.classList.contains('no')); $('status').replaceChildren(...rows);
   if (!list.length) { const b = el('button', 'Save my first line', 'btn sun'); b.onclick = () => go('lines'); $('status').append(b); }
-  $('heard').replaceChildren(...heard.slice(-6).reverse().map((h) => { const li = el('li'); const top = [h.at, h.note].filter(Boolean).join(' · '); if (top) li.append(el('small', top)); li.append(h.text); return li; })); if (!heard.length) $('heard').append(el('li', on ? 'Waiting for a voice.' : 'Nothing yet.'));
+  $('heard').replaceChildren(...heard.slice(-6).reverse().map((h) => { const li = el('li'); const top = [h.at, h.note].filter(Boolean).join(' · '); if (top) li.append(el('small', top)); li.append(h.text); return li; })); if (!heard.length) $('heard').append(el('li', 'Waiting for a voice.')); $('key').hidden = on; $('heard').hidden = !on; $('earTitle').textContent = on ? 'Heard in the room' : 'What you will see';
 }
 function take(r, v, t = Date.now()) {
   if ((v !== visit && v !== real) || !r.heard) return; const at = clock(), here = v === visit; v.heard.push({ at, text: r.heard, note: r.other ? 'Said to you, not for you' : r.unread ? (r.hits.length ? 'Part of this could not be checked' : 'Could not be checked, ask for it again') : r.hits.length ? '' : 'Not one of your lines' }); if (r.unread) v.missed++;
@@ -243,5 +243,19 @@ const reread = () => { lines = load(); if (editing >= 0) { editing = -1; asking(
 let sure = 0; $('erase').onclick = (e) => { if (Date.now() - sure > 4000) { sure = Date.now(); e.target.textContent = 'Press again to erase'; setTimeout(() => { e.target.textContent = 'Erase everything'; }, 4000); return; } sure = 0; e.target.textContent = 'Erase everything'; tabs?.postMessage('erase'); wipe(); };
 /** Leaving the page closes the microphone. The browser may bring this same page back with its Back button, and then it has to say so. */
 addEventListener('pagehide', () => { if (visit?.on) { if (visit.sample) visit.on = false; else visit.trouble = 'left'; } stopEar(true); played?.pause(); closeCamera(); remember(); }); addEventListener('pageshow', (e) => { if (e.persisted) reread(); });
- go(location.hash.slice(1) || 'lines', false);
+
+/* ---- from the computer to the phone ---- */
+$('toPhone').onclick = () => { const m = qr(`${location.origin}/app#take=${pack(lines)}`), n = m && m.length + 8; $('code').hidden = !m; $('code').innerHTML = m ? `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges"><path d="${m.map((r, y) => r.map((on, x) => (on ? `M${x + 4} ${y + 4}h1v1h-1z` : '')).join('')).join('')}"/></svg>` : '';
+  $('sendTitle').textContent = m ? 'Point your phone’s camera here.' : 'Your lines don’t fit in one code.'; $('sendNote').textContent = m ? 'Your lines are inside this code and go to no server. Show it only to your own phone.' : 'Shorten one or two, or type them on the phone.'; $('send').showModal(); };
+$('sendClose').onclick = () => $('send').close();
+/** Opened with that code. The lines are shown first: whatever is on the list counts as checked by the person. */
+let coming = [];
+function arrive() {
+  const s = /^#take=([\w-]+)$/.exec(location.hash)?.[1]; if (!s) return; history.replaceState(null, '', '#lines');
+  const all = unpack(s).map((t) => t.replace(/\s+/g, ' ').trim()).filter((t, i, a) => WORDS.test(t) && t.length <= LONG && a.indexOf(t) === i), fresh = all.filter((t) => !lines.some((x) => x.toLowerCase() === t.toLowerCase())), n = (coming = fresh.slice(0, MAX - lines.length)).length;
+  $('takeTitle').textContent = n ? 'Save these lines on this phone?' : fresh.length ? 'There is no room for them here.' : all.length ? 'These lines are already here.' : 'There are no lines in that code.'; $('takeList').replaceChildren(...coming.map((t) => el('li', t))); $('takeList').hidden = !n;
+  $('takeNote').textContent = n && n === fresh.length ? 'Read them first. Your interpreter is checked against these words.' : fresh.length ? `${MAX} lines is the most${n ? `, so only ${n === 1 ? 'this one fits' : 'these fit'}` : '. Remove some, then scan again'}.` : ''; $('takeYes').hidden = !n; $('takeNo').textContent = n ? 'Not now' : 'Close'; if (!$('take').open) $('take').showModal();
+}
+$('takeNo').onclick = () => $('take').close(); $('takeYes').onclick = () => { lines.push(...coming); coming.forEach(join); keep(); $('take').close(); draw(); order(); tell(`Saved: ${coming.join(' ')}`); $('lines').querySelector('h1').focus({ preventScroll: true }); };
+arrive(); go(location.hash.slice(1) || 'lines', false);
 if (history.state?.erased) { history.replaceState(null, '', '#lines'); $('none').querySelector('p').textContent = 'Everything is erased from this browser. No lines yet.'; tell('Everything is erased from this browser.'); }
