@@ -32,3 +32,4 @@ test('routing reads line numbers, drops ones that do not exist, and says when it
   assert.equal(routed(start(L), 'sorry'), null);
   assert.equal(hear(start(L), 'Hello', null).log[0].unread, true);
 });
+test('an answer that names only lines that do not exist is unreadable', () => { const st = start(['I fell.', 'It hurts.']); assert.deepEqual(routed(st, '{"about":[2]}'), [1]); for (const raw of ['{"about":[9]}', '{"about":["line 1"]}', '{"about":[0]}']) assert.equal(routed(st, raw), null, raw); });

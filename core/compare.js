@@ -64,16 +64,14 @@ Answer with JSON only: {"differences":[{"kind":"","signed":"","voiced":""}]}. If
   ];
 }
 
-export function parse(raw) {
-  const text = typeof raw === 'string' ? raw : JSON.stringify(raw ?? '');
-  const from = text.lastIndexOf('{"differences"') >= 0 ? text.lastIndexOf('{"differences"') : text.indexOf('{');
-  const to = text.lastIndexOf('}');
-  if (from < 0 || to < from) return null;
-  try {
-    const d = JSON.parse(text.slice(from, to + 1)).differences;
-    return Array.isArray(d) ? d : null;
-  } catch { return null; }
+/** The list in the one JSON object of an answer. Two objects, or words after an empty list ("But the voicing drops..."), are no clean answer: null. */
+export function list(raw, key) {
+  const text = typeof raw === 'string' ? raw : JSON.stringify(raw ?? ''), all = [...text.matchAll(new RegExp(`\\{\\s*"${key}"\\s*:`, 'g'))];
+  const from = all.length ? all[0].index : text.indexOf('{'), to = text.lastIndexOf('}'); if (all.length > 1 || from < 0 || to < from) return null;
+  try { const a = JSON.parse(text.slice(from, to + 1))[key]; return Array.isArray(a) && (a.length || !/[a-z]{2}/i.test(text.slice(to + 1))) ? a : null; } catch { return null; }
 }
+export const parse = (raw) => list(raw, 'differences');
+const quote = (v) => (typeof v === 'string' ? v : typeof v === 'number' ? String(v) : v == null ? '' : null);
 
 // Returns { verdict: 'same' | 'different' | 'unknown', differences }
 export function decide(signed, voiced, raw) {
@@ -81,10 +79,10 @@ export function decide(signed, voiced, raw) {
   const rule = numberDifference(signed, voiced);
   const found = parse(raw);
   if (!found && !rule) return { verdict: 'unknown', differences: [], reason: 'no usable answer' };
-  const kept = (found || []).filter((d) => d && KINDS.includes(d.kind) && (d.signed || d.voiced)
-    && (!d.signed || contains(signed, d.signed)) && (!d.voiced || contains(voiced, d.voiced))
-    && words(d.signed).join(' ') !== words(d.voiced).join(' '))
-    .map((d) => ({ kind: d.kind, signed: d.signed || '', voiced: d.voiced || '', by: 'model' }));
+  const kept = (found || []).map((d) => ({ kind: d?.kind, signed: quote(d?.signed), voiced: quote(d?.voiced), by: 'model' }))
+    .filter((d) => KINDS.includes(d.kind) && d.signed !== null && d.voiced !== null && (d.signed || d.voiced)
+      && (!d.signed || contains(signed, d.signed)) && (!d.voiced || contains(voiced, d.voiced))
+      && words(d.signed).join(' ') !== words(d.voiced).join(' '));
   const differences = rule ? [rule, ...kept] : kept;
   return { verdict: differences.length ? 'different' : 'same', differences, dropped: (found || []).length - kept.length };
 }

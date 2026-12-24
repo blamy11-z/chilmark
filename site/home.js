@@ -5,11 +5,13 @@ let run = 0, now = 0;
 /** One sample: the person signs, then both captions come. Pressing again starts the next one cleanly. */
 async function play(i) {
   const me = ++run, x = L[now = i % 3], v = $("v"), who = $("who"), ca = $("ca"), cb = $("cb");
-  ca.classList.add("off"); cb.classList.add("off"); $("still").src = `/img/${x.id}.webp`; who.setAttribute("aria-label", `${x.who} signing: ${x.a}`); who.classList.remove("run");
+  ca.classList.add("off"); cb.classList.add("off"); lift(); $("still").src = `/img/${x.id}.webp`; who.setAttribute("aria-label", `${x.who} signing: ${x.a}`); who.classList.remove("run");
   if (!calm && !noAlpha) { v.src = `/img/${x.id}.webm`; await new Promise((r) => { v.onloadeddata = r; v.onerror = r; setTimeout(r, 1500); }); if (me !== run) return; await v.play().then(() => me === run && who.classList.add("run")).catch(() => {}); await wait(Math.min(5000, Math.max(1000, (v.duration || 2.2) * 1000))); if (me !== run) return; }
-  $("a").textContent = x.a; ca.parentNode.classList.toggle("long", x.a.length > 40); ca.classList.remove("off"); await wait(700); if (me !== run) return;
-  $("bt").textContent = x.ok ? "Your interpreter said it right" : "Your interpreter said"; $("b").innerHTML = x.b; cb.className = "cc " + (x.ok ? "yes" : "no");
+  $("a").textContent = x.a; $("bt").textContent = x.ok ? "Your interpreter said it right" : "Your interpreter said"; $("b").innerHTML = x.b; const as = "cc " + (x.ok ? "yes" : "no"); cb.className = as + " off"; ca.parentNode.classList.toggle("long", x.a.length > 40); ca.classList.remove("off"); lift(); await wait(700); if (me === run) cb.className = as;
 }
+/** On a phone the captions come up under the signer, who steps back by as much. Hands are never covered. */
+const small = matchMedia("(max-width:599px)"), lift = () => { const w = $("who"), c = $("ca").parentNode, h = w.offsetHeight, s = c.offsetHeight; w.style.transform = small.matches && !$("ca").classList.contains("off") ? `translateY(${-s}px) scale(${Math.max(.36, (h - s) / h).toFixed(3)})` : ""; };
+lift(); addEventListener("resize", lift); document.fonts?.ready.then(lift);
 /* what this is, signed */
 const SIGNED = [[0, "Your interpreter speaks for you."], [2.67, "This app listens and writes down what they said."], [6.6, "You see if it matches what you signed."]], sv = $("sv");
 const signIt = () => { sv.currentTime = 0; sv.play().catch(() => {}); }; $("asl").onclick = () => { $("signed").showModal(); signIt(); }; $("sagain").onclick = signIt; $("sclose").onclick = () => $("signed").close(); $("signed").onclose = () => sv.pause();
@@ -18,7 +20,7 @@ $("next").onclick = () => play(now + 1); if (!calm) setTimeout(() => run || play
 
 /* below the first screen */
 (()=>{const look=(el,f)=>{const o=new IntersectionObserver(([e])=>{if(e.isIntersecting){o.disconnect();f()}},{threshold:.45});o.observe(el)};
-const film=el=>{const v=el.querySelector("video");if(calm||noAlpha)return Promise.resolve();if(!v.src)v.src=`/img/${el.dataset.v}.webm`;v.currentTime=0;return v.play().then(()=>el.classList.add("run")).catch(()=>{})};
+const film=el=>{const v=el.querySelector("video");if(calm||noAlpha)return Promise.resolve();if(!v.src)v.src=`/img/${el.dataset.v}.webm`;v.currentTime=0;if(el.dataset.v==="last")v.onended=()=>el.classList.remove("run");return v.play().then(()=>el.classList.add("run")).catch(()=>{})};
 const V=[...document.querySelectorAll(".vid")];V.forEach(v=>look(v,()=>film(v)));
 // at home: the first reading is a real one, "the blue one"; the word is fixed by hand
 const line=$("line"),save=$("save"),hint=$("hint"),W=["I","stopped","taking","the","blue","one","last","week."];let st=0;
@@ -32,9 +34,13 @@ const box=$("lines"),ol=$("heard");box.innerHTML=N.map(n=>`<div class="ln"><b>${
 const ph=$("phone"),put=(i,c,t,h)=>{const l=box.children[i];l.className="ln "+c;l.children[1].textContent=t;l.children[2].innerHTML=h||""},one=k=>{const[t,,i]=T[k];[...ol.children].forEach((l,j)=>l.classList.toggle("on",T.length-1-j<=k));if(i>=0)put(i,i==2?"no":"said",i==2?"Doesn’t match":"Said right",`At ${t}: ${N[i][1]}`);if(i==2)ph.classList.add("hit")},fin=()=>{put(3,"late","Not heard yet","It’s 2:14. There’s still time to say it.");[...ol.children].forEach(l=>l.classList.add("on"))};
 const full=()=>{T.forEach((_,k)=>one(k));fin()};full();
 async function visit(){const me=++vr;if(calm)return full();ph.classList.remove("hit","talk");cr++;snd?.pause();N.forEach((_,i)=>put(i,"","Listening"));[...ol.children].forEach(l=>l.classList.remove("on"));for(let k=0;k<T.length;k++){await wait(k?1150:600);if(me!=vr)return;one(k)}await wait(1300);if(me==vr)fin()}
-$("playvisit").onclick=visit;$("again").onclick=e=>{e.preventDefault();$("room").scrollIntoView({behavior:calm?"auto":"smooth"});setTimeout(visit,calm?0:700)};look(box,()=>vr||visit());$("saynow").onclick=()=>{ph.classList.add("talk");$("saynow").textContent="Play it again";aloud("stop-2",$("saying"))};
+$("playvisit").onclick=visit;look(box,()=>vr||visit());$("saynow").onclick=()=>{ph.classList.add("talk");$("saynow").textContent="Play it again";aloud("stop-2",$("saying"))};
 // a closed answer opens when a link leads to it
-const open=()=>{if(location.hash==="#kept")$("kept").open=true};addEventListener("hashchange",open);document.querySelector("a[href='#kept']").addEventListener("click",()=>$("kept").open=true);open();
+const open=()=>{const d=$(location.hash.slice(1));if(d?.tagName==="DETAILS")d.open=true};addEventListener("hashchange",open);document.querySelectorAll("a[href='#kept'],a[href='#limits']").forEach(a=>a.addEventListener("click",()=>$(a.hash.slice(1)).open=true));open();
+// after the visit: the same page the app shows, and the same text its Copy button takes
+const S=[["I am allergic to penicillin.","2:05","I have a penicillin allergy."],["I do not want the surgery.","2:13","I don’t want to have the operation.","at 2:12: “I am not sure about the surgery.”"],["I stopped taking the blue pills last week.","2:15","Last week I quit the blue pills."],["I need to eat something first because I have diabetes.","2:09","I’m diabetic, so I have to eat first."]];
+$("sum").innerHTML=S.map(([a,t,h,w])=>`<div><dt>${a}</dt><dd>${t}: “${h}”${w?`<i>Before that, ${w}</i>`:""}</dd></div>`).join("");
+$("copysum").onclick=async()=>{try{await navigator.clipboard.writeText(S.map(([a,t,h,w])=>`${a}\nSaid right at ${t}: “${h}”${w?`\nBefore that, ${w}`:""}`).join("\n\n"));$("copied").textContent="Copied. Paste it anywhere."}catch{$("copied").textContent="The browser did not allow copying."}};
 // the phone speaks: it stops everyone in the dark block, and asks for the skipped line in the red card
 const words=(el,...t)=>{el.innerHTML=t.map(x=>`<span>${x.split(" ").map(w=>`<i class="on">${w}</i>`).join(" ")}</span>`).join(" ")};
 async function aloud(k,el){const me=++cr,w=[...el.querySelectorAll("i")];snd?.pause();snd=new Audio(`/voice/${k}.mp3`);snd.play().catch(()=>{});if(calm)return;const{STARTS}=await import("/words.js");if(me!=cr)return;w.forEach((e,i)=>{e.classList.remove("on");setTimeout(()=>{if(me==cr)e.classList.add("on")},STARTS[k][i]*1000)})}

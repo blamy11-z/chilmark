@@ -56,23 +56,23 @@ What comes from the microphone is not one neat sentence. So a few short question
 3. **Compare.** What did it change? The model may point at a difference only by quoting both sides.
 4. **Undo.** Do the words around a line take it back? "I don't want the surgery. No, that's wrong." must not count as said right, also when the second half comes after a pause of up to half a minute. If words right after a line can't be checked, "Said right" turns into "Not sure".
 
-Then plain code decides (`core/listen.js`, `core/compare.js`). Numbers and left or right are compared without a model. If a quote is not in the text, or an answer can't be read, the line never gets "Said right". One bit of sound can ask at most 14 questions.
+Then plain code decides (`core/listen.js`, `core/compare.js`). Numbers and left or right are compared without a model. If a quote is not in the text, or an answer can't be read, the line never gets "Said right". One bit of sound asks at most 14 questions, and a failed one is tried once more.
 
 ## Privacy
 
 Your lines are saved only in your browser. What leaves it, and when:
 
 - **At home:** the camera picture goes to Sign-Speak while it reads you, and so does a line you want signed back.
-- **In the room:** nothing is heard before you showed the card "Is it OK if my phone listens?" and pressed "They agreed". Then each bit of sound goes to the server together with your lines. Whisper and Llama run on Cloudflare Workers AI.
+- **In the room:** nothing is heard before you showed the card "Is it OK if my phone listens?" and pressed "They agreed". Then each bit of sound goes to the server together with your lines. Whisper and Llama run on Cloudflare Workers AI. What is said after a pause goes there once more with the line before it, to see whether it takes the line back.
 - **When you press "Let the phone say it":** that line goes to Sign-Speak for its voice, a woman's or a man's. The opening words, "Please stop. That's not what I signed.", are already on the phone, so it speaks up at once and the line follows. Dana's four sample lines and the interpreter in the practice visit are recordings made with Gemini.
 
-- **From a computer to your phone:** "Take them to your phone" draws a QR code in the browser (`site/qr.js`). The lines are inside the code, after the `#` of the address, so no server gets them. The phone shows them and saves them only when you say so.
+- **From a computer to your phone:** "Take them to your phone" draws a QR code in the browser (`site/qr.js`). The lines are inside the code, after the `#` of the address, so our server never gets them. The phone shows them and saves them only when you say so.
 
-Our server stores and logs none of it. To stop abuse it counts uses per day under a hash that changes daily. "Erase everything" clears the lines and the visit in every open tab.
+Our server stores and logs none of it. To stop abuse it counts uses per day under a hash of the internet address that changes daily, and the counts are deleted after two days. "Erase everything" clears the lines and the visit in every open tab.
 
 ## The trial is small
 
-It runs on free quotas: 60 bits of speech a day for one visitor, 150 for everybody together. When they run out, the microphone goes off, the page says so, and the practice visit still plays with recorded answers. A real service needs a paid quota.
+It runs on free quotas: 60 bits of speech a day for one internet connection, so people on the same Wi-Fi share them, and 150 for everybody together. They start again at midnight UTC, 7 PM Eastern. When they run out, the microphone goes off, the page says so, and the practice visit still plays with recorded answers. A real service needs a paid quota.
 
 ## Run it
 
@@ -83,6 +83,18 @@ npx wrangler pages dev                       # the site, in another
 ```
 
 `.dev.vars` needs `SIGN_SPEAK_API_KEY` and `SALT` (any long random text). Workers AI needs a Cloudflare login.
+
+To put it online on Cloudflare, the counters go first, because the site looks for them:
+
+```
+npx wrangler deploy -c counter/wrangler.jsonc
+npx wrangler pages project create chilmark
+npx wrangler pages secret put SIGN_SPEAK_API_KEY
+npx wrangler pages secret put SALT
+npx wrangler pages deploy
+```
+
+Without the two secrets the server answers 503 and the practice visit still plays.
 
 ## What it can't do
 

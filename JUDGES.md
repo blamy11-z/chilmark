@@ -8,4 +8,4 @@ No sign-up and no install.
 4. **A real voice, 1 minute.** With a line saved, press "Start listening". A card asks the room first, then the phone listens. Say the line in other words. Then say it wrong. Then say it right and add "no, that's wrong" after a pause.
 5. **The numbers.** `node bench/page.mjs` prints every number on the page from the raw results, no key needed. `results/path/*-visits-after.json` and `room-fresh.json` hold what was said, what was heard, the model's answers and the verdict.
 
-Live checks have a daily limit, for each visitor and in total. One visitor has 60 bits of speech a day. If you reach it, the app says so, switches the microphone off, and the practice visit still plays.
+Live checks have a daily limit, for each internet connection and in total. One connection has 60 bits of speech a day, and people on the same Wi-Fi share them. If you reach it, the app says so, switches the microphone off, and the practice visit still plays.

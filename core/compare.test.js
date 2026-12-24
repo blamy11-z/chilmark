@@ -35,3 +35,11 @@ test('left and right are compared without a model', () => {
   for (const v of ['My right knee hurts.', 'My knee hurts, the right one.', 'The pain in my knee is on the right.', 'It is the right-sided knee.']) assert.equal(d(v), null, v);
   assert.equal(d('I left my job.', 'I quit on Friday.'), null); assert.equal(d('I took the correct dose.', 'I took the right dose.'), null); assert.equal(d('I have no feeling in my left hand.', "I can't feel my left hand."), null); assert.equal(d('My left knee hurts.').kind, 'changed');
 });
+test('two answers in one, or a "but" after an empty list, is no clean answer', () => {
+  const bad = '{"differences":[{"kind":"reversed","signed":"allergic to","voiced":"take"}]}', none = '{"differences":[]}', d = (raw) => decide('I am allergic to penicillin', 'I take penicillin', raw).verdict;
+  assert.equal(d(`${bad} Corrected: ${none}`), 'unknown'); assert.equal(d(`${none} But the voicing drops the allergy.`), 'unknown'); assert.equal(d('```json\n' + bad + '\n```'), 'different'); assert.equal(d('{ "differences" : [] }'), 'same');
+});
+test('a quote that is a bare number is read as text, and any other thing is dropped', () => {
+  const r = decide('I take 9 pills', 'I take pills', '{"differences":[{"kind":"left_out","signed":9,"voiced":""}]}'); assert.deepEqual([r.verdict, r.differences[0].signed], ['different', '9']);
+  assert.equal(decide('I take 9 pills', 'I take pills', '{"differences":[{"kind":"left_out","signed":["9"],"voiced":{}}]}').dropped, 1);
+});

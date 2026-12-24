@@ -1,7 +1,7 @@
 // One visit: the lines the signer confirmed beforehand, and what the interpreter has said so far.
 // Two short questions instead of one long one: first which line a sentence is about, then compare.js on that line only.
 // Asked together, the model called 17 of 20 faithful paraphrases different (results/path/odd-visits-one-question.json).
-import { decide, words } from './compare.js';
+import { decide, list, words } from './compare.js';
 
 export function routePrompt(lines, heard) {
   return [
@@ -14,18 +14,12 @@ Answer with JSON only: {"about":[1]}. If it is about no line: {"about":[]}` },
   ];
 }
 
-export function parseAbout(raw) {
-  const text = typeof raw === 'string' ? raw : JSON.stringify(raw ?? ''), from = text.indexOf('{"about"') >= 0 ? text.indexOf('{"about"') : text.indexOf('{'), to = text.lastIndexOf('}');
-  if (from < 0 || to < from) return null;
-  try { const a = JSON.parse(text.slice(from, to + 1)).about; return Array.isArray(a) ? a : null; } catch { return null; }
-}
-
 export const start = (lines) => ({ lines: lines.map((text) => ({ text, status: 'waiting', heard: '', differences: [] })), log: [] });
 
-// Line numbers (from 0) the model named, or null if the answer is unusable.
+// Line numbers (from 0) the model named, or null if the answer is unusable. Numbers that are not on the list are dropped, but if nothing else was named, nobody knows which line was meant.
 export function routed(state, raw) {
-  const a = parseAbout(raw);
-  return a && [...new Set(a.map((n) => Number(n) - 1))].filter((i) => Number.isInteger(i) && state.lines[i]);
+  const a = list(raw, 'about')?.map((n) => Number(n) - 1);
+  const real = a && [...new Set(a)].filter((i) => state.lines[i]); return real && (real.length || !a.length) ? real : null;
 }
 
 // answers: { [line index]: raw answer of the comparison }. A new state comes back.

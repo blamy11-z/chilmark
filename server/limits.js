@@ -1,8 +1,9 @@
 // How much one day and one visitor may use. The numbers keep the whole judging period inside the free credit.
 // after: words after a pause, held against a line that was just ticked. No sound goes with them, so they do not use up the bits of speech.
+// They count once for each line, because each line is one question to the model. The day ends at midnight UTC.
 export const DAY = { read: 22, sign: 50, speak: 120, hear: 150, after: 150 };
 export const VISITOR = { read: 8, sign: 8, speak: 25, hear: 60, after: 60 };
-export const MAX = { lines: 8, line: 160, heard: 400, speak: 260, audio: 720_000, sdp: 20_000 };
+export const SECONDS = 14, MAX = { lines: 8, line: 160, heard: 400, audio: 44 + SECONDS * 32_000, sdp: 20_000 };   // sound: 16-bit mono WAV at 16 kHz
 const day = (now) => new Date(now).toISOString().slice(0, 10), room = (env, now) => env.COUNT.get(env.COUNT.idFromName(day(now)));
 
 /** One home or phone gets a whole /64 of IPv6 addresses, so the first four groups are the visitor. IPv4 stays whole. */
@@ -17,8 +18,10 @@ export async function visitor(ip, salt, now) {
   return [...new Uint8Array(b)].slice(0, 9).map((x) => x.toString(16).padStart(2, '0')).join('');
 }
 /** Counts one use before anything is spent. A counter that does not answer closes the door: money comes first. */
-export async function take(env, kind, who, now) {
-  try { const limit = await room(env, now).take(kind, who, DAY[kind], VISITOR[kind]); return limit ? { ok: false, limit } : { ok: true }; } catch { return { ok: false, limit: 'counter' }; }
+export async function take(env, kind, who, now, n = 1) {
+  try { const limit = await room(env, now).take(kind, who, DAY[kind], VISITOR[kind], n); return limit ? { ok: false, limit } : { ok: true }; } catch { return { ok: false, limit: 'counter' }; }
 }
+/** Gives one use back. Only for failures that nobody outside can cause on purpose. */
+export const give = (env, kind, who, now) => room(env, now).give(kind, who);
 /** A camera pass opens one call. The day comes from the pass itself, so midnight does not give a second try. */
 export const once = (env, id, until) => room(env, until).once(id);

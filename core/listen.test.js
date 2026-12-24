@@ -64,3 +64,14 @@ test('"thank you" and "you know what" do not turn a correction into talk to the 
   for (const t of ["No, that's wrong, thank you.", 'You know what, scratch that.', "Thank you so much, but that's not right."]) assert.deepEqual(await loose(t), [false, t]);
   for (const t of ['You should rest.', 'Do you know what day it is?', 'Thank you.']) assert.equal((await loose(t))[0], true, t);
 });
+const raws = (o) => async (m) => { const q = JSON.parse(m[1].content), k = 'talk' in q ? 'undo' : 'heard' in q ? 'cut' : 'sentence' in q ? 'about' : 'diff', a = o[k]; return typeof a === 'function' ? a(q) : a; }, first = async (line, heard, o) => (await listen([line], heard, raws({ about: '{"about":[1]}', diff: '{"differences":[]}', undo: '{"undone":[]}', ...o }))).hits[0].verdict;
+test('a clause of its own does not hide a difference that was quoted wrongly', async () => {
+  const added = { kind: 'added', signed: '', voiced: 'it was dark outside' }, own = (list) => ({ cut: JSON.stringify({ statements: [I('I did see the gun, it was dark outside.')] }), diff: JSON.stringify({ differences: list }) });
+  assert.equal(await first('I did not see the gun.', 'I did see the gun, it was dark outside.', own([added, { kind: 'reversed', signed: "didn't see", voiced: 'did see' }])), 'unknown');
+  assert.equal(await first('I did see the gun.', 'I did see the gun, it was dark outside.', own([added])), 'same');
+});
+test('when the cut or the place of a sentence cannot be read, what was said around the line is still asked about', async () => {
+  const line = 'I do not want the surgery.', heard = "I do not want the surgery. No, that's wrong.", undo = `{"undone":["that's wrong"]}`, cuts = JSON.stringify({ statements: [I('I do not want the surgery.'), I("No, that's wrong.")] });
+  assert.equal(await first(line, heard, { cut: 'hm', undo }), 'different'); assert.equal(await first(line, heard, { cut: 'hm', undo: 'hm' }), 'unknown'); assert.equal(await first(line, heard, { cut: 'hm' }), 'same');
+  assert.equal(await first(line, heard, { cut: cuts, about: (q) => (q.sentence === heard ? '{"about":[1]}' : 'hm'), undo }), 'different');
+});
