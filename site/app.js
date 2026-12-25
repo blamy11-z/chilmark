@@ -17,12 +17,18 @@ const oops = (id, e) => { const o = $(id); o.hidden = !e; o.textContent = e?.mes
 
 /* ---- a press counts only for what was on the screen when the finger went down ---- */
 /** A screen that opens, closes or changes puts another button under the finger. The second tap of a double tap, or a tap that was already on its way when the
- *  red screen came, is not a choice. Keys are left alone, but one that is held down presses a button once. */
-const STILL = 400; let moved = -STILL; const shift = () => { moved = performance.now(); };
-document.addEventListener('click', (e) => { if (e.detail && performance.now() - moved < STILL) { e.preventDefault(); e.stopPropagation(); } }, true);
-document.addEventListener('keydown', (e) => { if (e.repeat && e.key === 'Enter' && e.target.closest?.('button')) e.preventDefault(); }, true);
+ *  red screen came, is not a choice. So a second press in the same place counts only if the same button, with the same words, is still there. After a change
+ *  that came by itself nothing counts for a moment. Keys are left alone, but one that is held down presses a button once. */
+const STILL = 400; let moved = -STILL, press = null, pressing = false; const shift = () => { if (!pressing) moved = performance.now(); };
+document.addEventListener('click', (e) => {
+  if (!e.detail) return; const now = performance.now(), b = e.target.closest?.('button,a,summary'), t = b?.textContent, near = press && now - press.at < STILL && Math.hypot(e.clientX - press.x, e.clientY - press.y) < 44;
+  if (now - moved < STILL || (near && b && (b !== press.b || t !== press.t))) { if (near) press.at = now; e.preventDefault(); e.stopPropagation(); return; }
+  press = { at: now, x: e.clientX, y: e.clientY, b, t }; pressing = true; setTimeout(() => { pressing = false; });
+}, true);
+document.addEventListener('keydown', (e) => { if (e.repeat && e.key === 'Enter' && e.target.closest?.('button,summary')) e.preventDefault(); }, true);
 /** Back closes the screen on top, like on any phone. For that an open screen needs a step of its own in the history, or Back would leave the app. */
-let over = Boolean(history.state?.over); const spot = () => location.hash || '#lines', step = () => { if (!over) { history.pushState({ over: true }, '', spot()); over = true; } };
+let over = Boolean(history.state?.over), at = history.state?.n || 0; const spot = () => location.hash || '#lines', step = () => { if (!over) { history.pushState({ n: ++at, over: true }, '', spot()); over = true; } },
+  leaf = (hash, more) => history.replaceState({ n: at, ...(over && { over }), ...more }, '', hash);   // every step knows its number, so Back and Forward can be told apart
 new MutationObserver((all) => { const d = all.filter((m) => m.target.matches('dialog')); if (d.length) shift(); if (d.some((m) => m.target.open)) step(); }).observe(document.body, { subtree: true, attributeFilter: ['open'] });
 
 /* ---- three views ---- */
@@ -30,20 +36,22 @@ const VIEWS = ['lines', 'room', 'after'], TITLES = { lines: 'My lines', room: 'I
 function go(v, push = true) {
   if (!VIEWS.includes(v)) v = 'lines'; if (v !== 'lines') closeCamera();
   gone = null; for (const x of VIEWS) $(x).hidden = x !== v; document.querySelectorAll('nav button').forEach((b) => b.dataset.go === v ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')); document.title = `${TITLES[v]} · Chilmark`;
-  shift(); if (push && location.hash !== '#' + v) { history.pushState(null, '', '#' + v); over = false; } scrollTo(0, 0); $(v).querySelector('h1').focus({ preventScroll: true }); draw(); if (v === 'lines') order();
+  shift(); if (push && location.hash !== '#' + v) { history.pushState({ n: ++at }, '', '#' + v); over = false; } scrollTo(0, 0); $(v).querySelector('h1').focus({ preventScroll: true }); draw(); if (v === 'lines') order();
 }
 document.querySelectorAll('[data-go]').forEach((b) => { b.onclick = () => go(b.dataset.go); });
-/** With a screen open, Back closes it and stays. Without one, it goes to the view before, and does not stop at the empty step that screen left. A scanned code still opens. */
+/** With a screen open, Back closes it and stays. Without one, it goes to the view before, and a step that would show the same view again is passed over. A scanned code still opens. */
 addEventListener('popstate', () => {
-  const open = [...document.querySelectorAll('dialog[open]')], here = '#' + VIEWS.find((x) => !$(x).hidden), was = over; over = Boolean(history.state?.over);
-  if (open.length) { later = []; then = null; held = ''; open.forEach((d) => d.close()); if (!location.hash.startsWith('#take=')) { if (spot() !== here) history.pushState(null, '', here); over = false; return step(); } }
-  else if (was && !over && spot() === here) return history.back();
+  const open = [...document.querySelectorAll('dialog[open]')], here = '#' + VIEWS.find((x) => !$(x).hidden), scan = location.hash.startsWith('#take='), was = at, known = history.state; over = Boolean(known?.over); at = known?.n ?? at + 1;
+  if (open.length) { later = []; then = null; held = ''; open.forEach((d) => d.close()); if (!scan) { if (spot() !== here) history.pushState({ n: ++at }, '', here); over = false; return step(); } }
+  else if (!scan && known && spot() === here) return history.go(at < was ? -1 : 1);
   arrive(); go(location.hash.slice(1), false);
 });
 /** Lists are drawn anew, so the button that had the keyboard is found again by its name. If it is gone, its line gets the focus, never the same button
  *  of the next line: a second press of Enter would tick, remove or shout something else. */
 function refocus(k) { const i = +k.split(':')[1], seen = (q) => [...document.querySelectorAll(q)].filter((e) => e.offsetParent), rows = seen('[data-k^="row:"]'); (seen(`[data-k="${k}"]`)[0] || rows[Math.min(i, rows.length - 1)] || document.querySelector('main:not([hidden]) h1')).focus({ preventScroll: true }); }
 const tell = (t) => { $('tell').textContent = t; };
+/** Rows that say the same stay where they are, so a press that has begun on one of them is not lost. If other buttons come under the finger, that is a change of the screen. */
+const rowsInto = (box, rows) => { const keys = () => [...box.querySelectorAll('button')].map((b) => b.getAttribute('aria-label')).join(), was = keys(); rows.forEach((r, i) => { const old = box.children[i]; if (!old) box.append(r); else if (!old.isEqualNode(r)) old.replaceWith(r); }); while (box.children.length > rows.length) box.lastChild.remove(); if (keys() !== was) shift(); };
 function draw() { const k = document.activeElement?.dataset?.k; redraw(); if (k && !document.activeElement?.dataset?.k) refocus(k); }
 function redraw() { const n = document.querySelector('nav [data-go=room]'); n.classList.toggle('live', Boolean(ear)); if (ear) n.setAttribute('aria-label', 'In the room, listening now'); else n.removeAttribute('aria-label'); drawLines(); drawRoom(); drawAfter(); }
 
@@ -54,7 +62,7 @@ function drawLines() {
     d.append(b('See it signed', () => signBack(t)), b('Change', () => { editing = i; ask(t); }), b('Remove', () => { lines.splice(i, 1); editing = -1; asking(false); oops('oops'); keep(); gone = { t, i }; draw(); refocus('gone:0'); tell(`Removed: ${t}`); })); li.tabIndex = -1; li.dataset.k = `row:${i}`; li.append(el('b', t), d); return li; });
   // the removed line keeps its place, so a second tap finds nothing to remove, and the way back is there
   if (gone) { const li = el('li', undefined, 'taken'), d = el('div'), u = el('button', 'Put it back'), { t, i } = gone; u.setAttribute('aria-label', `Put it back: ${t}`); u.onclick = () => { lines.splice(i, 0, t); keep(); draw(); order(); refocus(`row:${i}`); tell(`Back on the list: ${t}`); }; li.tabIndex = -1; li.dataset.k = 'gone:0'; d.append(u, el('span', 'Removed')); li.append(el('b', t), d); rows.splice(i, 0, li); }
-  $('mine').replaceChildren(...rows);
+  rowsInto($('mine'), rows);
   const fits = code($('mini')); $('carryTitle').textContent = fits ? 'Put them on your phone.' : 'Your lines don’t fit in one code.'; $('carryNote').textContent = fits ? 'Point its camera at this code. Your lines are inside the code itself, so nothing is uploaded.' : 'Shorten one or two, or type them on the phone.'; $('toPhone').hidden = !fits;
   if (!lines.length) order(); $('none').hidden = lines.length > 0; $('boothTitle').textContent = lines.length ? 'Add another line' : 'Your first line'; $('foot').hidden = !lines.length; $('keptHere').hidden = !lines.length && !gone; $('addMore').hidden = lines.length >= MAX; $('linesTitle').textContent = lines.length ? 'Your lines' : 'What has to come out right?'; $('linesLead').textContent = !lines.length && farewell ? farewell : lines.length ? 'In the room, your phone listens for these.' : 'Save three to six sentences. They are your lines. Sign or type each one, then check every word.'; $('footTitle').textContent = lines.length < 3 ? 'A good start.' : 'Your lines are ready.'; $('count').textContent = visit?.on && !visit.sample ? 'A visit is going on. A new line joins it now, a change or a removal counts from the next one.' : lines.length === 1 ? 'One line so far. Two more and you are ready.' : ''; const full = lines.length >= MAX && editing < 0; if (!reading) $('rec').disabled = full; if (full) $('recNote').textContent = `${MAX} lines is the most. Remove one to add another.`; else if ($('recNote').textContent.startsWith(`${MAX} lines`)) $('recNote').textContent = 'One sentence at a time.';
 }
@@ -131,10 +139,10 @@ function drawRoom() {
   $('roomLead').textContent = full ? `The microphone is off now, and the checks are back at ${backAt()}. What was checked is still here, and you can mark a line yourself.` : left ? 'It stops when you leave this page. What was said until now is still here.' : lost ? 'Another app may have taken it. What was said until now is still here.' : silent ? 'Check that the microphone isn’t muted or covered.' : cut ? 'The check doesn’t answer. It tries again with every sentence. What was said until now is still here.' : bad ? 'Let the phone say your line. Can’t tell? Show this to your interpreter. If it was right, press “They said it right”.' : sample ? (marks.some((m) => m.was.length) ? 'Now it is right. The wrong words stay written under it.' : 'One line will come out wrong. See what you can do then.') : none ? 'These four lines are made up. A sample voice plays the interpreter and gets one of them wrong. No camera or microphone needed.' : `Keep it in view while you watch them. If a line comes out wrong, the whole screen turns red${buzz}. Chilmark keeps no recording.`;
   const rows = list.map((t, i) => { const m = marks[i], late = on && m.status === 'waiting' && heard.length > 0, [c, n] = NAME[m.status], d = el('div', undefined, `ln ${late ? 'late' : c}`), h = el('div'), p = el('p'); d.tabIndex = -1; d.dataset.k = `row:${i}`; d.setAttribute('role', 'group'); d.setAttribute('aria-label', on ? `${n}: ${t}` : t); h.append(el('b', t)); if (on) h.append(el('em', n)); d.append(h);
     if (m.byHand) p.textContent = `You marked it right at ${m.at}.`; else if (m.heard) { if (m.status === 'different') { p.className = 'voiced'; p.append(el('small', `Heard instead, at ${m.at}`)); } else p.append(`${m.at}: “`); p.append(marked(m.heard, m.differences.map((x) => x.voiced || '')), m.status === 'different' ? '' : '”', m.status === 'unsure' ? ` ${UNSURE}` : ''); } if (p.childNodes.length) d.append(p); if (earlier(m)) d.append(el('p', earlier(m), 'was'));
-    if (on && m.status !== 'said') { const a = el('div', undefined, 'do'), s = el('button', 'Let the phone say it'); s.dataset.k = `say:${i}`; s.setAttribute('aria-label', `${s.textContent}: ${t}`); s.onclick = () => cry(m.status === 'different' ? 'stop' : 'ask', i); const r = el('button', 'They said it right'); r.dataset.k = `ok:${i}`; r.setAttribute('aria-label', `They said it right: ${t}`); r.onclick = () => { marks[i] = { ...blank(), status: 'said', byHand: true, at: clock(), was: wrongs(marks[i]), before: { ...marks[i], before: undefined } }; remember(); draw(); refocus(`row:${i}`); tell(`You marked it right: ${t}`); }; a.append(s, r); d.append(a); }
-    if (on && m.byHand && m.before) { const a = el('div', undefined, 'do'), u = el('button', 'Undo'); u.dataset.k = `undo:${i}`; u.setAttribute('aria-label', `Undo, it was not said right: ${t}`); u.onclick = () => { marks[i] = m.before; remember(); draw(); refocus(`row:${i}`); tell(`${NAME[m.before.status][1]}: ${t}`); }; a.append(u); d.append(a); } return d; });
+    if (on && m.status !== 'said') { const a = el('div', undefined, 'do'), s = el('button', 'Let the phone say it'); s.dataset.k = `say:${i}`; s.setAttribute('aria-label', `${s.textContent}: ${t}`); s.onclick = () => cry(visit.marks[i].status === 'different' ? 'stop' : 'ask', i); const r = el('button', 'They said it right'); r.dataset.k = `ok:${i}`; r.setAttribute('aria-label', `They said it right: ${t}`); r.onclick = () => { const k = visit.marks; k[i] = { ...blank(), status: 'said', byHand: true, at: clock(), was: wrongs(k[i]), before: { ...k[i], before: undefined } }; remember(); draw(); refocus(`row:${i}`); tell(`You marked it right: ${t}`); }; a.append(s, r); d.append(a); }
+    if (on && m.byHand && m.before) { const a = el('div', undefined, 'do'), u = el('button', 'Undo'); u.dataset.k = `undo:${i}`; u.setAttribute('aria-label', `Undo, it was not said right: ${t}`); u.onclick = () => { const k = visit.marks, { before } = k[i]; if (!before) return; k[i] = before; remember(); draw(); refocus(`row:${i}`); tell(`${NAME[before.status][1]}: ${t}`); }; a.append(u); d.append(a); } return d; });
   // on a phone the line that went wrong comes first, so its button is on the screen without scrolling
-  if (narrow.matches) rows.sort((a, b) => b.classList.contains('no') - a.classList.contains('no')); $('status').replaceChildren(...rows);
+  if (narrow.matches) rows.sort((a, b) => b.classList.contains('no') - a.classList.contains('no')); rowsInto($('status'), rows);
   // words about one of the lines stand under that line, so here is only the rest
   const also = heard.filter((h) => h.note); $('heard').replaceChildren(...also.slice(-6).reverse().map((h) => { const li = el('li'); const top = [h.at, h.note].filter(Boolean).join(' · '); if (top) li.append(el('small', top)); li.append(h.text); return li; })); if (!also.length) $('heard').append(el('li', heard.length ? 'Nothing else so far.' : 'Waiting for a voice.')); $('key').hidden = on; $('heard').hidden = !on; $('earTitle').textContent = on ? 'Also heard in the room' : 'What you will see';
 }
@@ -293,7 +301,7 @@ function drawAfter() {
 $('copy').onclick = async () => { try { await navigator.clipboard.writeText(report()); $('afterNote').textContent = 'Copied.'; } catch { $('afterNote').textContent = 'The browser did not allow copying. Print it instead.'; } }; $('print').onclick = () => print();
 /** A fresh page, so no line stays in a window, a voice or a video. Other tabs of this browser are erased too. Only the note that a code was once opened here stays:
  *  its address is still in the browser's history, so every later erase has to say so too. */
-const tabs = window.BroadcastChannel ? new BroadcastChannel('chilmark') : null; function wipe() { stopEar(true); closeCamera(); played?.pause(); lines = []; visit = real = null; try { localStorage.removeItem(KEY); localStorage.removeItem(VOICE); localStorage.removeItem(FIRST); sessionStorage.removeItem(NOW); } catch { /* nothing was kept */ } $('typed').value = ''; history.replaceState({ erased: true }, '', '#lines'); location.reload(); } if (tabs) tabs.onmessage = (e) => { if (e.data === 'erase') wipe(); };
+const tabs = window.BroadcastChannel ? new BroadcastChannel('chilmark') : null; function wipe() { stopEar(true); closeCamera(); played?.pause(); lines = []; visit = real = null; try { localStorage.removeItem(KEY); localStorage.removeItem(VOICE); localStorage.removeItem(FIRST); sessionStorage.removeItem(NOW); } catch { /* nothing was kept */ } $('typed').value = ''; leaf('#lines', { erased: true }); location.reload(); } if (tabs) tabs.onmessage = (e) => { if (e.data === 'erase') wipe(); };
 const reread = () => { gone = null; lines = load(); if (editing >= 0) { editing = -1; asking(false); } draw(); }; addEventListener('storage', (e) => { if (e.key === KEY || e.key === null) reread(); });
 let sure = 0; $('erase').onclick = (e) => { if (Date.now() - sure < 700) return; if (Date.now() - sure > 4000) { sure = Date.now(); e.target.textContent = 'Press again to erase'; setTimeout(() => { e.target.textContent = 'Erase my lines and this visit'; }, 4000); return; } sure = 0; e.target.textContent = 'Erase my lines and this visit'; tabs?.postMessage('erase'); wipe(); };
 /** Leaving the page closes the microphone. The browser may bring this same page back with its Back button, and then it has to say so. */
@@ -307,14 +315,14 @@ $('sendClose').onclick = () => $('send').close();
 /** Opened with that code. The lines are shown first: whatever is on the list counts as checked by the person. */
 let coming = [];
 function arrive() {
-  if (location.hash === '#try') return history.replaceState(null, '', '#room');   // the first page's button
-  const s = /^#take=([\w-]+)$/.exec(location.hash)?.[1]; if (!s) return; history.replaceState(null, '', '#lines'); try { localStorage.setItem(SCAN, '1'); } catch { /* then it is not mentioned */ }
+  if (location.hash === '#try') return leaf('#room');   // the first page's button
+  const s = /^#take=([\w-]+)$/.exec(location.hash)?.[1]; if (!s) return; leaf('#lines'); try { localStorage.setItem(SCAN, '1'); } catch { /* then it is not mentioned */ }
   const all = unpack(s).map((t) => t.replace(/\s+/g, ' ').trim()).filter((t, i, a) => WORDS.test(t) && t.length <= LONG && a.indexOf(t) === i), fresh = all.filter((t) => !lines.some((x) => x.toLowerCase() === t.toLowerCase())), n = (coming = fresh.slice(0, MAX - lines.length)).length;
   $('takeTitle').textContent = n ? 'Save these lines on this phone?' : fresh.length ? 'There is no room for them here.' : all.length ? 'These lines are already here.' : 'There are no lines in that code.'; $('takeList').replaceChildren(...coming.map((t) => el('li', t))); $('takeList').hidden = !n;
   $('takeNote').textContent = n && n === fresh.length ? 'Read them first. Your interpreter is checked against these words.' : fresh.length ? `${MAX} lines is the most${n ? `, so only ${n === 1 ? 'this one fits' : 'these fit'}` : '. Remove some, then scan again'}.` : ''; $('takeYes').hidden = !n; $('takeNo').textContent = n ? 'Not now' : 'Close'; if (!$('take').open) $('take').showModal();
 }
 $('takeNo').onclick = () => $('take').close(); $('takeYes').onclick = () => { lines.push(...coming); coming.forEach(join); keep(); $('take').close(); draw(); order(); tell(`Saved: ${coming.join(' ')}`); $('lines').querySelector('h1').focus({ preventScroll: true }); };
-const erased = Boolean(history.state?.erased); if (erased) history.replaceState(null, '', '#lines'); arrive(); go(location.hash.slice(1) || 'lines', false);
+const erased = Boolean(history.state?.erased); if (erased) leaf('#lines'); arrive(); if (!VIEWS.includes(location.hash.slice(1))) leaf('#lines'); go(location.hash.slice(1), false);
 if (erased) {
   // a page can't take its own address out of the browser's history, and the address of a scanned code holds the lines
   let scanned = false; try { scanned = Boolean(localStorage.getItem(SCAN)); } catch { /* nothing was kept */ }
