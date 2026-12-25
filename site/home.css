@@ -155,4 +155,4 @@ summary small{display:block;font:500 16px/1.4 Figtree;letter-spacing:0;color:var
 .caps .cc{text-wrap:balance}@media(min-width:861px){.caps.long{--cc:clamp(21px,2.15vw,33px)}.caps.long .cc+.cc{margin-top:12px}}
 /* round 16 */
 .know h3+p+h3{margin-top:30px}.look .two,.look .two[aria-live]{min-height:0}.cc[hidden]{display:none}@media(min-width:981px){.look .two{min-height:176px}.last .vid{translate:0 30px}.end{overflow:hidden}}
-@media(max-width:600px){#room .lines{display:none}.look .vo:not([hidden]){display:block}.look .two{min-height:176px}}
+@media(max-width:600px){#room .said{order:1}#room .table{order:2;margin:30px 0 0}#room .rh{order:0}#room .ln,#room .ln.no{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:13px 0 14px;align-items:center}#room .ln b{font-size:20px}#room .ln em{font-size:15px;padding:7px 11px}#room .ln.late small{grid-column:1/-1}.look .vo:not([hidden]){display:block}.look .two{min-height:176px}}

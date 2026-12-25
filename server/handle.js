@@ -9,7 +9,9 @@ export const READ_SECONDS = 27; // a call is hung up by the server after this, w
 const PLAIN = { 'X-Content-Type-Options': 'nosniff', 'X-Robots-Tag': 'noindex' };
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...PLAIN } });
 class Stop extends Error { constructor(status, code, message) { super(message); this.status = status; this.code = code; } }
-const FULL = { day: ['Today’s live checks are used up. Dana’s visit still plays, and live checks are back at 7 PM Eastern.', 429], visitor: ['You have used today’s live checks. Dana’s visit still plays, and yours are back at 7 PM Eastern.', 429], counter: ['Live checks are resting for a moment. Try again in a minute.', 503] };
+/** What is used up, and what still works without it. day: for everybody. visitor: for this connection. */
+const SPENT = { read: ['The camera has read all the lines it can today.', 'You have used today’s camera readings.', 'Type your line instead. The camera is back'], sign: ['No more lines can be signed back today.', 'You have used today’s lines in ASL.', 'Your line is saved all the same. This is back'], speak: ['Today’s voice is used up.', 'You have used today’s voice.', 'Show them the screen. The voice is back'], hear: ['Today’s live checks are used up.', 'You have used today’s live checks.', 'They are back'] };
+const spent = (kind, limit) => { if (limit === 'counter') return ['The live service is resting for a moment. Try again in a minute.', 503]; const [day, mine, then] = SPENT[kind] || SPENT.hear; return [`${limit === 'day' ? day : mine} ${then} at 7 PM Eastern.`, 429]; };
 
 const text = (v, max, what) => { if (typeof v !== 'string' || !v.trim()) throw new Stop(400, 'empty', `Missing ${what}.`); const s = v.replace(/\s+/g, ' ').trim(); if (s.length > max) throw new Stop(400, 'too_long', `That ${what} is too long. Keep it under ${max} characters.`); return s; };
 const lineList = (v) => { if (!Array.isArray(v) || !v.length || v.length > MAX.lines) throw new Stop(400, 'lines', `Send 1 to ${MAX.lines} lines.`); return v.map((l) => text(l, MAX.line, 'line')); };
@@ -18,7 +20,7 @@ const time = (p, ms, message) => { let t; return Promise.race([p, new Promise((_
 /** Workers AI now and then drops a request. One more try, then an honest answer. When the free day of the models is over (4006), trying again helps nobody. */
 async function ai(env, model, input, message) {
   const go = () => time(env.AI.run(model, input), 12000, message);
-  const over = (e) => { if (e instanceof Stop) throw e; if (/\b4006\b|daily free allocation/.test(e?.message)) throw new Stop(429, 'limit_day', FULL.day[0]); };
+  const over = (e) => { if (e instanceof Stop) throw e; if (/\b4006\b|daily free allocation/.test(e?.message)) throw new Stop(429, 'limit_day', spent('hear', 'day')[0]); };
   return go().catch((e) => { over(e); return go(); }).catch((e) => { over(e); console.error('chilmark ai', e?.name); throw new Stop(503, 'ai', message); });
 }
 async function llm(env, messages) {
@@ -108,7 +110,7 @@ export async function handle(req, env, io) {
     const job = path === 'hear' ? await hearRoom(await sent.formData().catch(() => { throw new Stop(400, 'form', 'Send the sound and the lines as a form.'); }), env) : { kind: KINDS.get(path) }, body = path === 'hear' ? null : await sent.json().catch(() => null);
     if (path !== 'hear' && (!body || typeof body !== 'object')) throw new Stop(400, 'json', 'That could not be read.');
     const line = path === 'speak' || path === 'sign' ? text(body.text, MAX.line, 'line') : '', who = job.kind && await visitor(req.headers.get('CF-Connecting-IP') || 'local', env.SALT, io.now());
-    if (job.kind) { const t = await take(env, job.kind, who, io.now(), job.n); if (!t.ok) throw new Stop(FULL[t.limit][1], 'limit_' + t.limit, FULL[t.limit][0]); }
+    if (job.kind) { const t = await take(env, job.kind, who, io.now(), job.n); if (!t.ok) { const [message, status] = spent(job.kind, t.limit); throw new Stop(status, 'limit_' + t.limit, message); } }
     if (path === 'hear') return json(await job.run());
     if (path === 'camera') return json(await camera(env, io).catch(async (e) => { await give(env, 'read', who, io.now()).catch(() => {}); throw e; }));
     if (path === 'call') return json(await call(env, body, io));

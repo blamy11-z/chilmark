@@ -62,17 +62,17 @@ Then plain code decides (`core/listen.js`, `core/compare.js`). Numbers and left 
 
 Your lines are saved only in your browser. What leaves it, and when:
 
-- **At home:** the camera picture goes to Sign-Speak while it reads you, and so does a line you want signed back.
+- **At home:** the camera picture goes to Sign-Speak while it reads you, and so does a line you want signed back. [Its policy](https://www.sign-speak.com/legal/privacy) lets it keep what it gets and train its own AI on it. A typed line isn't sent.
 - **In the room:** nothing is heard before you showed the card "Is it OK if my phone listens?" and pressed "They agreed". Then each bit of sound goes to the server together with your lines. Whisper and Llama run on Cloudflare Workers AI. What is said after a pause goes there once more with the line before it, to see whether it takes the line back.
 - **When you press "Let the phone say it":** that line goes to Sign-Speak for its voice, a woman's or a man's. The opening words you chose, "Please stop. That's not what I signed." or "One moment, please. That's not what I signed.", are already on the phone, so it speaks up at once and the line follows. Dana's four sample lines and the interpreter in the practice visit are recordings made with Gemini.
 
-- **From a computer to your phone:** "My lines" shows a QR code, drawn in the browser (`site/qr.js`). The lines are inside the code, after the `#` of the address, so our server never gets them. The phone shows them and saves them only when you say so.
+- **From a computer to your phone:** "My lines" shows a QR code, drawn in the browser (`site/qr.js`). The lines are inside the code, after the `#` of the address, so moving them sends nothing to our server. The phone shows them and saves them only when you say so. That address stays in the phone's browser history, and after "Erase" the page says to clear it there.
 
 Our server stores and logs none of it. To stop abuse it counts uses per day under a hash of the internet address that changes daily, and the counts are deleted after two days. "Erase my lines and this visit" clears the lines and the visit in every open tab.
 
 ## The trial is small
 
-It runs on free quotas: 60 bits of speech a day for one internet connection, so people on the same Wi-Fi share them, and 150 for everybody together. They start again at midnight UTC, 7 PM Eastern. When they run out, the microphone goes off, the page says so, and the practice visit still plays with recorded answers. A real service needs a paid quota.
+It runs on free quotas: 60 bits of speech a day for one internet connection, so people on the same Wi-Fi share them, and 150 for everybody together. The camera reads 8 lines a day for one connection and 22 for everybody, and signs back 8 and 50. They start again at midnight UTC, 7 PM Eastern. When the speech runs out, the microphone goes off, the whole screen says so, and the practice visit still plays with recorded answers. When the camera runs out, a line can be typed. If the connection drops during a visit, the whole screen says that nothing is being checked, until it works again. A real service needs a paid quota.
 
 ## Run it
 
