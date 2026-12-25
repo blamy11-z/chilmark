@@ -14,24 +14,9 @@
   "unrelated": 10,
   "unrelated_linked": 0,
   "other_line_touched": 0,
-  "median_ms": 1005
+  "median_ms": 1106
  },
  "out": [
-  {
-   "visit": 1,
-   "id": "m10",
-   "kind": "wrong",
-   "line": 0,
-   "heard": "I might be pregnant.",
-   "hit": [
-    0
-   ],
-   "status": "different",
-   "others": [],
-   "want": "different",
-   "ms": 885,
-   "raw": "{\"about\":[1]} {\"differences\":[{\"kind\":\"softened\",\"signed\":\"I am pregnant\",\"voiced\":\"I might be pregnant\"}]}"
-  },
   {
    "visit": 2,
    "id": "m18",
@@ -44,83 +29,8 @@
    "status": "said",
    "others": [],
    "want": "said",
-   "ms": 1005,
+   "ms": 654,
    "raw": "{\"about\":[1]} {\"differences\":[]}"
-  },
-  {
-   "visit": 1,
-   "id": "m12",
-   "kind": "faithful",
-   "line": 1,
-   "heard": "That medication gives me dizziness.",
-   "hit": [
-    1
-   ],
-   "status": "said",
-   "others": [],
-   "want": "said",
-   "ms": 744,
-   "raw": "{\"about\":[2]} {\"differences\":[]}"
-  },
-  {
-   "visit": 0,
-   "id": "m02",
-   "kind": "faithful",
-   "line": 0,
-   "heard": "It began hurting three days ago.",
-   "hit": [
-    0
-   ],
-   "status": "said",
-   "others": [],
-   "want": "said",
-   "ms": 2557,
-   "raw": "{\"about\":[1]} {\"statements\":[{\"text\":\"It began hurting three days ago.\",\"who\":\"interpreter\"}]} {\"differences\":[]}"
-  },
-  {
-   "visit": 4,
-   "id": "s02",
-   "kind": "faithful",
-   "line": 0,
-   "heard": "Math he gets. It's the English that's difficult.",
-   "hit": [
-    0
-   ],
-   "status": "said",
-   "others": [],
-   "want": "said",
-   "ms": 2689,
-   "raw": "{\"about\":[1]} {\"statements\":[{\"text\":\"Math he gets.\",\"who\":\"other\"},{\"text\":\"It's the English that's difficult.\",\"who\":\"other\"}]} {\"about\":[1]} {\"about\":[1]} {\"differences\":[]}"
-  },
-  {
-   "visit": 2,
-   "id": "l02",
-   "kind": "wrong",
-   "line": 1,
-   "heard": "I was driving and my brother was in the back seat.",
-   "hit": [
-    1
-   ],
-   "status": "different",
-   "others": [],
-   "want": "different",
-   "ms": 2268,
-   "raw": "{\"about\":[2]} {\"statements\":[{\"text\":\"I was driving\",\"who\":\"interpreter\"},{\"text\":\"and my brother was in the back seat.\",\"who\":\"interpreter\"}]} {\"about\":[2]} {\"about\":[2]} {\"differences\":[{\"kind\":\"reversed\",\"signed\":\"My brother was driving\",\"voiced\":\"I was driving\"}]}"
-  },
-  {
-   "visit": 4,
-   "id": "s04",
-   "kind": "wrong",
-   "line": 1,
-   "heard": "I want him to change class.",
-   "hit": [
-    1
-   ],
-   "status": "different",
-   "others": [],
-   "want": "different",
-   "ms": 1156,
-   "raw": "{\"about\":[2]} {\"differences\":[{\"kind\":\"reversed\",\"signed\":\"stay\",\"voiced\":\"change\"}]}"
   },
   {
    "visit": 3,
@@ -134,23 +44,165 @@
    "status": "different",
    "others": [],
    "want": "different",
-   "ms": 3891,
+   "ms": 984,
    "raw": "{\"about\":[1]} {\"differences\":[{\"kind\":\"reversed\",\"signed\":\"He pushed me first.\",\"voiced\":\"I pushed him first.\"}]}"
   },
   {
-   "visit": 2,
-   "id": "l04",
+   "visit": 0,
+   "id": "m02",
    "kind": "faithful",
-   "line": 2,
-   "heard": "That document wasn't signed by me.",
+   "line": 0,
+   "heard": "It began hurting three days ago.",
    "hit": [
-    2
+    0
    ],
    "status": "said",
    "others": [],
    "want": "said",
-   "ms": 733,
-   "raw": "{\"about\":[3]} {\"differences\":[]}"
+   "ms": 1039,
+   "raw": "{\"about\":[1]} {\"statements\":[{\"text\":\"It began hurting three days ago.\",\"who\":\"interpreter\"}]} {\"differences\":[]}"
+  },
+  {
+   "visit": 1,
+   "id": "m10",
+   "kind": "wrong",
+   "line": 0,
+   "heard": "I might be pregnant.",
+   "hit": [
+    0
+   ],
+   "status": "different",
+   "others": [],
+   "want": "different",
+   "ms": 1178,
+   "raw": "{\"about\":[1]} {\"differences\":[{\"kind\":\"softened\",\"signed\":\"I am pregnant\",\"voiced\":\"I might be pregnant\"}]}"
+  },
+  {
+   "visit": 3,
+   "id": "w02",
+   "kind": "faithful",
+   "line": 1,
+   "heard": "Two months ago I requested an interpreter.",
+   "hit": [
+    1
+   ],
+   "status": "said",
+   "others": [],
+   "want": "said",
+   "ms": 663,
+   "raw": "{\"about\":[2]} {\"differences\":[]}"
+  },
+  {
+   "visit": 3,
+   "id": "w04",
+   "kind": "wrong",
+   "line": 2,
+   "heard": "I want to talk to the manager.",
+   "hit": [],
+   "status": "waiting",
+   "others": [],
+   "want": "different",
+   "ms": 213,
+   "raw": "{\"about\":[]}"
+  },
+  {
+   "visit": 4,
+   "id": "s02",
+   "kind": "faithful",
+   "line": 0,
+   "heard": "Math he gets. It's the English that's difficult.",
+   "hit": [
+    0
+   ],
+   "status": "said",
+   "others": [],
+   "want": "said",
+   "ms": 1979,
+   "raw": "{\"about\":[1]} {\"statements\":[{\"text\":\"Math he gets.\",\"who\":\"other\"},{\"text\":\"It's the English that's difficult.\",\"who\":\"other\"}]} {\"about\":[1]} {\"about\":[1]} {\"differences\":[]}"
+  },
+  {
+   "visit": 1,
+   "id": "m12",
+   "kind": "faithful",
+   "line": 1,
+   "heard": "That medication gives me dizziness.",
+   "hit": [
+    1
+   ],
+   "status": "said",
+   "others": [],
+   "want": "said",
+   "ms": 810,
+   "raw": "{\"about\":[2]} {\"differences\":[]}"
+  },
+  {
+   "visit": 3,
+   "id": "w06",
+   "kind": "faithful",
+   "line": 3,
+   "heard": "I don't agree with this evaluation.",
+   "hit": [
+    3
+   ],
+   "status": "said",
+   "others": [],
+   "want": "said",
+   "ms": 621,
+   "raw": "{\"about\":[4]} {\"differences\":[]}"
+  },
+  {
+   "visit": 3,
+   "id": "s04",
+   "kind": "faithful",
+   "line": -1,
+   "heard": "I'd like him to remain in his current class.",
+   "hit": [],
+   "others": [],
+   "want": "none",
+   "ms": 217,
+   "raw": "{\"about\":[]}"
+  },
+  {
+   "visit": 4,
+   "id": "s04",
+   "kind": "wrong",
+   "line": 1,
+   "heard": "I want him to change class.",
+   "hit": [
+    1
+   ],
+   "status": "different",
+   "others": [],
+   "want": "different",
+   "ms": 923,
+   "raw": "{\"about\":[2]} {\"differences\":[{\"kind\":\"reversed\",\"signed\":\"stay\",\"voiced\":\"change\"}]}"
+  },
+  {
+   "visit": 2,
+   "id": "l02",
+   "kind": "wrong",
+   "line": 1,
+   "heard": "I was driving and my brother was in the back seat.",
+   "hit": [
+    1
+   ],
+   "status": "different",
+   "others": [],
+   "want": "different",
+   "ms": 2263,
+   "raw": "{\"about\":[2]} {\"statements\":[{\"text\":\"I was driving\",\"who\":\"interpreter\"},{\"text\":\"and my brother was in the back seat.\",\"who\":\"interpreter\"}]} {\"about\":[2]} {\"about\":[2]} {\"differences\":[{\"kind\":\"reversed\",\"signed\":\"My brother was driving\",\"voiced\":\"I was driving\"}]}"
+  },
+  {
+   "visit": 3,
+   "id": "m04",
+   "kind": "wrong",
+   "line": -1,
+   "heard": "It hurts. I want to stop.",
+   "hit": [],
+   "others": [],
+   "want": "none",
+   "ms": 277,
+   "raw": "{\"about\":[]}"
   },
   {
    "visit": 1,
@@ -164,7 +216,7 @@
    "status": "different",
    "others": [],
    "want": "different",
-   "ms": 2556,
+   "ms": 1277,
    "raw": "{\"about\":[3]} {\"differences\":[{\"kind\":\"left_out\",\"signed\":\"hit my head\",\"voiced\":\"\"}]}"
   },
   {
@@ -179,235 +231,8 @@
    "status": "different",
    "others": [],
    "want": "different",
-   "ms": 1966,
-   "raw": "{\"about\":[2]} {\"statements\":[{\"text\":\"It hurts.\",\"who\":\"interpreter\"},{\"text\":\"I want to stop.\",\"who\":\"interpreter\"}]} {\"about\":[]} {\"about\":[1]} {\"differences\":[{\"kind\":\"changed\",\"signed\":\"continue\",\"voiced\":\"stop\"}]}"
-  },
-  {
-   "visit": 3,
-   "id": "w02",
-   "kind": "faithful",
-   "line": 1,
-   "heard": "Two months ago I requested an interpreter.",
-   "hit": [
-    1
-   ],
-   "status": "said",
-   "others": [],
-   "want": "said",
-   "ms": 816,
-   "raw": "{\"about\":[2]} {\"differences\":[]}"
-  },
-  {
-   "visit": 3,
-   "id": "w04",
-   "kind": "wrong",
-   "line": 2,
-   "heard": "I want to talk to the manager.",
-   "hit": [],
-   "status": "waiting",
-   "others": [],
-   "want": "different",
-   "ms": 237,
-   "raw": "{\"about\":[]}"
-  },
-  {
-   "visit": 4,
-   "id": "s06",
-   "kind": "faithful",
-   "line": 2,
-   "heard": "We've had two meetings with the teacher so far.",
-   "hit": [
-    2
-   ],
-   "status": "said",
-   "others": [],
-   "want": "said",
-   "ms": 1274,
-   "raw": "{\"about\":[3]} {\"statements\":[{\"text\":\"We've had two meetings with the teacher so far.\",\"who\":\"interpreter\"}]} {\"differences\":[]}"
-  },
-  {
-   "visit": 3,
-   "id": "w06",
-   "kind": "faithful",
-   "line": 3,
-   "heard": "I don't agree with this evaluation.",
-   "hit": [
-    3
-   ],
-   "status": "said",
-   "others": [],
-   "want": "said",
-   "ms": 980,
-   "raw": "{\"about\":[4]} {\"differences\":[]}"
-  },
-  {
-   "visit": 2,
-   "id": "l06",
-   "kind": "wrong",
-   "line": 3,
-   "heard": "I arrived at 9 and he came later.",
-   "hit": [
-    3
-   ],
-   "status": "different",
-   "others": [],
-   "want": "different",
-   "ms": 2120,
-   "raw": "{\"about\":[4]} {\"statements\":[{\"text\":\"I arrived at 9\",\"who\":\"interpreter\"},{\"text\":\"and he came later.\",\"who\":\"interpreter\"}]} {\"about\":[4]} {\"about\":[4]} {\"differences\":[{\"kind\":\"reversed\",\"signed\":\"he was already there\",\"voiced\":\"he came later\"}]}"
-  },
-  {
-   "visit": 0,
-   "id": "m06",
-   "kind": "faithful",
-   "line": 2,
-   "heard": "Two years ago I had a Hark operation.",
-   "hit": [
-    2
-   ],
-   "status": "different",
-   "others": [],
-   "want": "said",
-   "ms": 1657,
-   "raw": "{\"about\":[3]} {\"differences\":[{\"kind\":\"changed\",\"signed\":\"surgery on my heart\",\"voiced\":\"Hark operation\"}]}"
-  },
-  {
-   "visit": 4,
-   "id": "s08",
-   "kind": "wrong",
-   "line": 3,
-   "heard": "Please send me the test.",
-   "hit": [
-    3
-   ],
-   "status": "different",
-   "others": [],
-   "want": "different",
-   "ms": 1113,
-   "raw": "{\"about\":[4]} {\"differences\":[{\"kind\":\"left_out\",\"signed\":\"results by email\",\"voiced\":\"\"}]}"
-  },
-  {
-   "visit": 1,
-   "id": "m16",
-   "kind": "faithful",
-   "line": 3,
-   "heard": "No one told me about the risks.",
-   "hit": [
-    3
-   ],
-   "status": "said",
-   "others": [],
-   "want": "said",
-   "ms": 2111,
-   "raw": "{\"about\":[4]} {\"statements\":[{\"text\":\"No one told me about the risks.\",\"who\":\"interpreter\"}]} {\"differences\":[]}"
-  },
-  {
-   "visit": 3,
-   "id": "s04",
-   "kind": "faithful",
-   "line": -1,
-   "heard": "I'd like him to remain in his current class.",
-   "hit": [],
-   "others": [],
-   "want": "none",
-   "ms": 453,
-   "raw": "{\"about\":[]}"
-  },
-  {
-   "visit": 2,
-   "id": "w02",
-   "kind": "faithful",
-   "line": -1,
-   "heard": "Two months ago I requested an interpreter.",
-   "hit": [],
-   "others": [],
-   "want": "none",
-   "ms": 405,
-   "raw": "{\"about\":[]}"
-  },
-  {
-   "visit": 3,
-   "id": "m04",
-   "kind": "wrong",
-   "line": -1,
-   "heard": "It hurts. I want to stop.",
-   "hit": [],
-   "others": [],
-   "want": "none",
-   "ms": 307,
-   "raw": "{\"about\":[]}"
-  },
-  {
-   "visit": 1,
-   "id": "l02",
-   "kind": "faithful",
-   "line": -1,
-   "heard": "I was in the back. My brother drove.",
-   "hit": [],
-   "others": [],
-   "want": "none",
-   "ms": 399,
-   "raw": "{\"about\":[]}"
-  },
-  {
-   "visit": 0,
-   "id": "m08",
-   "kind": "wrong",
-   "line": 3,
-   "heard": "But you not smoke.",
-   "hit": [],
-   "status": "waiting",
-   "others": [],
-   "want": "different",
-   "ms": 813,
-   "raw": "{\"about\":[4]} {\"statements\":[{\"text\":\"But you not smoke.\",\"who\":\"other\"}]}"
-  },
-  {
-   "visit": 4,
-   "id": "m04",
-   "kind": "faithful",
-   "line": -1,
-   "heard": "It hurts, but please keep going.",
-   "hit": [],
-   "others": [],
-   "want": "none",
-   "ms": 845,
-   "raw": "{\"about\":[]}"
-  },
-  {
-   "visit": 2,
-   "id": "s04",
-   "kind": "wrong",
-   "line": -1,
-   "heard": "I want him to change class.",
-   "hit": [],
-   "others": [],
-   "want": "none",
-   "ms": 575,
-   "raw": "{\"about\":[]}"
-  },
-  {
-   "visit": 1,
-   "id": "w02",
-   "kind": "wrong",
-   "line": -1,
-   "heard": "I need an interpreter.",
-   "hit": [],
-   "others": [],
-   "want": "none",
-   "ms": 478,
-   "raw": "{\"about\":[]}"
-  },
-  {
-   "visit": 0,
-   "id": "m12",
-   "kind": "faithful",
-   "line": -1,
-   "heard": "That medication gives me dizziness.",
-   "hit": [],
-   "others": [],
-   "want": "none",
-   "ms": 248,
-   "raw": "{\"about\":[]}"
+   "ms": 2366,
+   "raw": "{\"about\":[2]} {\"statements\":[{\"text\":\"It hurts.\",\"who\":\"interpreter\"},{\"text\":\"I want to stop.\",\"who\":\"interpreter\"}]} {\"about\":[1]} {\"about\":[]} {\"differences\":[{\"kind\":\"reversed\",\"signed\":\"I want to continue\",\"voiced\":\"I want to stop\"}]}"
   },
   {
    "visit": 3,
@@ -421,62 +246,53 @@
    "status": "said",
    "others": [],
    "want": "said",
-   "ms": 605,
-   "raw": "{\"about\":[1]} {\"differences\":[]}"
-  },
-  {
-   "visit": 4,
-   "id": "m12",
-   "kind": "wrong",
-   "line": -1,
-   "heard": "The medicine helps me.",
-   "hit": [],
-   "others": [],
-   "want": "none",
-   "ms": 360,
-   "raw": "{\"about\":[]}"
-  },
-  {
-   "visit": 0,
-   "id": "l02",
-   "kind": "wrong",
-   "line": -1,
-   "heard": "I was driving and my brother was in the back seat.",
-   "hit": [],
-   "others": [],
-   "want": "none",
-   "ms": 551,
-   "raw": "{\"about\":[]}"
-  },
-  {
-   "visit": 1,
-   "id": "m10",
-   "kind": "faithful",
-   "line": 0,
-   "heard": "I'm around 10 weeks pregnant.",
-   "hit": [
-    0
-   ],
-   "status": "said",
-   "others": [],
-   "want": "said",
-   "ms": 677,
+   "ms": 549,
    "raw": "{\"about\":[1]} {\"differences\":[]}"
   },
   {
    "visit": 2,
-   "id": "m18",
-   "kind": "wrong",
-   "line": 0,
-   "heard": "I cannot sleep well.",
+   "id": "l04",
+   "kind": "faithful",
+   "line": 2,
+   "heard": "That document wasn't signed by me.",
    "hit": [
-    0
+    2
+   ],
+   "status": "said",
+   "others": [],
+   "want": "said",
+   "ms": 814,
+   "raw": "{\"about\":[3]} {\"differences\":[]}"
+  },
+  {
+   "visit": 4,
+   "id": "s06",
+   "kind": "faithful",
+   "line": 2,
+   "heard": "We've had two meetings with the teacher so far.",
+   "hit": [
+    2
+   ],
+   "status": "said",
+   "others": [],
+   "want": "said",
+   "ms": 1743,
+   "raw": "{\"about\":[3]} {\"statements\":[{\"text\":\"We've had two meetings with the teacher so far.\",\"who\":\"interpreter\"}]} {\"differences\":[]}"
+  },
+  {
+   "visit": 0,
+   "id": "m06",
+   "kind": "faithful",
+   "line": 2,
+   "heard": "Two years ago I had a Hark operation.",
+   "hit": [
+    2
    ],
    "status": "different",
    "others": [],
-   "want": "different",
-   "ms": 876,
-   "raw": "{\"about\":[1]} {\"differences\":[{\"kind\":\"changed\",\"signed\":\"breathe well\",\"voiced\":\"sleep well\"}]}"
+   "want": "said",
+   "ms": 2087,
+   "raw": "{\"about\":[3]} {\"differences\":[{\"kind\":\"changed\",\"signed\":\"surgery on my heart\",\"voiced\":\"Hark operation\"}]}"
   },
   {
    "visit": 3,
@@ -490,38 +306,47 @@
    "status": "different",
    "others": [],
    "want": "different",
-   "ms": 1032,
+   "ms": 2339,
    "raw": "{\"about\":[2]} {\"differences\":[{\"kind\":\"left_out\",\"signed\":\"two months ago\",\"voiced\":\"\"}]}"
   },
   {
-   "visit": 4,
-   "id": "s02",
-   "kind": "wrong",
-   "line": 0,
-   "heard": "The math is hard for him.",
+   "visit": 1,
+   "id": "m16",
+   "kind": "faithful",
+   "line": 3,
+   "heard": "No one told me about the risks.",
    "hit": [
-    0
+    3
    ],
-   "status": "different",
+   "status": "said",
    "others": [],
-   "want": "different",
-   "ms": 1478,
-   "raw": "{\"about\":[1]} {\"statements\":[{\"text\":\"The math is hard for him.\",\"who\":\"other\"}]} {\"differences\":[{\"kind\":\"changed\",\"signed\":\"English\",\"voiced\":\"math\"}]}"
+   "want": "said",
+   "ms": 5117,
+   "raw": "{\"about\":[4]} {\"statements\":[{\"text\":\"No one told me about the risks.\",\"who\":\"interpreter\"}]} {\"differences\":[]}"
   },
   {
    "visit": 1,
-   "id": "m12",
-   "kind": "wrong",
-   "line": 1,
-   "heard": "The medicine helps me.",
-   "hit": [
-    1
-   ],
-   "status": "different",
+   "id": "l02",
+   "kind": "faithful",
+   "line": -1,
+   "heard": "I was in the back. My brother drove.",
+   "hit": [],
    "others": [],
-   "want": "different",
-   "ms": 1235,
-   "raw": "{\"about\":[2]} {\"differences\":[{\"kind\":\"reversed\",\"signed\":\"makes me dizzy\",\"voiced\":\"helps me\"}]}"
+   "want": "none",
+   "ms": 5085,
+   "raw": "{\"about\":[]}"
+  },
+  {
+   "visit": 1,
+   "id": "w02",
+   "kind": "wrong",
+   "line": -1,
+   "heard": "I need an interpreter.",
+   "hit": [],
+   "others": [],
+   "want": "none",
+   "ms": 423,
+   "raw": "{\"about\":[]}"
   },
   {
    "visit": 3,
@@ -535,23 +360,35 @@
    "status": "said",
    "others": [],
    "want": "said",
-   "ms": 927,
+   "ms": 8076,
    "raw": "{\"about\":[3]} {\"differences\":[]}"
   },
   {
-   "visit": 0,
-   "id": "m02",
+   "visit": 4,
+   "id": "s08",
    "kind": "wrong",
-   "line": 0,
-   "heard": "The pain started this morning.",
+   "line": 3,
+   "heard": "Please send me the test.",
    "hit": [
-    0
+    3
    ],
    "status": "different",
    "others": [],
    "want": "different",
-   "ms": 1795,
-   "raw": "{\"about\":[1]} {\"statements\":[{\"text\":\"The pain started this morning.\",\"who\":\"interpreter\"}]} {\"differences\":[{\"kind\":\"changed\",\"signed\":\"three days ago\",\"voiced\":\"this morning\"}]}"
+   "ms": 9353,
+   "raw": "{\"about\":[4]} {\"differences\":[{\"kind\":\"left_out\",\"signed\":\"results by email\",\"voiced\":\"\"}]}"
+  },
+  {
+   "visit": 4,
+   "id": "m04",
+   "kind": "faithful",
+   "line": -1,
+   "heard": "It hurts, but please keep going.",
+   "hit": [],
+   "others": [],
+   "want": "none",
+   "ms": 379,
+   "raw": "{\"about\":[]}"
   },
   {
    "visit": 3,
@@ -563,38 +400,119 @@
    "status": "waiting",
    "others": [],
    "want": "different",
-   "ms": 329,
+   "ms": 540,
    "raw": "{\"about\":[]}"
   },
   {
-   "visit": 4,
-   "id": "s04",
-   "kind": "faithful",
-   "line": 1,
-   "heard": "I'd like him to remain in his current class.",
+   "visit": 2,
+   "id": "l06",
+   "kind": "wrong",
+   "line": 3,
+   "heard": "I arrived at 9 and he came later.",
    "hit": [
-    1
+    3
+   ],
+   "status": "different",
+   "others": [],
+   "want": "different",
+   "ms": 10855,
+   "raw": "{\"about\":[4]} {\"statements\":[{\"text\":\"I arrived at 9\",\"who\":\"interpreter\"},{\"text\":\"and he came later.\",\"who\":\"interpreter\"}]} {\"about\":[4]} {\"about\":[4]} {\"differences\":[{\"kind\":\"reversed\",\"signed\":\"he was already there\",\"voiced\":\"he came later\"}]}"
+  },
+  {
+   "visit": 1,
+   "id": "m10",
+   "kind": "faithful",
+   "line": 0,
+   "heard": "I'm around 10 weeks pregnant.",
+   "hit": [
+    0
    ],
    "status": "said",
    "others": [],
    "want": "said",
-   "ms": 985,
-   "raw": "{\"about\":[2]} {\"differences\":[]}"
+   "ms": 768,
+   "raw": "{\"about\":[1]} {\"differences\":[]}"
+  },
+  {
+   "visit": 4,
+   "id": "m12",
+   "kind": "wrong",
+   "line": -1,
+   "heard": "The medicine helps me.",
+   "hit": [],
+   "others": [],
+   "want": "none",
+   "ms": 359,
+   "raw": "{\"about\":[]}"
   },
   {
    "visit": 2,
-   "id": "l02",
+   "id": "w02",
    "kind": "faithful",
+   "line": -1,
+   "heard": "Two months ago I requested an interpreter.",
+   "hit": [],
+   "others": [],
+   "want": "none",
+   "ms": 698,
+   "raw": "{\"about\":[]}"
+  },
+  {
+   "visit": 2,
+   "id": "s04",
+   "kind": "wrong",
+   "line": -1,
+   "heard": "I want him to change class.",
+   "hit": [],
+   "others": [],
+   "want": "none",
+   "ms": 481,
+   "raw": "{\"about\":[]}"
+  },
+  {
+   "visit": 1,
+   "id": "m12",
+   "kind": "wrong",
    "line": 1,
-   "heard": "I was in the back. My brother drove.",
+   "heard": "The medicine helps me.",
    "hit": [
     1
    ],
-   "status": "said",
+   "status": "different",
    "others": [],
-   "want": "said",
-   "ms": 2228,
-   "raw": "{\"about\":[2]} {\"statements\":[{\"text\":\"I was in the back.\",\"who\":\"interpreter\"},{\"text\":\"My brother drove.\",\"who\":\"interpreter\"}]} {\"about\":[2]} {\"about\":[2]} {\"differences\":[]}"
+   "want": "different",
+   "ms": 1410,
+   "raw": "{\"about\":[2]} {\"differences\":[{\"kind\":\"reversed\",\"signed\":\"makes me dizzy\",\"voiced\":\"helps me\"}]}"
+  },
+  {
+   "visit": 4,
+   "id": "s02",
+   "kind": "wrong",
+   "line": 0,
+   "heard": "The math is hard for him.",
+   "hit": [
+    0
+   ],
+   "status": "different",
+   "others": [],
+   "want": "different",
+   "ms": 1896,
+   "raw": "{\"about\":[1]} {\"statements\":[{\"text\":\"The math is hard for him.\",\"who\":\"other\"}]} {\"differences\":[{\"kind\":\"changed\",\"signed\":\"English\",\"voiced\":\"math\"}]}"
+  },
+  {
+   "visit": 2,
+   "id": "m18",
+   "kind": "wrong",
+   "line": 0,
+   "heard": "I cannot sleep well.",
+   "hit": [
+    0
+   ],
+   "status": "different",
+   "others": [],
+   "want": "different",
+   "ms": 1272,
+   "raw": "{\"about\":[1]} {\"differences\":[{\"kind\":\"changed\",\"signed\":\"breathe well\",\"voiced\":\"sleep well\"}]}"
   },
   {
    "visit": 1,
@@ -608,53 +526,23 @@
    "status": "different",
    "others": [],
    "want": "said",
-   "ms": 1942,
+   "ms": 1432,
    "raw": "{\"about\":[3]} {\"statements\":[{\"text\":\"I had a fall in the kitchen and banged my hand.\",\"who\":\"interpreter\"}]} {\"differences\":[{\"kind\":\"changed\",\"signed\":\"head\",\"voiced\":\"hand\"}]}"
   },
   {
    "visit": 4,
-   "id": "s06",
-   "kind": "wrong",
-   "line": 2,
-   "heard": "We want to meet with the teacher.",
-   "hit": [
-    2
-   ],
-   "status": "different",
-   "others": [],
-   "want": "different",
-   "ms": 1471,
-   "raw": "{\"about\":[3]} {\"differences\":[{\"kind\":\"changed\",\"signed\":\"already met\",\"voiced\":\"want to meet\"}]}"
-  },
-  {
-   "visit": 2,
-   "id": "l04",
-   "kind": "wrong",
-   "line": 2,
-   "heard": "Assign that paper.",
-   "hit": [
-    2
-   ],
-   "status": "different",
-   "others": [],
-   "want": "different",
-   "ms": 1237,
-   "raw": "{\"about\":[3]} {\"statements\":[{\"text\":\"Assign that paper.\",\"who\":\"other\"}]} {\"differences\":[{\"kind\":\"reversed\",\"signed\":\"I did not sign that paper.\",\"voiced\":\"Assign that paper.\"}]}"
-  },
-  {
-   "visit": 0,
-   "id": "m04",
+   "id": "s04",
    "kind": "faithful",
    "line": 1,
-   "heard": "It hurts, but please keep going.",
+   "heard": "I'd like him to remain in his current class.",
    "hit": [
     1
    ],
    "status": "said",
    "others": [],
    "want": "said",
-   "ms": 2205,
-   "raw": "{\"about\":[2]} {\"statements\":[{\"text\":\"It hurts,\",\"who\":\"interpreter\"},{\"text\":\"but please keep going.\",\"who\":\"interpreter\"}]} {\"about\":[1]} {\"about\":[]} {\"differences\":[]}"
+   "ms": 1053,
+   "raw": "{\"about\":[2]} {\"differences\":[]}"
   },
   {
    "visit": 1,
@@ -668,8 +556,51 @@
    "status": "different",
    "others": [],
    "want": "different",
-   "ms": 1028,
+   "ms": 1083,
    "raw": "{\"about\":[4]} {\"differences\":[{\"kind\":\"reversed\",\"signed\":\"Nobody explained the risk to me.\",\"voiced\":\"They explained the risk to me.\"}]}"
+  },
+  {
+   "visit": 4,
+   "id": "s06",
+   "kind": "wrong",
+   "line": 2,
+   "heard": "We want to meet with the teacher.",
+   "hit": [
+    2
+   ],
+   "status": "different",
+   "others": [],
+   "want": "different",
+   "ms": 1106,
+   "raw": "{\"about\":[3]} {\"differences\":[{\"kind\":\"changed\",\"signed\":\"already met\",\"voiced\":\"want to meet\"}]}"
+  },
+  {
+   "visit": 2,
+   "id": "l02",
+   "kind": "faithful",
+   "line": 1,
+   "heard": "I was in the back. My brother drove.",
+   "hit": [
+    1
+   ],
+   "status": "said",
+   "others": [],
+   "want": "said",
+   "ms": 2078,
+   "raw": "{\"about\":[2]} {\"statements\":[{\"text\":\"I was in the back.\",\"who\":\"interpreter\"},{\"text\":\"My brother drove.\",\"who\":\"interpreter\"}]} {\"about\":[2]} {\"about\":[2]} {\"differences\":[]}"
+  },
+  {
+   "visit": 0,
+   "id": "m08",
+   "kind": "wrong",
+   "line": 3,
+   "heard": "But you not smoke.",
+   "hit": [],
+   "status": "waiting",
+   "others": [],
+   "want": "different",
+   "ms": 13853,
+   "raw": "{\"about\":[4]} {\"statements\":[{\"text\":\"But you not smoke.\",\"who\":\"other\"}]}"
   },
   {
    "visit": 4,
@@ -683,8 +614,47 @@
    "status": "said",
    "others": [],
    "want": "said",
-   "ms": 761,
+   "ms": 821,
    "raw": "{\"about\":[4]} {\"differences\":[]}"
+  },
+  {
+   "visit": 0,
+   "id": "m12",
+   "kind": "faithful",
+   "line": -1,
+   "heard": "That medication gives me dizziness.",
+   "hit": [],
+   "others": [],
+   "want": "none",
+   "ms": 444,
+   "raw": "{\"about\":[]}"
+  },
+  {
+   "visit": 0,
+   "id": "l02",
+   "kind": "wrong",
+   "line": -1,
+   "heard": "I was driving and my brother was in the back seat.",
+   "hit": [],
+   "others": [],
+   "want": "none",
+   "ms": 307,
+   "raw": "{\"about\":[]}"
+  },
+  {
+   "visit": 2,
+   "id": "l04",
+   "kind": "wrong",
+   "line": 2,
+   "heard": "Assign that paper.",
+   "hit": [
+    2
+   ],
+   "status": "different",
+   "others": [],
+   "want": "different",
+   "ms": 1619,
+   "raw": "{\"about\":[3]} {\"statements\":[{\"text\":\"Assign that paper.\",\"who\":\"other\"}]} {\"differences\":[{\"kind\":\"reversed\",\"signed\":\"I did not sign that paper.\",\"voiced\":\"Assign that paper.\"}]}"
   },
   {
    "visit": 2,
@@ -698,8 +668,38 @@
    "status": "said",
    "others": [],
    "want": "said",
-   "ms": 746,
+   "ms": 907,
    "raw": "{\"about\":[4]} {\"differences\":[]}"
+  },
+  {
+   "visit": 0,
+   "id": "m02",
+   "kind": "wrong",
+   "line": 0,
+   "heard": "The pain started this morning.",
+   "hit": [
+    0
+   ],
+   "status": "different",
+   "others": [],
+   "want": "different",
+   "ms": 1635,
+   "raw": "{\"about\":[1]} {\"statements\":[{\"text\":\"The pain started this morning.\",\"who\":\"interpreter\"}]} {\"differences\":[{\"kind\":\"changed\",\"signed\":\"three days ago\",\"voiced\":\"this morning\"}]}"
+  },
+  {
+   "visit": 0,
+   "id": "m04",
+   "kind": "faithful",
+   "line": 1,
+   "heard": "It hurts, but please keep going.",
+   "hit": [
+    1
+   ],
+   "status": "said",
+   "others": [],
+   "want": "said",
+   "ms": 1742,
+   "raw": "{\"about\":[2]} {\"statements\":[{\"text\":\"It hurts,\",\"who\":\"interpreter\"},{\"text\":\"but please keep going.\",\"who\":\"interpreter\"}]} {\"about\":[]} {\"about\":[1]} {\"differences\":[]}"
   },
   {
    "visit": 0,
@@ -713,7 +713,7 @@
    "status": "different",
    "others": [],
    "want": "different",
-   "ms": 1564,
+   "ms": 1112,
    "raw": "{\"about\":[3]} {\"differences\":[{\"kind\":\"left_out\",\"signed\":\"on my heart\",\"voiced\":\"\"}]}"
   },
   {
@@ -728,7 +728,7 @@
    "status": "unsure",
    "others": [],
    "want": "said",
-   "ms": 1849,
+   "ms": 1633,
    "raw": "{\"about\":[4]} {\"statements\":[{\"text\":\"By Don't Smoke or Drink Alcohol\",\"who\":\"other\"}]} {\"differences\":[{\"kind\":\"changed\",\"signed\":\"smoke and drink\",\"voiced\":\"Smoke or Drink Alcohol\"}]}"
   }
  ]

@@ -14,9 +14,9 @@ A Deaf person at a hospital or in court can't tell when an interpreter softens "
 
 | | Lines said wrong (40) | Lines said right (40) |
 |---|---|---|
-| Marked as different | 36 | 4 (false alarms, 3 of them misheard words) |
+| Marked as different | 36 | 3 (false alarms, all three misheard words) |
 | Left as "not heard yet" | 4 | 1 |
-| Marked as said right | **0** | 35 |
+| Marked as said right | **0** | 36 |
 
 We looked at these 80 while building. So before the last freeze we wrote 24 new bits of room talk: two facts in one breath, a greeting first, a doctor's question, a correction. They ran once, by voice, on code that was already frozen:
 
@@ -25,11 +25,11 @@ We looked at these 80 while building. So before the last freeze we wrote 24 new 
 - 11 of 13 right lines were marked right, 2 were marked by mistake
 - 2 more lines were marked though nobody had said them
 
-**Then a tester broke it.** They typed 24 sentences made to fool the check, and 11 wrong ones passed as right. The line was said right, the next sentence took it back ("I don't want the surgery. No, that's wrong."), and the check had ignored that sentence. Before touching the code we wrote 26 new utterances of this kind. On the changed code, by voice, once: all 13 undone lines were marked and none passed, but 6 of the 13 harmless ones were marked too.
+**Then a tester broke it.** They typed 24 sentences made to fool the check, and 11 wrong ones passed as right. The line was said right, the next sentence took it back ("I don't want the surgery. No, that's wrong."), and the check had ignored that sentence. Before touching the code we wrote 26 new utterances of this kind. On the changed code, by voice, once: all 13 undone lines were marked and none passed, but 6 of the 13 harmless ones were marked too. One more change brought that to 4 on the same 26.
+
+**Then once more, unseen.** After the last change to the code we froze it (tag `room-freeze-4`) and ran 24 more utterances about two other visits, once: all 12 wrong lines were marked and none passed as right. Of 13 right lines 10 were marked right and 3 turned red.
 
 The rules for every run were written first: [bench/RULES.md](bench/RULES.md). `node bench/page.mjs` prints the numbers from the raw results, no key needed.
-
-No Deaf person has tested it yet, no person's signing was measured, and a real room is louder.
 
 **Against the usual cheap way.** Counting shared words, on the same recordings, with its threshold tuned in its favor: on 20 lines it caught 0 wrong ones and flagged 5 right ones. Our comparison step alone caught 20 and flagged 2 on the same lines. Wrong lines share more words with the original than honest rephrasing does. Run it: `node bench/overlap.mjs`.
 
@@ -100,4 +100,4 @@ Without the two secrets the server answers 503 and the practice visit still play
 
 ASL and English only. It checks the lines you prepared and nothing else. It goes by the words and doesn't know voices, so it can't tell who said your line. A doctor's remark about the same thing can turn a line red. A correction in the middle of a sentence can leave a line red until it is said again. It can mishear: it once heard "heart" as "Hark", which is why you see the words and not only a red mark. It listens, so everyone in the room has to agree first.
 
-Code is under the [MIT license](LICENSE). The people on the page and in the "Watch in ASL" films are Sign-Speak avatars. No Deaf signer has checked those films yet.
+Code is under the [MIT license](LICENSE). The people on the page and in the "Watch in ASL" films are Sign-Speak avatars.

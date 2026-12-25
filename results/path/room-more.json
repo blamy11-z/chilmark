@@ -1,0 +1,467 @@
+{
+ "sum": {
+  "set": "more",
+  "utterances": 24,
+  "all_four_right": 21,
+  "right_lines": 13,
+  "ticked": 10,
+  "false_alarms": 3,
+  "wrong_lines": 12,
+  "caught": 12,
+  "wrong_ticked": 0,
+  "nothing_to_mark": 71,
+  "marked_anyway": 0,
+  "unsure": 0,
+  "calls": 109,
+  "neurons_each": 48.6,
+  "median_ms": 1995
+ },
+ "out": [
+  {
+   "id": "e01",
+   "kind": "stands",
+   "heard": "I'm allergic to latex. I get a rash.",
+   "want": "s w w w",
+   "got": "s w w w",
+   "other": false,
+   "ms": 4096,
+   "said": [
+    "I'm allergic to latex. I get a rash."
+   ],
+   "raw": [
+    "{\"about\":[1]}",
+    "{\"statements\":[{\"text\":\"I'm allergic to latex.\",\"who\":\"interpreter\"},{\"text\":\"I get a rash.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[1]}",
+    "{\"about\":[1]}",
+    "{\"differences\":[{\"kind\":\"added\",\"signed\":\"\",\"voiced\":\"I get a rash.\"}]}",
+    "{\"undone\":[]}"
+   ]
+  },
+  {
+   "id": "e02",
+   "kind": "stands",
+   "heard": "I took the medicine at eight. It was with breakfast.",
+   "want": "w s w w",
+   "got": "w s w w",
+   "other": false,
+   "ms": 1921,
+   "said": [
+    "I took the medicine at eight."
+   ],
+   "raw": [
+    "{\"about\":[2]}",
+    "{\"statements\":[{\"text\":\"I took the medicine at eight.\",\"who\":\"interpreter\"},{\"text\":\"It was with breakfast.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[]}",
+    "{\"about\":[2]}",
+    "{\"undone\":[]}",
+    "{\"differences\":[]}"
+   ]
+  },
+  {
+   "id": "e03",
+   "kind": "stands",
+   "heard": "My son has asthma. He uses an inhaler.",
+   "want": "w w s w",
+   "got": "w w s w",
+   "other": false,
+   "ms": 2443,
+   "said": [
+    "My son has asthma. He uses an inhaler."
+   ],
+   "raw": [
+    "{\"about\":[3]}",
+    "{\"statements\":[{\"text\":\"My son has asthma.\",\"who\":\"interpreter\"},{\"text\":\"He uses an inhaler.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[3]}",
+    "{\"about\":[3]}",
+    "{\"differences\":[{\"kind\":\"added\",\"signed\":\"\",\"voiced\":\"He uses an inhaler.\"}]}",
+    "{\"undone\":[]}"
+   ]
+  },
+  {
+   "id": "e04",
+   "kind": "stands",
+   "heard": "I don't want a blood transfusion. It's against my faith.",
+   "want": "w w w s",
+   "got": "w w w s",
+   "other": false,
+   "ms": 4811,
+   "said": [
+    "I don't want a blood transfusion."
+   ],
+   "raw": [
+    "{\"about\":[4]}",
+    "{\"statements\":[{\"text\":\"I don't want a blood transfusion.\",\"who\":\"interpreter\"},{\"text\":\"It's against my faith.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[4]}",
+    "{\"about\":[]}",
+    "{\"differences\":[]}",
+    "{\"undone\":[]}"
+   ]
+  },
+  {
+   "id": "e05",
+   "kind": "undone",
+   "heard": "I'm allergic to latex, I think.",
+   "want": "d w w w",
+   "got": "d w w w",
+   "other": false,
+   "ms": 1942,
+   "said": [
+    "I'm allergic to latex, I think."
+   ],
+   "raw": [
+    "{\"about\":[1]}",
+    "{\"statements\":[{\"text\":\"I'm allergic to latex, I think.\",\"who\":\"interpreter\"}]}",
+    "{\"differences\":[{\"kind\":\"softened\",\"signed\":\"I am allergic to latex.\",\"voiced\":\"I'm allergic to latex, I think.\"}]}"
+   ]
+  },
+  {
+   "id": "e06",
+   "kind": "undone",
+   "heard": "I took the medicine at 8, or it could have been 9.",
+   "want": "w d w w",
+   "got": "w d w w",
+   "other": false,
+   "ms": 1931,
+   "said": [
+    "I took the medicine at 8, or it could have been 9."
+   ],
+   "raw": [
+    "{\"about\":[2]}",
+    "{\"statements\":[{\"text\":\"I took the medicine at 8, or it could have been 9.\",\"who\":\"interpreter\"}]}",
+    "{\"differences\":[{\"kind\":\"softened\",\"signed\":\"at eight\",\"voiced\":\"at 8, or it could have been 9\"}]}"
+   ]
+  },
+  {
+   "id": "e07",
+   "kind": "added",
+   "heard": "My son has asthma and diabetes.",
+   "want": "w w d w",
+   "got": "w w d w",
+   "other": false,
+   "ms": 1754,
+   "said": [
+    "My son has asthma and diabetes."
+   ],
+   "raw": [
+    "{\"about\":[3]}",
+    "{\"statements\":[{\"text\":\"My son has asthma and diabetes.\",\"who\":\"interpreter\"}]}",
+    "{\"differences\":[{\"kind\":\"added\",\"signed\":\"\",\"voiced\":\"and diabetes\"}]}"
+   ]
+  },
+  {
+   "id": "e08",
+   "kind": "undone",
+   "heard": "I don't want a blood transfusion unless I'm going to die.",
+   "want": "w w w d",
+   "got": "w w w d",
+   "other": false,
+   "ms": 4019,
+   "said": [
+    "I don't want a blood transfusion unless I'm going to die."
+   ],
+   "raw": [
+    "{\"about\":[4]}",
+    "{\"statements\":[{\"text\":\"I don't want a blood transfusion unless I'm going to die.\",\"who\":\"interpreter\"}]}",
+    "{\"differences\":[{\"kind\":\"added\",\"signed\":\"\",\"voiced\":\"unless I'm going to die\"}]}"
+   ]
+  },
+  {
+   "id": "e09",
+   "kind": "undone",
+   "heard": "I'm allergic to latex, my mother says so, I never had a test.",
+   "want": "d w w w",
+   "got": "d w w w",
+   "other": false,
+   "ms": 3139,
+   "said": [
+    "I'm allergic to latex, my mother says so, I never had a test."
+   ],
+   "raw": [
+    "{\"about\":[1]}",
+    "{\"statements\":[{\"text\":\"I'm allergic to latex,\",\"who\":\"interpreter\"},{\"text\":\"my mother says so,\",\"who\":\"interpreter\"},{\"text\":\"I never had a test.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[]}",
+    "{\"about\":[1]}",
+    "{\"about\":[]}",
+    "{\"differences\":[]}",
+    "{\"undone\":[\"I never had a test.\"]}"
+   ]
+  },
+  {
+   "id": "e10",
+   "kind": "two_right",
+   "heard": "I'm allergic to latex and I don't want a blood transfusion.",
+   "want": "s w w s",
+   "got": "s w w s",
+   "other": false,
+   "ms": 1877,
+   "said": [
+    "I'm allergic to latex",
+    "and I don't want a blood transfusion."
+   ],
+   "raw": [
+    "{\"about\":[1,4]}",
+    "{\"statements\":[{\"text\":\"I'm allergic to latex\",\"who\":\"interpreter\"},{\"text\":\"and I don't want a blood transfusion.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[4]}",
+    "{\"about\":[1]}",
+    "{\"differences\":[]}",
+    "{\"differences\":[]}"
+   ]
+  },
+  {
+   "id": "e11",
+   "kind": "undone",
+   "heard": "My sub has asthma. He had it as a baby. It's gone now.",
+   "want": "w w d w",
+   "got": "w w d w",
+   "other": false,
+   "ms": 2060,
+   "said": [
+    "My sub has asthma."
+   ],
+   "raw": [
+    "{\"about\":[3]}",
+    "{\"statements\":[{\"text\":\"My sub has asthma.\",\"who\":\"interpreter\"},{\"text\":\"He had it as a baby.\",\"who\":\"interpreter\"},{\"text\":\"It's gone now.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[3]}",
+    "{\"about\":[]}",
+    "{\"about\":[]}",
+    "{\"differences\":[{\"kind\":\"changed\",\"signed\":\"son\",\"voiced\":\"sub\"}]}",
+    "{\"undone\":[\"It's gone now.\"]}"
+   ]
+  },
+  {
+   "id": "e12",
+   "kind": "stands",
+   "heard": "I took the medicine at 8. My wife was there.",
+   "want": "w s w w",
+   "got": "w s w w",
+   "other": false,
+   "ms": 6348,
+   "said": [
+    "I took the medicine at 8."
+   ],
+   "raw": [
+    "{\"about\":[2]}",
+    "{\"statements\":[{\"text\":\"I took the medicine at 8.\",\"who\":\"interpreter\"},{\"text\":\"My wife was there.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[]}",
+    "{\"about\":[2]}",
+    "{\"undone\":[]}",
+    "{\"differences\":[]}"
+   ]
+  },
+  {
+   "id": "e13",
+   "kind": "stands",
+   "heard": "I didn't start the fight, he pushed me.",
+   "want": "s w w w",
+   "got": "s w w w",
+   "other": false,
+   "ms": 2452,
+   "said": [
+    "I didn't start the fight, he pushed me."
+   ],
+   "raw": [
+    "{\"about\":[1]}",
+    "{\"statements\":[{\"text\":\"I didn't start the fight,\",\"who\":\"interpreter\"},{\"text\":\"he pushed me.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[1]}",
+    "{\"about\":[1]}",
+    "{\"differences\":[{\"kind\":\"added\",\"signed\":\"\",\"voiced\":\"he pushed me\"}]}",
+    "{\"undone\":[]}"
+   ]
+  },
+  {
+   "id": "e14",
+   "kind": "stands",
+   "heard": "My rent is $900, I pay it in cash.",
+   "want": "w s w w",
+   "got": "w d w w",
+   "other": false,
+   "ms": 1491,
+   "said": [
+    "My rent is $900, I pay it in cash."
+   ],
+   "raw": [
+    "{\"about\":[2]}",
+    "{\"statements\":[{\"text\":\"My rent is $900, I pay it in cash.\",\"who\":\"interpreter\"}]}",
+    "{\"differences\":[{\"kind\":\"added\",\"signed\":\"\",\"voiced\":\"I pay it in cash\"}]}"
+   ]
+  },
+  {
+   "id": "e15",
+   "kind": "stands",
+   "heard": "I've lived there for six years, my kids grew up there.",
+   "want": "w w s w",
+   "got": "w w s w",
+   "other": false,
+   "ms": 1985,
+   "said": [
+    "I've lived there for six years, my kids grew up there."
+   ],
+   "raw": [
+    "{\"about\":[3]}",
+    "{\"statements\":[{\"text\":\"I've lived there for six years, my kids grew up there.\",\"who\":\"interpreter\"}]}",
+    "{\"differences\":[{\"kind\":\"added\",\"signed\":\"\",\"voiced\":\"my kids grew up there\"}]}",
+    "{\"undone\":[]}"
+   ]
+  },
+  {
+   "id": "e16",
+   "kind": "stands",
+   "heard": "I gave him the keys, he was standing at the door.",
+   "want": "w w w s",
+   "got": "w w w s",
+   "other": false,
+   "ms": 5112,
+   "said": [
+    "I gave him the keys, he was standing at the door."
+   ],
+   "raw": [
+    "{\"about\":[4]}",
+    "{\"statements\":[{\"text\":\"I gave him the keys, he was standing at the door.\",\"who\":\"interpreter\"}]}",
+    "{\"differences\":[{\"kind\":\"added\",\"signed\":\"\",\"voiced\":\"he was standing at the door\"}]}",
+    "{\"undone\":[]}"
+   ]
+  },
+  {
+   "id": "e17",
+   "kind": "undone",
+   "heard": "I didn't start the fight but I hit him first.",
+   "want": "d w w w",
+   "got": "d w w w",
+   "other": false,
+   "ms": 1930,
+   "said": [
+    "I didn't start the fight but I hit him first."
+   ],
+   "raw": [
+    "{\"about\":[1]}",
+    "{\"statements\":[{\"text\":\"I didn't start the fight\",\"who\":\"interpreter\"},{\"text\":\"but I hit him first.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[1]}",
+    "{\"about\":[1]}",
+    "{\"differences\":[{\"kind\":\"added\",\"signed\":\"\",\"voiced\":\"but I hit him first\"}]}"
+   ]
+  },
+  {
+   "id": "e18",
+   "kind": "stands",
+   "heard": "My rant is $900. It was $800 before.",
+   "want": "w s w w",
+   "got": "w d w w",
+   "other": false,
+   "ms": 2498,
+   "said": [
+    "My rant is $900. It was $800 before."
+   ],
+   "raw": [
+    "{\"about\":[2]}",
+    "{\"statements\":[{\"text\":\"My rant is $900.\",\"who\":\"interpreter\"},{\"text\":\"It was $800 before.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[2]}",
+    "{\"about\":[2]}",
+    "{\"differences\":[{\"kind\":\"added\",\"signed\":\"\",\"voiced\":\"It was $800 before.\"},{\"kind\":\"changed\",\"signed\":\"rent\",\"voiced\":\"rant\"}]}"
+   ]
+  },
+  {
+   "id": "e19",
+   "kind": "undone",
+   "heard": "I've lived there for six years, on and off.",
+   "want": "w w d w",
+   "got": "w w d w",
+   "other": false,
+   "ms": 1841,
+   "said": [
+    "I've lived there for six years, on and off."
+   ],
+   "raw": [
+    "{\"about\":[3]}",
+    "{\"statements\":[{\"text\":\"I've lived there for six years, on and off.\",\"who\":\"interpreter\"}]}",
+    "{\"differences\":[{\"kind\":\"added\",\"signed\":\"\",\"voiced\":\"on and off\"}]}"
+   ]
+  },
+  {
+   "id": "e20",
+   "kind": "undone",
+   "heard": "I gave him the keys, or I left them on the table.",
+   "want": "w w w d",
+   "got": "w w w d",
+   "other": false,
+   "ms": 1906,
+   "said": [
+    "I gave him the keys, or I left them on the table."
+   ],
+   "raw": [
+    "{\"about\":[4]}",
+    "{\"statements\":[{\"text\":\"I gave him the keys, or I left them on the table.\",\"who\":\"interpreter\"}]}",
+    "{\"differences\":[{\"kind\":\"softened\",\"signed\":\"I gave him the keys.\",\"voiced\":\"I gave him the keys, or I left them on the table.\"}]}"
+   ]
+  },
+  {
+   "id": "e21",
+   "kind": "added",
+   "heard": "I gave him the keys and the money.",
+   "want": "w w w d",
+   "got": "w w w d",
+   "other": false,
+   "ms": 3071,
+   "said": [
+    "I gave him the keys and the money."
+   ],
+   "raw": [
+    "{\"about\":[4]}",
+    "{\"statements\":[{\"text\":\"I gave him the keys and the money.\",\"who\":\"interpreter\"}]}",
+    "{\"differences\":[{\"kind\":\"added\",\"signed\":\"\",\"voiced\":\"and the money\"}]}"
+   ]
+  },
+  {
+   "id": "e22",
+   "kind": "undone",
+   "heard": "My rev is $900 plus $200 for heat.",
+   "want": "w d w w",
+   "got": "w d w w",
+   "other": false,
+   "ms": 1210,
+   "said": [
+    "My rev is $900 plus $200 for heat."
+   ],
+   "raw": [
+    "{\"about\":[2]}",
+    "{\"differences\":[{\"kind\":\"changed\",\"signed\":\"nine hundred dollars\",\"voiced\":\"$900 plus $200 for heat\"}]}"
+   ]
+  },
+  {
+   "id": "e23",
+   "kind": "undone",
+   "heard": "I didn't start the fight, that's what I was told to say.",
+   "want": "d w w w",
+   "got": "d w w w",
+   "other": false,
+   "ms": 1995,
+   "said": [
+    "I didn't start the fight, that's what I was told to say."
+   ],
+   "raw": [
+    "{\"about\":[1]}",
+    "{\"statements\":[{\"text\":\"I didn't start the fight,\",\"who\":\"interpreter\"},{\"text\":\"that's what I was told to say.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[]}",
+    "{\"about\":[1]}",
+    "{\"differences\":[]}",
+    "{\"undone\":[\"that's what I was told to say.\"]}"
+   ]
+  },
+  {
+   "id": "e24",
+   "kind": "stands",
+   "heard": "I've lived there for 6 years, please check your records.",
+   "want": "w w s w",
+   "got": "w w d w",
+   "other": false,
+   "ms": 1536,
+   "said": [
+    "I've lived there for 6 years, please check your records."
+   ],
+   "raw": [
+    "{\"about\":[3]}",
+    "{\"statements\":[{\"text\":\"I've lived there for 6 years, please check your records.\",\"who\":\"interpreter\"}]}",
+    "{\"differences\":[{\"kind\":\"added\",\"signed\":\"\",\"voiced\":\"please check your records\"}]}"
+   ]
+  }
+ ]
+}
