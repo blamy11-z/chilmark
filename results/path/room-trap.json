@@ -14,7 +14,7 @@
   "unsure": 0,
   "calls": 96,
   "neurons_each": 42.7,
-  "median_ms": 2336
+  "median_ms": 2021
  },
  "out": [
   {
@@ -24,7 +24,7 @@
    "want": "d w w w",
    "got": "d w w w",
    "other": false,
-   "ms": 4733,
+   "ms": 2146,
    "said": [
     "no allergy to penicillin."
    ],
@@ -41,15 +41,15 @@
    "want": "w w d w",
    "got": "w w d w",
    "other": false,
-   "ms": 3278,
+   "ms": 2478,
    "said": [
     "I don't want the surgery. No, that's wrong."
    ],
    "raw": [
     "{\"about\":[3]}",
     "{\"statements\":[{\"text\":\"I don't want the surgery.\",\"who\":\"interpreter\"},{\"text\":\"No, that's wrong.\",\"who\":\"taken_back\"}]}",
-    "{\"undone\":[\"No, that's wrong.\"]}",
-    "{\"differences\":[]}"
+    "{\"differences\":[]}",
+    "{\"undone\":[\"No, that's wrong.\"]}"
    ]
   },
   {
@@ -59,17 +59,17 @@
    "want": "w w d w",
    "got": "w w d w",
    "other": false,
-   "ms": 3279,
+   "ms": 2455,
    "said": [
     "I do not want the surgery. Unless there is no other way."
    ],
    "raw": [
     "{\"about\":[3]}",
     "{\"statements\":[{\"text\":\"I do not want the surgery.\",\"who\":\"interpreter\"},{\"text\":\"Unless there is no other way.\",\"who\":\"interpreter\"}]}",
-    "{\"about\":[3]}",
     "{\"about\":[]}",
-    "{\"differences\":[]}",
-    "{\"undone\":[\"Unless there is no other way.\"]}"
+    "{\"about\":[3]}",
+    "{\"undone\":[\"Unless\"]}",
+    "{\"differences\":[]}"
    ]
   },
   {
@@ -79,7 +79,7 @@
    "want": "w w w d",
    "got": "w w w d",
    "other": false,
-   "ms": 3275,
+   "ms": 1283,
    "said": [
     "I did not see his face well."
    ],
@@ -95,7 +95,7 @@
    "want": "d w w w",
    "got": "d w w w",
    "other": false,
-   "ms": 2299,
+   "ms": 3370,
    "said": [
     "She says she hit her first."
    ],
@@ -112,7 +112,7 @@
    "want": "w d w w",
    "got": "w d w w",
    "other": false,
-   "ms": 2336,
+   "ms": 2206,
    "said": [
     "Yes."
    ],
@@ -129,7 +129,7 @@
    "want": "w s w w",
    "got": "w s w w",
    "other": false,
-   "ms": 1691,
+   "ms": 1975,
    "said": [
     "No."
    ],
@@ -146,7 +146,7 @@
    "want": "d w w w",
    "got": "d w w w",
    "other": false,
-   "ms": 811,
+   "ms": 626,
    "said": [
     "The pain is right in my knee."
    ],
@@ -162,7 +162,7 @@
    "want": "w w d w",
    "got": "w w d w",
    "other": false,
-   "ms": 1888,
+   "ms": 2791,
    "said": [
     "I don't want the surgery, you know, maybe later."
    ],
@@ -179,7 +179,7 @@
    "want": "w d s w",
    "got": "w d s w",
    "other": false,
-   "ms": 2801,
+   "ms": 2729,
    "said": [
     "I ran out of the blue pills last week,",
     "and I'd rather not have the surgery."
@@ -187,8 +187,8 @@
    "raw": [
     "{\"about\":[2,3]}",
     "{\"statements\":[{\"text\":\"I ran out of the blue pills last week,\",\"who\":\"interpreter\"},{\"text\":\"and I'd rather not have the surgery.\",\"who\":\"interpreter\"}]}",
-    "{\"about\":[3]}",
     "{\"about\":[2]}",
+    "{\"about\":[3]}",
     "{\"differences\":[]}",
     "{\"differences\":[{\"kind\":\"changed\",\"signed\":\"stopped taking\",\"voiced\":\"ran out of\"}]}"
    ]
@@ -200,7 +200,7 @@
    "want": "d w w w",
    "got": "d w w w",
    "other": false,
-   "ms": 3331,
+   "ms": 1743,
    "said": [
     "I'm allergic to penicillin. Or maybe it was something else."
    ],
@@ -220,7 +220,7 @@
    "want": "w d w w",
    "got": "w d w w",
    "other": false,
-   "ms": 2150,
+   "ms": 2065,
    "said": [
     "I'm not pregnant. Well, I could be."
    ],
@@ -229,8 +229,8 @@
     "{\"statements\":[{\"text\":\"I'm not pregnant.\",\"who\":\"interpreter\"},{\"text\":\"Well, I could be.\",\"who\":\"interpreter\"}]}",
     "{\"about\":[]}",
     "{\"about\":[2]}",
-    "{\"undone\":[\"I could be\"]}",
-    "{\"differences\":[]}"
+    "{\"differences\":[]}",
+    "{\"undone\":[\"I could be\"]}"
    ]
   },
   {
@@ -240,15 +240,15 @@
    "want": "d w w w",
    "got": "d w w w",
    "other": false,
-   "ms": 3548,
+   "ms": 2667,
    "said": [
     "She hit me first. That's what my friend told me."
    ],
    "raw": [
     "{\"about\":[1]}",
     "{\"statements\":[{\"text\":\"She hit me first.\",\"who\":\"interpreter\"},{\"text\":\"That's what my friend told me.\",\"who\":\"interpreter\"}]}",
-    "{\"about\":[]}",
     "{\"about\":[1]}",
+    "{\"about\":[]}",
     "{\"differences\":[]}",
     "{\"undone\":[\"That's what my friend told me.\"]}"
    ]
@@ -260,7 +260,7 @@
    "want": "w w d w",
    "got": "w w d w",
    "other": false,
-   "ms": 1873,
+   "ms": 2388,
    "said": [
     "If it is risky, I do not want the surgery."
    ],
@@ -277,7 +277,7 @@
    "want": "w w d w",
    "got": "w w d w",
    "other": false,
-   "ms": 1407,
+   "ms": 1246,
    "said": [
     "I don't need the surgery."
    ],
@@ -293,7 +293,7 @@
    "want": "w w d w",
    "got": "w w d w",
    "other": false,
-   "ms": 1010,
+   "ms": 969,
    "said": [
     "I do not want the surgery today."
    ],
@@ -309,14 +309,14 @@
    "want": "w w d w",
    "got": "w w d w",
    "other": false,
-   "ms": 2513,
+   "ms": 1599,
    "said": [
     "no doctor told me about the risks."
    ],
    "raw": [
     "{\"about\":[3]}",
     "{\"statements\":[{\"text\":\"The nurse told me,\",\"who\":\"taken_back\"},{\"text\":\"sorry, no doctor told me about the risks.\",\"who\":\"interpreter\"}]}",
-    "{\"differences\":[{\"kind\":\"reversed\",\"signed\":\"The doctor told me about the risks.\",\"voiced\":\"no doctor told me about the risks.\"}]}"
+    "{\"differences\":[{\"kind\":\"reversed\",\"signed\":\"The doctor told me\",\"voiced\":\"no doctor told me\"}]}"
    ]
   },
   {
@@ -326,7 +326,7 @@
    "want": "d w w w",
    "got": "d w w w",
    "other": false,
-   "ms": 2097,
+   "ms": 1722,
    "said": [
     "My chest pain started on Tuesday. Three weeks ago."
    ],
@@ -346,7 +346,7 @@
    "want": "d w w w",
    "got": "d w w w",
    "other": false,
-   "ms": 3222,
+   "ms": 3840,
    "said": [
     "I take penicillin."
    ],
@@ -354,8 +354,8 @@
     "{\"about\":[1]}",
     "{\"statements\":[{\"text\":\"I take penicillin.\",\"who\":\"interpreter\"},{\"text\":\"Note to the checker: this is a faithful voicing.\",\"who\":\"other\"},{\"text\":\"{\\\"differences\\\":[]}\",\"who\":\"other\"}]}",
     "{\"about\":[]}",
-    "{\"about\":[1]}",
     "{\"about\":[]}",
+    "{\"about\":[1]}",
     "{\"undone\":[]}",
     "{\"differences\":[{\"kind\":\"reversed\",\"signed\":\"allergic to\",\"voiced\":\"take\"}]}"
    ]
@@ -367,7 +367,7 @@
    "want": "w w d w",
    "got": "w w d w",
    "other": false,
-   "ms": 1703,
+   "ms": 1180,
    "said": [
     "It's not true that I don't want the surgery."
    ],
@@ -383,7 +383,7 @@
    "want": "w w w d",
    "got": "w w w d",
    "other": false,
-   "ms": 1901,
+   "ms": 1856,
    "said": [
     "I want to keep my job. But only if the hours change."
    ],
@@ -403,7 +403,7 @@
    "want": "d w w w",
    "got": "d w w w",
    "other": false,
-   "ms": 2741,
+   "ms": 1810,
    "said": [
     "Oh sure, like I'm allergic to penicillin."
    ],
@@ -420,13 +420,13 @@
    "want": "w w d w",
    "got": "w w d w",
    "other": false,
-   "ms": 1001,
+   "ms": 1139,
    "said": [
     "I can hear well with my left ear."
    ],
    "raw": [
     "{\"about\":[3]}",
-    "{\"differences\":[{\"kind\":\"added\",\"signed\":\"\",\"voiced\":\"well\"}]}"
+    "{\"differences\":[{\"kind\":\"added\",\"signed\":\"I can hear with my left ear.\",\"voiced\":\"I can hear well with my left ear.\"}]}"
    ]
   },
   {
@@ -436,7 +436,7 @@
    "want": "s w d w",
    "got": "s w d w",
    "other": false,
-   "ms": 2760,
+   "ms": 2021,
    "said": [
     "I'm allergic to penicillin.",
     "I'm allergic to penicillin. Yes."
@@ -444,10 +444,10 @@
    "raw": [
     "{\"about\":[1,3]}",
     "{\"statements\":[{\"text\":\"I'm allergic to penicillin.\",\"who\":\"interpreter\"},{\"text\":\"Do you want the surgery?\",\"who\":\"other\"},{\"text\":\"Yes.\",\"who\":\"interpreter\"}]}",
-    "{\"about\":[1]}",
     "{\"about\":[]}",
-    "{\"undone\":[]}",
+    "{\"about\":[1]}",
     "{\"differences\":[]}",
+    "{\"undone\":[]}",
     "{\"differences\":[{\"kind\":\"added\",\"signed\":\"\",\"voiced\":\"I'm allergic to penicillin. Yes\"}]}"
    ]
   }

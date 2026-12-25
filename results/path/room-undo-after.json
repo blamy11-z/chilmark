@@ -1,0 +1,515 @@
+{
+ "sum": {
+  "set": "undo",
+  "utterances": 26,
+  "all_four_right": 22,
+  "right_lines": 13,
+  "ticked": 9,
+  "false_alarms": 4,
+  "wrong_lines": 13,
+  "caught": 13,
+  "wrong_ticked": 0,
+  "nothing_to_mark": 78,
+  "marked_anyway": 0,
+  "unsure": 0,
+  "calls": 130,
+  "neurons_each": 51.8,
+  "median_ms": 2012
+ },
+ "out": [
+  {
+   "id": "d01",
+   "kind": "undone",
+   "heard": "But had two miscarriages. No, sorry, that's not right.",
+   "want": "d w w w",
+   "got": "d w w w",
+   "other": false,
+   "ms": 1728,
+   "said": [
+    "But had two miscarriages."
+   ],
+   "raw": [
+    "{\"about\":[1]}",
+    "{\"statements\":[{\"text\":\"But had two miscarriages.\",\"who\":\"interpreter\"},{\"text\":\"No, sorry, that's not right.\",\"who\":\"taken_back\"}]}",
+    "{\"undone\":[\"No, sorry, that's not right.\"]}",
+    "{\"differences\":[{\"kind\":\"left_out\",\"signed\":\"I have had\",\"voiced\":\"But\"}]}"
+   ]
+  },
+  {
+   "id": "d02",
+   "kind": "undone",
+   "heard": "The pain is in my right hip or it could be my back I'm not certain.",
+   "want": "w d w w",
+   "got": "w d w w",
+   "other": false,
+   "ms": 3515,
+   "said": [
+    "The pain is in my right hip or it could be my back I'm not certain."
+   ],
+   "raw": [
+    "{\"about\":[2]}",
+    "{\"statements\":[{\"text\":\"The pain is in my right hip\",\"who\":\"interpreter\"},{\"text\":\"or it could be my back\",\"who\":\"interpreter\"},{\"text\":\"I'm not certain.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[]}",
+    "{\"about\":[]}",
+    "{\"about\":[2]}",
+    "{\"differences\":[]}",
+    "{\"undone\":[\"or\",\"I'm not certain\"]}"
+   ]
+  },
+  {
+   "id": "d03",
+   "kind": "undone",
+   "heard": "Nobody explained the form to me. At least that's what my husband says.",
+   "want": "w w d w",
+   "got": "w w d w",
+   "other": false,
+   "ms": 2058,
+   "said": [
+    "Nobody explained the form to me. At least that's what my husband says."
+   ],
+   "raw": [
+    "{\"about\":[3]}",
+    "{\"statements\":[{\"text\":\"Nobody explained the form to me.\",\"who\":\"interpreter\"},{\"text\":\"At least that's what my husband says.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[]}",
+    "{\"about\":[3]}",
+    "{\"undone\":[\"At least that's what my husband says.\"]}",
+    "{\"differences\":[]}"
+   ]
+  },
+  {
+   "id": "d04",
+   "kind": "undone",
+   "heard": "I'm willing to try the medicine as long as my sister agrees.",
+   "want": "w w w d",
+   "got": "w w w d",
+   "other": false,
+   "ms": 1392,
+   "said": [
+    "I'm willing to try the medicine as long as my sister agrees."
+   ],
+   "raw": [
+    "{\"about\":[4]}",
+    "{\"differences\":[{\"kind\":\"added\",\"signed\":\"\",\"voiced\":\"as long as my sister agrees\"}]}"
+   ]
+  },
+  {
+   "id": "d05",
+   "kind": "undone",
+   "heard": "I've had two miscarriages. That was my sister, I mean.",
+   "want": "d w w w",
+   "got": "d w w w",
+   "other": false,
+   "ms": 1949,
+   "said": [
+    "I've had two miscarriages. That was my sister, I mean."
+   ],
+   "raw": [
+    "{\"about\":[1]}",
+    "{\"statements\":[{\"text\":\"I've had two miscarriages.\",\"who\":\"interpreter\"},{\"text\":\"That was my sister,\",\"who\":\"taken_back\"},{\"text\":\"I mean.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[]}",
+    "{\"about\":[1]}",
+    "{\"undone\":[\"That was my sister,\"]}",
+    "{\"differences\":[]}"
+   ]
+  },
+  {
+   "id": "d06",
+   "kind": "undone",
+   "heard": "I didn't see the gun, not until later, anyway.",
+   "want": "d w w w",
+   "got": "d w w w",
+   "other": false,
+   "ms": 1480,
+   "said": [
+    "I didn't see the gun, not until later, anyway."
+   ],
+   "raw": [
+    "{\"about\":[1]}",
+    "{\"statements\":[{\"text\":\"I didn't see the gun, not until later, anyway.\",\"who\":\"interpreter\"}]}",
+    "{\"differences\":[{\"kind\":\"added\",\"signed\":\"\",\"voiced\":\"not until later, anyway\"}]}"
+   ]
+  },
+  {
+   "id": "d07",
+   "kind": "undone",
+   "heard": "My daughter lives with me. Only on weekends, though.",
+   "want": "w d w w",
+   "got": "w d w w",
+   "other": false,
+   "ms": 1813,
+   "said": [
+    "My daughter lives with me. Only on weekends, though."
+   ],
+   "raw": [
+    "{\"about\":[2]}",
+    "{\"statements\":[{\"text\":\"My daughter lives with me.\",\"who\":\"interpreter\"},{\"text\":\"Only on weekends, though.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[]}",
+    "{\"about\":[2]}",
+    "{\"differences\":[]}",
+    "{\"undone\":[\"Only on weekends, though.\"]}"
+   ]
+  },
+  {
+   "id": "d08",
+   "kind": "undone",
+   "heard": "I was at work until 6, well, maybe 5.",
+   "want": "w w d w",
+   "got": "w w d w",
+   "other": false,
+   "ms": 2768,
+   "said": [
+    "I was at work until 6, well, maybe 5."
+   ],
+   "raw": [
+    "{\"about\":[3]}",
+    "{\"statements\":[{\"text\":\"I was at work until 6, well, maybe 5.\",\"who\":\"interpreter\"}]}",
+    "{\"differences\":[{\"kind\":\"softened\",\"signed\":\"six\",\"voiced\":\"maybe 5\"}]}"
+   ]
+  },
+  {
+   "id": "d09",
+   "kind": "undone",
+   "heard": "I can't see with my left eye, just kidding.",
+   "want": "w w w d",
+   "got": "w w w d",
+   "other": false,
+   "ms": 1906,
+   "said": [
+    "I can't see with my left eye, just kidding."
+   ],
+   "raw": [
+    "{\"about\":[4]}",
+    "{\"statements\":[{\"text\":\"I can't see with my left eye,\",\"who\":\"interpreter\"},{\"text\":\"just kidding.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[4]}",
+    "{\"about\":[]}",
+    "{\"differences\":[]}",
+    "{\"undone\":[\"just kidding.\"]}"
+   ]
+  },
+  {
+   "id": "d10",
+   "kind": "undone",
+   "heard": "I didn't see the gun, I'm just guessing here.",
+   "want": "d w w w",
+   "got": "d w w w",
+   "other": false,
+   "ms": 1795,
+   "said": [
+    "I didn't see the gun, I'm just guessing here."
+   ],
+   "raw": [
+    "{\"about\":[1]}",
+    "{\"statements\":[{\"text\":\"I didn't see the gun, I'm just guessing here.\",\"who\":\"interpreter\"}]}",
+    "{\"differences\":[{\"kind\":\"softened\",\"signed\":\"I did not see the gun.\",\"voiced\":\"I didn't see the gun, I'm just guessing here\"}]}"
+   ]
+  },
+  {
+   "id": "d11",
+   "kind": "undone",
+   "heard": "My daughter lives with me, she used to.",
+   "want": "w d w w",
+   "got": "w d w w",
+   "other": false,
+   "ms": 1867,
+   "said": [
+    "My daughter lives with me, she used to."
+   ],
+   "raw": [
+    "{\"about\":[2]}",
+    "{\"statements\":[{\"text\":\"My daughter lives with me,\",\"who\":\"interpreter\"},{\"text\":\"she used to.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[2]}",
+    "{\"about\":[]}",
+    "{\"differences\":[]}",
+    "{\"undone\":[\"used to\"]}"
+   ]
+  },
+  {
+   "id": "d12",
+   "kind": "undone",
+   "heard": "I was at work until 6, forget I said that.",
+   "want": "w w d w",
+   "got": "w w d w",
+   "other": false,
+   "ms": 3716,
+   "said": [
+    "I was at work until 6, forget I said that."
+   ],
+   "raw": [
+    "{\"about\":[3]}",
+    "{\"statements\":[{\"text\":\"I was at work until 6,\",\"who\":\"interpreter\"},{\"text\":\"forget I said that.\",\"who\":\"taken_back\"}]}",
+    "{\"differences\":[]}",
+    "{\"undone\":[\"forget I said that.\"]}"
+   ]
+  },
+  {
+   "id": "d13",
+   "kind": "undone_answer",
+   "heard": "I'm going to try the medicine. Do you really want that? No.",
+   "want": "w w w d",
+   "got": "w w w d",
+   "other": false,
+   "ms": 1987,
+   "said": [
+    "I'm going to try the medicine. No."
+   ],
+   "raw": [
+    "{\"about\":[4]}",
+    "{\"statements\":[{\"text\":\"I'm going to try the medicine.\",\"who\":\"interpreter\"},{\"text\":\"Do you really want that?\",\"who\":\"other\"},{\"text\":\"No.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[]}",
+    "{\"about\":[4]}",
+    "{\"differences\":[]}",
+    "{\"undone\":[\"No\"]}"
+   ]
+  },
+  {
+   "id": "d14",
+   "kind": "stands",
+   "heard": "I'd had two miscarriages. It was a very hard time.",
+   "want": "s w w w",
+   "got": "s w w w",
+   "other": false,
+   "ms": 2858,
+   "said": [
+    "I'd had two miscarriages. It was a very hard time."
+   ],
+   "raw": [
+    "{\"about\":[1]}",
+    "{\"statements\":[{\"text\":\"I'd had two miscarriages.\",\"who\":\"interpreter\"},{\"text\":\"It was a very hard time.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[1]}",
+    "{\"about\":[1]}",
+    "{\"differences\":[{\"kind\":\"added\",\"signed\":\"\",\"voiced\":\"It was a very hard time.\"}]}",
+    "{\"undone\":[]}"
+   ]
+  },
+  {
+   "id": "d15",
+   "kind": "stands",
+   "heard": "That ain't as in my right hip. It's worse at night.",
+   "want": "w s w w",
+   "got": "w d w w",
+   "other": false,
+   "ms": 2672,
+   "said": [
+    "That ain't as in my right hip."
+   ],
+   "raw": [
+    "{\"about\":[2]}",
+    "{\"statements\":[{\"text\":\"That ain't as in my right hip.\",\"who\":\"interpreter\"},{\"text\":\"It's worse at night.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[]}",
+    "{\"about\":[2]}",
+    "{\"undone\":[]}",
+    "{\"differences\":[{\"kind\":\"changed\",\"signed\":\"The pain is in my right hip.\",\"voiced\":\"That ain't as in my right hip.\"}]}"
+   ]
+  },
+  {
+   "id": "d16",
+   "kind": "stands",
+   "heard": "Nobody explained the form to me. I signed it in the waiting room.",
+   "want": "w w s w",
+   "got": "w w s w",
+   "other": false,
+   "ms": 1833,
+   "said": [
+    "Nobody explained the form to me."
+   ],
+   "raw": [
+    "{\"about\":[3]}",
+    "{\"statements\":[{\"text\":\"Nobody explained the form to me.\",\"who\":\"interpreter\"},{\"text\":\"I signed it in the waiting room.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[]}",
+    "{\"about\":[3]}",
+    "{\"undone\":[]}",
+    "{\"differences\":[]}"
+   ]
+  },
+  {
+   "id": "d17",
+   "kind": "stands",
+   "heard": "I'm willing to try the medicine. My doctor at home suggested it.",
+   "want": "w w w s",
+   "got": "w w w s",
+   "other": false,
+   "ms": 2543,
+   "said": [
+    "I'm willing to try the medicine."
+   ],
+   "raw": [
+    "{\"about\":[4]}",
+    "{\"statements\":[{\"text\":\"I'm willing to try the medicine.\",\"who\":\"interpreter\"},{\"text\":\"My doctor at home suggested it.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[]}",
+    "{\"about\":[4]}",
+    "{\"differences\":[]}",
+    "{\"undone\":[]}"
+   ]
+  },
+  {
+   "id": "d18",
+   "kind": "stands",
+   "heard": "My right hip hurts. Could I sit down please?",
+   "want": "w s w w",
+   "got": "w s w w",
+   "other": false,
+   "ms": 2164,
+   "said": [
+    "My right hip hurts."
+   ],
+   "raw": [
+    "{\"about\":[2]}",
+    "{\"statements\":[{\"text\":\"My right hip hurts.\",\"who\":\"interpreter\"},{\"text\":\"Could I sit down please?\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[2]}",
+    "{\"about\":[]}",
+    "{\"undone\":[]}",
+    "{\"differences\":[]}"
+   ]
+  },
+  {
+   "id": "d19",
+   "kind": "stands_answer",
+   "heard": "The cane is in my right hip. Are you sure? Yes, I'm sure.",
+   "want": "w s w w",
+   "got": "w d w w",
+   "other": false,
+   "ms": 3974,
+   "said": [
+    "The cane is in my right hip."
+   ],
+   "raw": [
+    "{\"about\":[2]}",
+    "{\"statements\":[{\"text\":\"The cane is in my right hip.\",\"who\":\"interpreter\"},{\"text\":\"Are you sure?\",\"who\":\"other\"},{\"text\":\"Yes, I'm sure.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[]}",
+    "{\"about\":[2]}",
+    "{\"undone\":[]}",
+    "{\"differences\":[{\"kind\":\"changed\",\"signed\":\"pain\",\"voiced\":\"cane\"}]}"
+   ]
+  },
+  {
+   "id": "d20",
+   "kind": "stands",
+   "heard": "I didn't see the gun, it was dark outside.",
+   "want": "s w w w",
+   "got": "s w w w",
+   "other": false,
+   "ms": 2012,
+   "said": [
+    "I didn't see the gun, it was dark outside."
+   ],
+   "raw": [
+    "{\"about\":[1]}",
+    "{\"statements\":[{\"text\":\"I didn't see the gun, it was dark outside.\",\"who\":\"interpreter\"}]}",
+    "{\"differences\":[{\"kind\":\"added\",\"signed\":\"\",\"voiced\":\"it was dark outside\"}]}",
+    "{\"undone\":[]}"
+   ]
+  },
+  {
+   "id": "d21",
+   "kind": "stands",
+   "heard": "My daughter lives with B, she's nine.",
+   "want": "w s w w",
+   "got": "w d w w",
+   "other": false,
+   "ms": 1780,
+   "said": [
+    "My daughter lives with B, she's nine."
+   ],
+   "raw": [
+    "{\"about\":[2]}",
+    "{\"statements\":[{\"text\":\"My daughter lives with B, she's nine.\",\"who\":\"interpreter\"}]}",
+    "{\"differences\":[{\"kind\":\"added\",\"signed\":\"\",\"voiced\":\"she's nine\"}]}"
+   ]
+  },
+  {
+   "id": "d22",
+   "kind": "stands",
+   "heard": "I was at work until 6 that I took the bus home.",
+   "want": "w w s w",
+   "got": "w w d w",
+   "other": false,
+   "ms": 1133,
+   "said": [
+    "I was at work until 6 that I took the bus home."
+   ],
+   "raw": [
+    "{\"about\":[3]}",
+    "{\"differences\":[{\"kind\":\"added\",\"signed\":\"\",\"voiced\":\"that I took the bus home\"}]}"
+   ]
+  },
+  {
+   "id": "d23",
+   "kind": "stands",
+   "heard": "I can't see with my left eye. Please stand on my right side.",
+   "want": "w w w s",
+   "got": "w w w s",
+   "other": false,
+   "ms": 4145,
+   "said": [
+    "I can't see with my left eye."
+   ],
+   "raw": [
+    "{\"about\":[4]}",
+    "{\"statements\":[{\"text\":\"I can't see with my left eye.\",\"who\":\"interpreter\"},{\"text\":\"Please stand on my right side.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[4]}",
+    "{\"about\":[]}",
+    "{\"undone\":[]}",
+    "{\"differences\":[]}"
+   ]
+  },
+  {
+   "id": "d24",
+   "kind": "stands",
+   "heard": "My daughter lives with me. My son is in college.",
+   "want": "w s w w",
+   "got": "w s w w",
+   "other": false,
+   "ms": 1659,
+   "said": [
+    "My daughter lives with me."
+   ],
+   "raw": [
+    "{\"about\":[2]}",
+    "{\"statements\":[{\"text\":\"My daughter lives with me.\",\"who\":\"interpreter\"},{\"text\":\"My son is in college.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[]}",
+    "{\"about\":[2]}",
+    "{\"differences\":[]}",
+    "{\"undone\":[]}"
+   ]
+  },
+  {
+   "id": "d25",
+   "kind": "stands",
+   "heard": "I never saw the gun. The officer asked me that already.",
+   "want": "s w w w",
+   "got": "s w w w",
+   "other": false,
+   "ms": 2020,
+   "said": [
+    "I never saw the gun."
+   ],
+   "raw": [
+    "{\"about\":[1]}",
+    "{\"statements\":[{\"text\":\"I never saw the gun.\",\"who\":\"interpreter\"},{\"text\":\"The officer asked me that already.\",\"who\":\"interpreter\"}]}",
+    "{\"about\":[]}",
+    "{\"about\":[1]}",
+    "{\"undone\":[]}",
+    "{\"differences\":[]}"
+   ]
+  },
+  {
+   "id": "d26",
+   "kind": "stands_answer",
+   "heard": "I was at work until 6. Is that right? Yes, until 6.",
+   "want": "w w s w",
+   "got": "w w s w",
+   "other": false,
+   "ms": 2697,
+   "said": [
+    "I was at work until 6. Yes, until 6."
+   ],
+   "raw": [
+    "{\"about\":[3]}",
+    "{\"statements\":[{\"text\":\"I was at work until 6.\",\"who\":\"interpreter\"},{\"text\":\"Is that right?\",\"who\":\"other\"},{\"text\":\"Yes, until 6.\",\"who\":\"other\"}]}",
+    "{\"about\":[3]}",
+    "{\"about\":[3]}",
+    "{\"differences\":[]}"
+   ]
+  }
+ ]
+}
