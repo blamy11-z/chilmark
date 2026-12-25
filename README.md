@@ -72,7 +72,7 @@ Our server stores and logs none of it. To stop abuse it counts uses per day unde
 
 ## The trial is small
 
-It runs on free quotas: 60 bits of speech a day for one internet connection, so people on the same Wi-Fi share them, and 150 for everybody together. The camera reads 8 lines a day for one connection and 22 for everybody, and signs back 8 and 50. They start again at midnight UTC, 7 PM Eastern. When the speech runs out, the microphone goes off, the whole screen says so, and the practice visit still plays with recorded answers. When the camera runs out, a line can be typed. If the connection drops during a visit, the whole screen says that nothing is being checked, until it works again. A real service needs a paid quota.
+It runs on free quotas: 60 bits of speech a day for one internet connection, so people on the same Wi-Fi share them, and 150 for everybody together. The camera reads 8 lines a day for one connection and 22 for everybody, and signs back 8 and 50. The phone's voice speaks 25 lines a day for one connection and 120 for everybody. They start again at midnight UTC, 7 PM Eastern. When the speech runs out, the microphone goes off, the whole screen says so, and the practice visit still plays with recorded answers. When the camera runs out, a line can be typed. When the voice runs out, the phone uses its own built-in one, or shows the line in large letters. If the connection drops during a visit, the whole screen says that nothing is being checked, until it works again. A real service needs a paid quota.
 
 ## Run it
 
