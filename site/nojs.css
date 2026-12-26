@@ -1,0 +1,5 @@
+/* The page when its script never comes: everything that only a script fills or moves is put away, and the rest stands still. */
+#asl,#story,#which,.again,#line~div,#threads,.look,.all,.two2,#copyletter,.loom canvas{display:none}
+.first{min-height:0}.first .loom,.loom{height:auto;min-height:0;flex:none;justify-content:flex-start;gap:22px;padding-bottom:64px}.row{margin:0}.row small{display:block;position:static;margin-bottom:10px}.row.b{margin-top:0}.row.b small{margin:14px 0 0}.verdict{position:static;margin-top:0;text-align:center}
+#lines small{display:block;grid-column:1/-1}.sums{margin-top:26px}
+.glass .lit:not(.saying){clip-path:none;visibility:visible}.phone .sys{color:var(--on-lit)}

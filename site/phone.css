@@ -29,4 +29,5 @@ box-shadow:inset 0 0 0 1.5px #4b5550,inset 0 0 0 3.5px #070a09,0 0 0 1px rgb(0 0
 .ear li .btn{width:100%;min-height:44px;margin-top:.75em;font-size:1em}
 @media(max-width:860px){.phone{--w:min(310px,82vw)}.phone::after{inset:-12% -16%}}
 /* on a real phone the drawing of one is only in the way: its screen stands on the page */
-@media(max-width:600px){.phone{--w:100%;width:100%;height:560px;font-size:15.5px;padding:0;border-radius:22px;background:none;box-shadow:0 0 0 1px var(--line-strong)}.phone::before,.glass::before,.glass::after,.sys{display:none}.glass{border-radius:22px}.ear{padding:1.6em 1.1em 1.3em}.glass .lit{padding:1.7em 1.4em 1.5em}}
+@media(max-width:600px){.phone{--w:100%;width:100%;height:586px;font-size:15.5px;padding:0;border-radius:22px;background:none;box-shadow:0 0 0 1px var(--line-strong)}.phone::before,.glass::before,.glass::after,.sys{display:none}.glass{border-radius:22px}.ear{padding:1.6em 1.1em 1.3em}.glass .lit{padding:1.7em 1.4em 1.5em}}
+@media(max-width:359px){.phone{height:626px}}

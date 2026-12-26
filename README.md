@@ -5,7 +5,7 @@ Your interpreter voices what you sign. Chilmark shows you the words, next to wha
 A Deaf person at a hospital or in court can't tell when an interpreter softens "I do not want the surgery" into "I am not sure about the surgery". Chilmark is a web app for that moment.
 
 1. **At home** you sign the three to six lines that must come out right. Sign-Speak IRIS 5 reads them live from your camera. You fix any wrong word and confirm. You can also watch the line signed back by an avatar.
-2. **In the room** your phone listens. What the interpreter says is matched to your lines. A line is "said right", "doesn't match" or "not heard yet". You watch the interpreter, not the phone, so on a mismatch the whole screen lights up and shows what was said.
+2. **In the room** your phone listens. What the interpreter says is matched to your lines. A line is "said right", "doesn't match", "not heard yet", or "not sure" when something said right after it could not be checked. You watch the interpreter, not the phone, so on a mismatch the whole screen lights up and shows what was said.
 3. **When something is wrong** you press once. The phone asks everyone to stop and says your line in the words you confirmed.
 
 ## What we measured
@@ -27,7 +27,7 @@ We looked at these 80 while building. So before the last freeze we wrote 24 new 
 
 **Then a tester broke it.** They typed 24 sentences made to fool the check, and 11 wrong ones passed as right. The line was said right, the next sentence took it back ("I don't want the surgery. No, that's wrong."), and the check had ignored that sentence. Before touching the code we wrote 26 new utterances of this kind. On the changed code, by voice, once: all 13 undone lines were marked and none passed, but 6 of the 13 harmless ones were marked too. One more change brought that to 4 on the same 26.
 
-**Then once more, unseen.** After the last change to the code we froze it (tag `room-freeze-4`) and ran 24 more utterances about two other visits, once: all 12 wrong lines were marked and none passed as right. Of 13 right lines 10 were marked right and 3 were marked by mistake.
+**Then once more, unseen.** After the last change to how it decides we froze the code (tag `room-freeze-4`) and ran 24 more utterances about two other visits, once: all 12 wrong lines were marked and none passed as right. Of 13 right lines 10 were marked right and 3 were marked by mistake.
 
 The rules for every run were written first: [bench/RULES.md](bench/RULES.md). `node bench/page.mjs` prints the numbers from the raw results, no key needed.
 
