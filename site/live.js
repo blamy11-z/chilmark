@@ -2,7 +2,7 @@
 import { Sentences, wav } from '/voice.js';
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 export class Problem extends Error { constructor(message, code) { super(message); this.code = code; } }
-/** Before the first sign the model sometimes guesses a caption company's credit. It is not shown. The finished line is never touched. */
+/** Before the first sign the model sometimes guesses a caption company's credit, and its first word alone is often a stray piece. Neither is shown. The finished line is never touched. */
 const CREDIT = /caption(s|ed|ing)\b.*\.(com|org)/i;
 const NOBODY = 'No signing was seen. Move back until your face and both hands are in the picture.';
 export async function api(path, body) {
@@ -22,7 +22,7 @@ export function readLine(stream, { onSign, onText }) {
   let end, drop; const ended = new Promise((r) => { end = r; }), dropped = new Promise((_, no) => { drop = () => no(new Problem('Stopped.', 'cancel')); });
   const work = (async () => {
     const pass = await api('camera', {}), pc = new RTCPeerConnection({ iceServers: pass.ice }), ch = pc.createDataChannel('sign-speak-events'), seen = []; let wake = () => {}, final = '';
-    ch.onmessage = (e) => { const m = JSON.parse(e.data); seen.push(m); if (m.type === 'slr.transcript.delta' && m.text && !CREDIT.test(m.text)) onText(m.text); wake(); }; pc.onconnectionstatechange = () => wake();
+    ch.onmessage = (e) => { const m = JSON.parse(e.data); seen.push(m); if (m.type === 'slr.transcript.delta' && /\S\s+\S/.test(m.text || '') && !CREDIT.test(m.text)) onText(m.text); wake(); }; pc.onconnectionstatechange = () => wake();
     const until = async (ok, ms, sorry) => { for (const stop = Date.now() + ms; ;) { const i = seen.findIndex((m) => !m.used && ok(m)); if (i >= 0) { seen[i].used = 1; return seen[i]; } if (Date.now() > stop || pc.connectionState === 'failed' || seen.some((m) => m.type === 'error' && m.error?.fatal)) throw new Problem(sorry, 'slow'); await Promise.race([new Promise((r) => { wake = r; }), wait(400)]); } };
     const send = (type) => ch.send(JSON.stringify({ type, event_id: crypto.randomUUID() }));
     try {
