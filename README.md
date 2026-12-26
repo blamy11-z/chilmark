@@ -5,7 +5,7 @@ Your interpreter voices what you sign. Chilmark shows you the words, next to wha
 A Deaf person at a hospital or in court can't tell when an interpreter softens "I do not want the surgery" into "I am not sure about the surgery". Chilmark is a web app for that moment.
 
 1. **At home** you sign the three to six lines that must come out right. Sign-Speak IRIS 5 reads them live from your camera. You fix any wrong word and confirm. You can also watch the line signed back by an avatar.
-2. **In the room** your phone listens. What the interpreter says is matched to your lines. A line is "said right", "doesn't match" or "not heard yet". You watch the interpreter, not the phone, so on a mismatch the whole screen turns red and shows what was said.
+2. **In the room** your phone listens. What the interpreter says is matched to your lines. A line is "said right", "doesn't match" or "not heard yet". You watch the interpreter, not the phone, so on a mismatch the whole screen lights up and shows what was said.
 3. **When something is wrong** you press once. The phone asks everyone to stop and says your line in the words you confirmed.
 
 ## What we measured
@@ -27,7 +27,7 @@ We looked at these 80 while building. So before the last freeze we wrote 24 new 
 
 **Then a tester broke it.** They typed 24 sentences made to fool the check, and 11 wrong ones passed as right. The line was said right, the next sentence took it back ("I don't want the surgery. No, that's wrong."), and the check had ignored that sentence. Before touching the code we wrote 26 new utterances of this kind. On the changed code, by voice, once: all 13 undone lines were marked and none passed, but 6 of the 13 harmless ones were marked too. One more change brought that to 4 on the same 26.
 
-**Then once more, unseen.** After the last change to the code we froze it (tag `room-freeze-4`) and ran 24 more utterances about two other visits, once: all 12 wrong lines were marked and none passed as right. Of 13 right lines 10 were marked right and 3 turned red.
+**Then once more, unseen.** After the last change to the code we froze it (tag `room-freeze-4`) and ran 24 more utterances about two other visits, once: all 12 wrong lines were marked and none passed as right. Of 13 right lines 10 were marked right and 3 were marked by mistake.
 
 The rules for every run were written first: [bench/RULES.md](bench/RULES.md). `node bench/page.mjs` prints the numbers from the raw results, no key needed.
 
@@ -98,6 +98,6 @@ Without the two secrets the server answers 503 and the practice visit still play
 
 ## What it can't do
 
-ASL and English only. It checks the lines you prepared and nothing else. It goes by the words and doesn't know voices, so it can't tell who said your line. A doctor's remark about the same thing can turn a line red. A correction in the middle of a sentence can leave a line red until it is said again. It can mishear: it once heard "heart" as "Hark", which is why you see the words and not only a red mark. It listens, so everyone in the room has to agree first.
+ASL and English only. It checks the lines you prepared and nothing else. It goes by the words and doesn't know voices, so it can't tell who said your line. A doctor's remark about the same thing can light up your screen. A correction in the middle of a sentence can leave a line marked until it is said again. It can mishear: it once heard "heart" as "Hark", which is why you see the words and not only a mark. It listens, so everyone in the room has to agree first.
 
-Code is under the [MIT license](LICENSE). The people on the page and in the "Watch in ASL" films are Sign-Speak avatars.
+Code is under the [MIT license](LICENSE). The typeface is [Schibsted Grotesk](https://github.com/schibsted/schibsted-grotesk), under the SIL Open Font License. The people on the page and in the "Watch in ASL" films are Sign-Speak avatars.

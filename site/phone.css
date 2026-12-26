@@ -1,0 +1,27 @@
+/* The phone in the room, whole: body, side button, camera, clock, the app inside it. Everything in it is sized from its own width.
+   dark: it listens. .on: a line came out wrong, the screen is lit. .talk: it says the line out loud. */
+.phone{--w:min(338px,(100svh - 158px)/2.1);position:relative;flex:none;width:var(--w);height:calc(var(--w)*2.1);font-size:clamp(12.5px,var(--w)/22,15.5px);padding:.62em;border-radius:3.05em;background:#1f1c1b;
+box-shadow:inset 0 0 0 1.5px #55504c,inset 0 0 0 3.5px #0b0909,0 0 0 1px rgb(0 0 0/.6),0 46px 80px -34px #000,0 16px 30px -14px rgb(0 0 0/.7)}
+.phone::before{content:"";position:absolute;right:-2.5px;top:23%;width:3px;height:9%;border-radius:0 2px 2px 0;background:#4b4642}
+/* what a lit screen does to the room around it */
+.phone::after{content:"";position:absolute;z-index:-1;inset:-22% -46%;background:radial-gradient(closest-side,rgb(255 226 184/.2),transparent);opacity:0;transition:opacity .6s;pointer-events:none}.phone.on::after{opacity:1}
+.glass{position:relative;height:100%;border-radius:2.45em;overflow:hidden;background:#110e0e;color:var(--ink)}
+.glass::before{content:"";position:absolute;z-index:4;left:50%;top:.78em;width:.76em;height:.76em;margin-left:-.38em;border-radius:50%;background:#000;box-shadow:0 0 0 1px rgb(255 255 255/.05)}
+.glass::after{content:"";position:absolute;z-index:4;left:50%;bottom:.58em;width:7.4em;height:.27em;margin-left:-3.7em;border-radius:9px;background:currentColor;opacity:.42}
+.sys{position:absolute;z-index:4;inset:0 0 auto;height:2.5em;display:flex;align-items:center;justify-content:space-between;padding:.2em 1.65em 0 1.85em;font-size:.94em;font-weight:600;letter-spacing:-.01em}
+.sys i{display:flex;align-items:center;gap:.38em}.sys svg{height:.72em;width:auto;fill:currentColor}
+.sys,.glass::after{transition:color .3s .1s,background .3s .1s}.phone.on .sys{color:var(--on-lit)}.phone.on .glass::after{background:var(--on-lit)}
+.ear{position:absolute;inset:0;display:flex;flex-direction:column;padding:3.15em 1.05em 2.2em}
+.phone.on .ear{visibility:hidden;transition:visibility 0s .5s}
+.bar2{display:flex;align-items:center;justify-content:space-between;gap:1em;padding:0 .45em .95em}.bar2 :is(h2,h3){font-size:1.42em;line-height:1.1;letter-spacing:-.03em;font-weight:500}
+.level{display:inline-flex;align-items:center;gap:.2em;height:1.2em;color:var(--muted)}.level i{width:.17em;height:30%;border-radius:9px;background:currentColor;animation:lvl 1.1s ease-in-out infinite}.level i:nth-child(2){animation-delay:-.3s;height:70%}.level i:nth-child(3){animation-delay:-.75s;height:100%}.level i:nth-child(4){animation-delay:-.5s;height:60%}.level i:nth-child(5){animation-delay:-.15s}@keyframes lvl{50%{transform:scaleY(.4)}}
+.ear ol{display:grid;gap:.62em}.ear li{border:1px solid var(--line);border-radius:1.25em;background:var(--panel);box-shadow:inset 0 1px 0 var(--edge);padding:.95em 1em;transition:border-color .3s}.ear li b{display:block;font-weight:500;font-size:1.08em;line-height:1.3;letter-spacing:-.012em}
+.ear li .st{margin-top:.7em;font-size:max(12px,.88em);min-height:2.05em;padding:0 .8em}.ear li small{display:block;margin-top:.65em;font-size:max(12px,.88em);line-height:1.35;color:var(--muted)}.ear li small:empty{display:none}.ear li.now{border-color:rgb(244 239 236/.4)}
+.ear .keep{margin-top:auto;padding:0 .5em;font-size:max(12px,.9em);line-height:1.4;color:var(--quiet);text-align:center}
+.glass .lit{position:absolute;inset:0;display:flex;flex-direction:column;padding:3.6em 1.35em 2.3em;clip-path:circle(0 at 50% 58%);visibility:hidden;transition:clip-path .6s var(--ease),visibility 0s .6s}
+.phone.on:not(.talk) .glass .lit:not(.saying),.phone.on.talk .glass .saying{clip-path:circle(120% at 50% 58%);visibility:visible;transition-delay:0s}.phone.on.talk .glass .lit:not(.saying){transition-delay:0s,.6s}.glass .saying{z-index:1}
+.glass .lit small{display:block;font-size:max(12px,.95em);font-weight:500;line-height:1.3;color:var(--on-lit-muted)}
+.glass .lit strong{font-size:2.42em;line-height:1;letter-spacing:-.045em;font-weight:600}.glass .lit p{margin-top:1.55em}.glass .lit p>span{display:block;margin-top:.32em;font-size:1.46em;line-height:1.2;font-weight:500;letter-spacing:-.02em}.glass .lit .heard{margin-top:auto;padding-top:1.4em}.glass .lit .heard>span:not(.t){margin-top:.2em;font-size:3.35em;line-height:1.04;letter-spacing:-.048em}.glass .lit .heard.long>span{font-size:2.65em}
+.glass .lit .btn{width:100%;min-height:max(44px,3.25em);font-size:1em}.two2{margin-top:auto;padding-top:1.6em;display:grid;gap:.6em}
+.glass .lit .talk{margin-top:.45em;font-size:2.02em;line-height:1.14;font-weight:500;letter-spacing:-.035em}.talk span{display:block}.talk span+span{margin-top:.62em}.talk i{font-style:normal;opacity:.3;transition:opacity .12s}.talk i.on{opacity:1}.saying>.btn{margin-top:auto}.glass .lit .tip2{margin-top:auto;padding-bottom:1.3em;font-size:max(12px,.95em);line-height:1.4;color:var(--on-lit-muted)}.glass .lit .tip2+.btn{margin-top:0}
+@media(max-width:860px){.phone{--w:min(286px,76vw)}.phone::after{inset:-12% -16%}}
