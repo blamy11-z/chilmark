@@ -54,7 +54,7 @@ save.onclick=()=>{if(st==1){st=2;save.textContent="Saved. Start over?";hint.text
 
 /* in the room: what was heard on the left, her lines on the right, a thread for every match */
 const DANA=["I am allergic to penicillin.","I need to eat something first because I have diabetes.","I do not want the surgery.","I stopped taking the blue pills last week."];
-{ const HEARD=[["2:03","Nice to meet you, doctor.",-1],["2:05","I have a penicillin allergy.",0],["2:09","I’m diabetic, so I have to eat first.",1],["2:12","I am <mark>not sure about</mark> the surgery.",2]];
+{ const HEARD=[["2:03","Nice to meet you.",-1],["2:05","I have a penicillin allergy.",0],["2:09","I’m diabetic, so I have to eat first.",1],["2:12","I <mark>am not sure about</mark> the surgery.",2]];
   const box=$("lines"),ol=$("heard"),w=weaver($("weave"));let run=0,shown=false;
   box.innerHTML=DANA.map(a=>`<li><span class="q">${a}</span><em></em><small></small></li>`).join("");ol.innerHTML=HEARD.map(([t,h,i])=>`<li class="${i<0?"":"hers"}"><small>${t}</small><span class="q"><b>${h}</b></span></li>`).join("");
   const put=(i,c,t,h="")=>{const l=box.children[i];l.children[1].innerHTML=`<span class="st ${c}">${t}</span>`;l.children[2].innerHTML=h},one=k=>{const[t,h,i]=HEARD[k];ol.children[k].classList.add("on");if(i>=0)put(i,i==2?"no":"said",i==2?"Doesn’t match":"Said right",`At ${t}: “${h}”`)},last=()=>put(3,"late","Not heard yet","It’s 2:14. There’s still time to say it.");
@@ -64,7 +64,7 @@ const DANA=["I am allergic to penicillin.","I need to eat something first becaus
   $("playvisit").onclick=visit;look($("weave"),()=>run||visit()); }
 
 /* one press, and it is said. Two ways a line can fail: it came out wrong, or it never came. And what she has when the visit is over */
-{ const ph=$("ph"),pl=$("pl"),tabs=[...$("which").children],OK=["I have a penicillin allergy.","I’m diabetic, so I have to eat first.","I don’t want to have the operation.","Last week I quit the blue pills."],AT=["2:05","2:09","2:13","2:15"],WAS=["2:12","I am <mark>not sure about</mark> the surgery."];let me=0,mode=0;
+{ const ph=$("ph"),pl=$("pl"),tabs=[...$("which").children],OK=["I have a penicillin allergy.","I’m diabetic, so I have to eat first.","I don’t want to have the operation.","Last week I quit the blue pills."],AT=["2:05","2:09","2:13","2:15"],WAS=["2:12","I <mark>am not sure about</mark> the surgery."];let me=0,mode=0;
   const CASES=["Dana saved that she does not want the surgery. The room heard that she isn’t sure. Try the buttons on her phone.","A skipped line is easy to miss, because nobody in the room knows. Dana’s last line is still “Not heard yet”, so she lets her phone say it.","When the visit is over, she has it in writing: what was said for her, and when. The wrong version stays too, because the doctor heard both."];
   const screen=s=>{ph.className="phone "+s},row=(i,c,t,h="")=>{const l=pl.children[i];l.className=h?"now":"";l.innerHTML=`<b>${DANA[i]}</b>${c?`<span class="st ${c}">${t}</span>`:""}${h?`<small>${h}</small>`:""}`},heard=(t,h)=>`<small><time>${t}</time><q>“${h}”</q></small>`;
   pl.innerHTML=DANA.map(()=>"<li></li>").join("");
@@ -89,7 +89,7 @@ $("copyletter").onclick=async()=>{try{await navigator.clipboard.writeText($("let
 { const say = { 2: ["no", "lit up"], 1: ["yes", "marked it right"], 0: ["", "left the line open"] }, curly = (x) => x.replace(/'/g, "’"), n = (w, s) => CHECKS.filter((c) => c.w === w && c.s === s).length; let at = CHECKS.findIndex((c) => c.id === "w05");
   const TEN = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, fifteen: 15, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, ninety: 90 }, plain = (s) => (s.toLowerCase().replace(/[’']/g, "").match(/[a-z0-9]+/g) || []).map((w) => TEN[w] ?? w).join(" ");
   const host=$("threads"),NS="http://www.w3.org/2000/svg";let threads=[];
-  const zone={2:[0,.44],0:[.472,.528],1:[.56,1]},rank=c=>c.w?(c.s===0?1:0):{2:0,0:1,1:2}[c.s],sets=[1,0].map(w=>CHECKS.map((c,i)=>i).filter(i=>CHECKS[i].w===w).sort((a,b)=>rank(CHECKS[a])-rank(CHECKS[b])||a-b)),ends=Object.fromEntries([2,0,1].map(s=>[s,sets.flat().filter(i=>CHECKS[i].s===s)]));
+  const zone={2:[0,.41],0:[.44,.496],1:[.655,1]},rank=c=>c.w?(c.s===0?1:0):{2:0,0:1,1:2}[c.s],sets=[1,0].map(w=>CHECKS.map((c,i)=>i).filter(i=>CHECKS[i].w===w).sort((a,b)=>rank(CHECKS[a])-rank(CHECKS[b])||a-b)),ends=Object.fromEntries([2,0,1].map(s=>[s,sets.flat().filter(i=>CHECKS[i].s===s)]));
   const spread=([a,b],k,n)=>a+(b-a)*((k+.5)/n),at01=(t,u)=>t.x0+(t.x1-t.x0)*u*u*(3-2*u);
   // on a phone eighty threads side by side turn into a slab, so there are two pictures, one under the other
   const small=()=>innerWidth<=600,HALF=[["wr","40 lines said wrong"," on purpose"],["","40 lines said right"," in other words"]],place=[{2:[0,.47],0:[.525,.615]},{2:[0,.085],0:[.55,.59],1:[.65,1]}];

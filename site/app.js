@@ -137,7 +137,7 @@ const earlier = (m) => (m.was.length ? `Before that, ${m.was.map((x) => `at ${x.
 const spots = (text, words, from = 0) => { const low = text.toLowerCase(), out = [], letter = (c) => /[\p{L}\p{N}]/u.test(c || ''); for (const w of words.filter(Boolean)) { let i = low.indexOf(w.toLowerCase(), from); while (i >= 0 && (letter(low[i - 1]) || letter(low[i + w.length]))) i = low.indexOf(w.toLowerCase(), i + 1); if (i < 0) continue; out.push([i, i + w.length]); from = i + w.length; } return out; };
 const lift = (text, found) => { const p = document.createDocumentFragment(); let at = 0; for (const [a, b] of found.sort((x, y) => x[0] - y[0])) { if (a < at) continue; p.append(text.slice(at, a), el('mark', text.slice(a, b))); at = b; } p.append(text.slice(at)); return p; };
 const marked = (text, words) => lift(text, spots(text, words));
-const narrow = matchMedia('(max-width:1000px)'); narrow.addEventListener('change', () => draw());
+const narrow = matchMedia('(max-width:1000px)'); narrow.addEventListener('change', () => draw()); $('key').open = !narrow.matches;
 /** What stands on the screen of all that was heard. Two of one's lines can be wrong in one sentence, so every hit brings its own words. */
 let seen = [], loom = null, laced = '';
 const wrongIn = (h) => (h.to || []).filter((x) => !x.ok).flatMap((x) => spots(h.text, x.words || [], Math.max(0, h.text.toLowerCase().indexOf((x.said || h.text).toLowerCase()))));
@@ -158,11 +158,13 @@ function lace() {
   const list = seen, items = [...$('heard').children], rows = visit.list.map((_, i) => $('status').querySelector(`[data-k="row:${i}"] b`)), edge = loom.box($('status')).l - 14, mid = (q, h = 12) => [(q.t + q.b) / 2 - h, (q.t + q.b) / 2 + h], key = (h, x) => `${h.at}${h.text}${x.line}`, now = [];
   const first = (e) => { const r = document.createRange(); r.selectNodeContents(e); const q = [...r.getClientRects()], b = loom.box({ getBoundingClientRect: () => q[0] || e.getBoundingClientRect() }); return { ...b, r: Math.max(...q.map((x) => loom.box({ getBoundingClientRect: () => x }).r), b.r) }; };
   const wall = list.map((_, k) => { const e = items[k]?.children[1]; return e ? { ...loom.box(e), r: first(e).r + 14 } : { t: 0, b: 0, r: 0 }; });
+  // while one line is wrong, the threads that arrived step back
+  const wrongOne = visit.marks.some((m) => m.status === 'different');
   list.forEach((h, k) => { const e = items[k]?.children[1]; if (!e) return; const x = wall[k].r, s = mid(loom.box(e)); if (!h.to?.length) return loom.add(s, s, x, x + (edge - x) * .4, '', { flat: 1, fade: 28, dim: .4, gap: 4, at: -1e5 });
     for (const y of h.to) { const at = laced.includes(key(h, y)) ? -1e5 : 0, b = mid(first(rows[y.line])), half = [(s[0] + b[0]) / 2, (s[1] + b[1]) / 2]; now.push(key(h, y));
       // a thread goes straight past the longer sentences between it and its line, and turns only then
       const past = Math.min(edge - 50, Math.max(x, ...wall.filter((w, j) => j !== k && w.b > Math.min(s[0], b[0]) && w.t < Math.max(s[1], b[1])).map((w) => w.r)));
-      if (y.ok) loom.add(s, b, x, edge, '', { flat: 1, gap: 4, at, past }); else { const o = { flat: 1, lost: 1, fade: 32, gap: 4 }; loom.add(s, half, x, past + (edge - past) * .56, '', { ...o, at, past }); if (visit.marks[y.line]?.status === 'different') loom.add(b, half, edge, edge - (edge - past) * .4, '', { ...o, at: at + 200 }); } } });
+      if (y.ok) loom.add(s, b, x, edge, '', { flat: 1, gap: 4, at, past, dim: wrongOne ? .45 : 1 }); else { const o = { flat: 1, lost: 1, fade: 32, gap: 4 }; loom.add(s, half, x, past + (edge - past) * .56, '', { ...o, at, past }); if (visit.marks[y.line]?.status === 'different') loom.add(b, half, edge, edge - (edge - past) * .4, '', { ...o, at: at + 200 }); } } });
   visit.marks.forEach((m, i) => { if (m.status === 'waiting' && !list.some((h) => h.to?.some((y) => y.line === i))) { const b = mid(first(rows[i])); loom.add(b, b, edge, edge - 84, '', { flat: 1, fade: 24, dim: .5, gap: 4, at: -1e5 }); } });
   laced = now.join('\n'); loom.start();
 }
@@ -267,7 +269,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && ea
 /** The visit has begun: the way out is under the finger or the keyboard, and the first line is on the screen, not above it. */
 const settle = () => { shift(); $('stopBtn').focus({ preventScroll: true }); scrollTo({ top: 0 }); };
 /* A practice visit: real recordings go through the real check. If the check is resting, the answers from our test are shown and say so. */
-const SCRIPT = [['hello', 'Nice to meet you.', [], '2:03'], ['allergy', 'I have a penicillin allergy.', [[0, 'same', '']], '2:05'], ['diabetes', 'I’m diabetic, so I have to eat first.', [[3, 'same', '']], '2:09'], ['surgery-wrong', 'I am not sure about the surgery.', [[2, 'different', 'not sure about']], '2:12']], FIX = { 2: ['surgery-right', 'I don’t want to have the operation.', [[2, 'same', '']], '2:13'], 1: ['pills', 'Last week I quit the blue pills.', [[1, 'same', '']], '2:15'] };
+const SCRIPT = [['hello', 'Nice to meet you.', [], '2:03'], ['allergy', 'I have a penicillin allergy.', [[0, 'same', '']], '2:05'], ['diabetes', 'I’m diabetic, so I have to eat first.', [[3, 'same', '']], '2:09'], ['surgery-wrong', 'I am not sure about the surgery.', [[2, 'different', 'am not sure about']], '2:12']], FIX = { 2: ['surgery-right', 'I don’t want to have the operation.', [[2, 'same', '']], '2:13'], 1: ['pills', 'Last week I quit the blue pills.', [[1, 'same', '']], '2:15'] };
 /** The server hears one kind of sound only, the one the microphone here makes. */
 const plain = async (b) => wav((await new OfflineAudioContext(1, 1, 16000).decodeAudioData(await b.arrayBuffer())).getChannelData(0), 16000);
 let resting = false, played = null, acts = [], acting = null; const HONEST = 'A sample voice plays the interpreter. Each sentence is really heard and checked.';
