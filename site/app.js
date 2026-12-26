@@ -164,7 +164,7 @@ function lace() {
     for (const y of h.to) { const at = laced.includes(key(h, y)) ? -1e5 : 0, b = mid(first(rows[y.line])), half = [(s[0] + b[0]) / 2, (s[1] + b[1]) / 2]; now.push(key(h, y));
       // a thread goes straight past the longer sentences between it and its line, and turns only then
       const past = Math.min(edge - 50, Math.max(x, ...wall.filter((w, j) => j !== k && w.b > Math.min(s[0], b[0]) && w.t < Math.max(s[1], b[1])).map((w) => w.r)));
-      if (y.ok) loom.add(s, b, x, edge, '', { flat: 1, gap: 4, at, past, dim: wrongOne ? .45 : 1 }); else { const o = { flat: 1, lost: 1, fade: 32, gap: 4 }; loom.add(s, half, x, past + (edge - past) * .56, '', { ...o, at, past }); if (visit.marks[y.line]?.status === 'different') loom.add(b, half, edge, edge - (edge - past) * .4, '', { ...o, at: at + 200 }); } } });
+      if (y.ok) loom.add(s, b, x, edge, '', { flat: 1, gap: 4, at, past, dim: wrongOne ? .2 : 1 }); else { const o = { flat: 1, lost: 1, fade: 32, gap: 4 }; loom.add(s, half, x, past + (edge - past) * .56, '', { ...o, at, past }); if (visit.marks[y.line]?.status === 'different') loom.add(b, half, edge, edge - (edge - past) * .4, '', { ...o, at: at + 200 }); } } });
   visit.marks.forEach((m, i) => { if (m.status === 'waiting' && !list.some((h) => h.to?.some((y) => y.line === i))) { const b = mid(first(rows[i])); loom.add(b, b, edge, edge - 84, '', { flat: 1, fade: 24, dim: .5, gap: 4, at: -1e5 }); } });
   laced = now.join('\n'); loom.start();
 }
