@@ -2,6 +2,10 @@
 
 Your interpreter voices what you sign. Chilmark shows you the words, next to what you signed.
 
+**[Try it in your browser](https://chilmark.pages.dev)**, no account. [JUDGES.md](JUDGES.md) checks it in five minutes.
+
+![Your line, "I am allergic to penicillin", above what the interpreter said, "I take penicillin". The threads between them are broken.](site/og.jpg)
+
 A Deaf person at a hospital or in court can't tell when an interpreter softens "I do not want the surgery" into "I am not sure about the surgery". Chilmark is a web app for that moment.
 
 1. **At home** you sign the three to six lines that must come out right. Sign-Speak IRIS 5 reads them live from your camera. You fix any wrong word and confirm. You can also watch the line signed back by an avatar.
