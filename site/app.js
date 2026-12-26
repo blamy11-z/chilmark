@@ -194,7 +194,7 @@ function take(r, v, t = Date.now()) {
 }
 /** Both sentences and the button have to be on the lit screen at once, and the longest word whole, so the letters give way on a small phone. */
 const wider = (...e) => e.some((x) => x.scrollWidth > x.clientWidth + 1 || x.getBoundingClientRect().right > innerWidth - 21);
-function fit() { const d = $('wrong'), e = [$('wrongLine'), $('wrongWords')]; if (!d.open) return; d.style.removeProperty('--w'); d.classList.remove('torn'); let w = parseFloat(getComputedStyle(e[0]).fontSize); while ((d.scrollHeight > d.clientHeight || wider(...e)) && w > 20) d.style.setProperty('--w', `${w -= 1}px`); d.classList.toggle('torn', wider(...e)); } addEventListener('resize', fit);
+function fit() { const d = $('wrong'), e = [$('wrongLine'), $('wrongWords')]; if (!d.open) return; d.style.removeProperty('--w'); d.classList.remove('torn'); let w = parseFloat(getComputedStyle(e[0]).fontSize); while ((d.scrollHeight > d.clientHeight || wider(...e)) && w > (innerHeight < 600 ? 16 : 20)) d.style.setProperty('--w', `${w -= 1}px`); d.classList.toggle('torn', wider(...e)); } addEventListener('resize', fit);
 /** The words the room has to read from across it: as large as this screen can hold. */
 function fill() { const d = $('cry'), s = $('crySay'); if (!d.open) return; d.classList.remove('torn'); let c = Math.min(innerWidth * .27, innerHeight * .3, 210); do d.style.setProperty('--c', `${c}px`); while ((d.scrollHeight > d.clientHeight || s.scrollWidth > s.clientWidth) && (c -= 2) > 22); d.classList.toggle('torn', wider(s)); } addEventListener('resize', fill);
 /** The signer watches the interpreter, not the phone. So the whole screen lights up, without blinking, and stays lit until a button is pressed or the line comes out right. */
