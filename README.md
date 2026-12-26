@@ -2,7 +2,7 @@
 
 Your interpreter voices what you sign. Chilmark shows you the words, next to what you signed.
 
-**[Try it in your browser](https://chilmark.pages.dev)**, no account. [JUDGES.md](JUDGES.md) checks it in five minutes.
+**[Try it in your browser](https://chilmark.pages.dev)**, no account. The check in [JUDGES.md](JUDGES.md) takes about five minutes.
 
 ![Your line, "I am allergic to penicillin", above what the interpreter said, "I take penicillin". The threads between them are broken.](site/og.jpg)
 

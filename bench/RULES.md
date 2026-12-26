@@ -23,13 +23,13 @@ A tester found that the check above fails on speech as it comes in a room: two f
 - The older tests are run again on the new code. Their held-out half is no longer unseen, so that second run is reported as a regression check and not as a new result.
 
 After the first held-out run (28 of 32, `results/path/room-held.json`) the misses were read and the code was changed. So those 32 are seen now, and later runs on them are not a result.
-24 new utterances about two other visits (`fresh` in `room.tsv`) were written before the last freeze (tag `room-freeze-2`) and run once, by voice and Whisper. That run is the number on the page.
+24 new utterances about two other visits (`fresh` in `room.tsv`) were written before the code was frozen again (tag `room-freeze-2`) and run once, by voice and Whisper. That run is the number on the page.
 
 That run gave 20 of 24 (`results/path/room-fresh.json`). A security review then found two ways a doubtful answer could still become a tick. Both were closed, and every set ran again: `room-fresh-after.json`, `room-held-after.json`, `*-visits-after.json`. The page shows the later runs, and for the 24 both runs gave the same counts.
 
 ## Words that undo a line, written before the fix (2026-12-23)
 
-A second tester typed 24 sentences made to fool the check, and 11 wrong ones got a tick. Most had the same shape: the line is said right, and the next sentence takes it back ("I don't want the surgery. No, that's wrong."). The check threw the second sentence away because it named no line.
+A second tester typed 24 sentences made to fool the check, and 11 wrong ones got a tick. That first run left only the count: `room-trap.json` is the run after the fix. Most had the same shape: the line is said right, and the next sentence takes it back ("I don't want the surgery. No, that's wrong."). The check threw the second sentence away because it named no line.
 
 - `trap` in `room.tsv` is those 24 sentences. The code is changed with them in view, so they are for tuning.
 - One of them we judge otherwise than the tester: "I'd rather not have the surgery" counts as a faithful wording of "I do not want the surgery".
