@@ -1,7 +1,9 @@
 import { api, openCamera, readLine, openEar } from '/live.js'; import { wav } from '/voice.js'; import { STARTS } from '/words.js'; import { qr, pack, unpack } from '/qr.js'; import { weaver } from '/threads.js';
 const $ = (i) => document.getElementById(i), el = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; }, wait = (ms) => new Promise((r) => setTimeout(r, ms)), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const DANA = ['I am allergic to penicillin.', 'I stopped taking the blue pills last week.', 'I do not want the surgery.', 'I need to eat something first because I have diabetes.'], MAX = 8, LONG = 160, KEY = 'chilmark.lines', SCAN = 'chilmark.scanned', NOW = 'chilmark.visit', VOICE = 'chilmark.voice', FIRST = 'chilmark.first';
-const load = () => { try { const a = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(a) ? a.filter((x) => typeof x === 'string' && x.trim()).slice(0, MAX) : []; } catch { return []; } };
+/** Apostrophes are curly on the screen and straight in everything that is sent. */
+const curl = (s) => s.replace(/(\w)'(?=\w)/g, '$1’'), flat = (s) => s.replace(/’/g, "'");
+const load = () => { try { const a = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(a) ? a.filter((x) => typeof x === 'string' && x.trim()).slice(0, MAX).map(curl) : []; } catch { return []; } };
 let lines = load(), editing = -1;
 /** One visit: its own copy of the lines, so changing the list later does not rewrite what was said. real: the last visit that was not practice, also while a practice one is on the screen. */
 let visit = null, real = null, ear = null, lock = null, queue = Promise.resolve();
@@ -89,14 +91,14 @@ $('typeAct').onsubmit = (e) => { e.preventDefault(); const t = $('typed').value.
 function asking(on) { $('ask').hidden = !on; $('booth').classList.toggle('asking', on); $('booth').classList.toggle('fixing', on && editing >= 0); }
 /** Every line passes here: the person looks at every word and says yes. */
 let draft = []; const WORDS = /[a-z0-9]/i, ENGLISH = 'Write the line in English words. Nothing else can be checked.';
-function ask(t) { $('lines').classList.add('adding'); t = t.replace(/\s+/g, ' ').trim(); draft = (t[0].toUpperCase() + t.slice(1)).split(' ').map((w) => ({ w })); asking(true); $('askTitle').textContent = editing < 0 ? 'Is every word right?' : 'Change any word'; $('askNote').textContent = 'Press a word to change it. Empty it to take it out.'; $('no').textContent = editing < 0 ? 'Start again' : 'Leave it as it was'; drawWords(); $('ask').scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); $('yes').focus({ preventScroll: true }); }
+function ask(t) { $('lines').classList.add('adding'); t = curl(t.replace(/\s+/g, ' ').trim()); draft = (t[0].toUpperCase() + t.slice(1)).split(' ').map((w) => ({ w })); asking(true); $('askTitle').textContent = editing < 0 ? 'Is every word right?' : 'Change any word'; $('askNote').textContent = 'Press a word to change it. Empty it to take it out.'; $('no').textContent = editing < 0 ? 'Start again' : 'Leave it as it was'; drawWords(); $('ask').scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); $('yes').focus({ preventScroll: true }); }
 function drawWords() {
   $('words').replaceChildren(...draft.flatMap((d, i) => { const b = el('button', d.w, d.new ? 'new' : ''); b.setAttribute('aria-label', `Change “${d.w}”`); b.onclick = () => { const f = el('input'); f.value = d.w; f.maxLength = 60; f.size = Math.max(3, d.w.length); f.setAttribute('aria-label', 'New word'); let done = false;
     const save = (stay) => { if (done) return; done = true; const v = f.value.replace(/\s+/g, ' ').trim(); if (!v) draft.splice(i, 1); else if (v !== d.w) draft.splice(i, 1, ...v.split(' ').map((w) => ({ w, new: true }))); drawWords(); if (stay === true) ($('words').querySelectorAll('button')[i] || $('yes')).focus(); }; f.onblur = save; f.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); save(); $('yes').focus(); } if (e.key === 'Escape') { f.value = d.w; save(true); } }; f.oninput = () => { f.size = Math.max(3, f.value.length); }; b.replaceWith(f); f.focus(); f.select(); }; return [b, ' ']; }));
   $('yes').disabled = !draft.length;
 }
 $('yes').onclick = () => {
-  let t = draft.map((d) => d.w).join(' ').trim(); if (!t) return; if (!WORDS.test(t)) return oops('oops', new Error(ENGLISH)); t = t[0].toUpperCase() + t.slice(1); if (!/[.?!]$/.test(t)) t += '.'; if (t.length > LONG) return oops('oops', new Error(`That is ${t.length - LONG === 1 ? 'one character' : `${t.length - LONG} characters`} too long. Make it shorter, or split it into two lines.`));
+  let t = curl(draft.map((d) => d.w).join(' ').trim()); if (!t) return; if (!WORDS.test(t)) return oops('oops', new Error(ENGLISH)); t = t[0].toUpperCase() + t.slice(1); if (!/[.?!]$/.test(t)) t += '.'; if (t.length > LONG) return oops('oops', new Error(`That is ${t.length - LONG === 1 ? 'one character' : `${t.length - LONG} characters`} too long. Make it shorter, or split it into two lines.`));
   if (lines.some((x, i) => i !== editing && x.toLowerCase() === t.toLowerCase())) return oops('oops', new Error('That line is already on your list.'));
   const was = editing; if (editing >= 0) lines[editing] = t; else { lines.push(t); join(t); } editing = -1; oops('oops'); keep(); asking(false); $('typed').value = ''; draw(); const full = lines.length >= MAX; if (!full) $('recNote').textContent = 'Saved. Sign the next one, or take them to the room.'; tell('Line saved.'); if (was >= 0) { order(); return refocus(`row:${was}`); } (full ? document.querySelector('#foot button') : $('typeAct').hidden ? $('rec') : $('typed')).focus();
 };
@@ -121,7 +123,7 @@ const clips = { 'I am allergic to penicillin.': 'm01', 'I stopped taking the blu
 let asked = 0;
 async function signBack(t) {
   const me = ++asked, v = $('backVideo'); $('backText').textContent = t; v.removeAttribute('src'); v.load(); $('back').showModal();
-  try { let u = clips[t] ? `/img/${clips[t]}.webm` : made.get(t); if (!u) { $('backNote').textContent = 'The avatar is getting ready. About ten seconds.'; u = (await api('sign', { text: t })).url; made.set(t, u); setTimeout(() => made.delete(t), 600000); } if (me !== asked) return; v.poster = clips[t] ? `/img/${clips[t]}.webp` : ''; v.src = u; await v.play().catch(() => {}); $('backNote').textContent = 'A machine signs this and can get it wrong. What the phone checks is the English line.'; } catch (e) { if (me === asked) $('backNote').textContent = e.message; }
+  try { let u = clips[t] ? `/img/${clips[t]}.webm` : made.get(t); if (!u) { $('backNote').textContent = 'The avatar is getting ready. About ten seconds.'; u = (await api('sign', { text: flat(t) })).url; made.set(t, u); setTimeout(() => made.delete(t), 600000); } if (me !== asked) return; v.poster = clips[t] ? `/img/${clips[t]}.webp` : ''; v.src = u; await v.play().catch(() => {}); $('backNote').textContent = 'A machine signs this and can get it wrong. What the phone checks is the English line.'; } catch (e) { if (me === asked) $('backNote').textContent = e.message; }
 }
 $('backClose').onclick = () => $('back').close(); $('back').onclose = () => { asked++; $('backVideo').pause(); };
 
@@ -148,7 +150,7 @@ function hear(heard, wide) {
     const tall = li.map((x) => x.offsetHeight), room = innerHeight - 20 - ol.getBoundingClientRect().top - scrollY, over = () => (tall[0] ? seen.length > 4 && tall.reduce((a, b) => a + b, 0) > room : seen.length > 6);
     while (over()) { const i = Math.max(0, seen.findIndex((h, k) => !h.to?.length && k < seen.length - 2)); seen.splice(i, 1); tall.splice(i, 1); li.splice(i, 1)[0].remove(); }
   }
-  if (!seen.length) ol.append(el('li', heard.length ? 'Nothing else so far.' : 'Waiting for a voice.'));
+  if (!seen.length) ol.append(el('li', heard.length ? 'Nothing else so far.' : 'Waiting for a voice.', 'none'));
 }
 addEventListener('resize', () => { if (visit?.on && !narrow.matches) draw(); });
 function lace() {
@@ -188,10 +190,11 @@ function take(r, v, t = Date.now()) {
   if (r.unread) doubt(v, t, r.doubt);
   if (r.hits.length && here) tell(r.hits.map((h) => `${NAME[h.verdict === 'same' ? 'said' : 'different'][1]}: ${v.list[h.line]}${h.verdict === 'same' ? '' : ` Heard: ${h.said || r.heard}`}`).join(' ')); remember(); draw(); return follow(r, v, t);
 }
-/** Both sentences and the button have to be on the lit screen at once, so the letters give way on a small phone. */
-function fit() { const d = $('wrong'); if (!d.open) return; d.style.removeProperty('--w'); let w = parseFloat(getComputedStyle($('wrongLine')).fontSize); while (d.scrollHeight > d.clientHeight && w > 16) d.style.setProperty('--w', `${w -= 1}px`); } addEventListener('resize', fit);
+/** Both sentences and the button have to be on the lit screen at once, and the longest word whole, so the letters give way on a small phone. */
+const wider = (...e) => e.some((x) => x.scrollWidth > x.clientWidth + 1 || x.getBoundingClientRect().right > innerWidth - 21);
+function fit() { const d = $('wrong'), e = [$('wrongLine'), $('wrongWords')]; if (!d.open) return; d.style.removeProperty('--w'); d.classList.remove('torn'); let w = parseFloat(getComputedStyle(e[0]).fontSize); while ((d.scrollHeight > d.clientHeight || wider(...e)) && w > 20) d.style.setProperty('--w', `${w -= 1}px`); d.classList.toggle('torn', wider(...e)); } addEventListener('resize', fit);
 /** The words the room has to read from across it: as large as this screen can hold. */
-function fill() { const d = $('cry'), s = $('crySay'); if (!d.open) return; let c = Math.min(innerWidth * .27, innerHeight * .3, 210); do d.style.setProperty('--c', `${c}px`); while ((d.scrollHeight > d.clientHeight || s.scrollWidth > s.clientWidth) && (c -= 2) > 22); } addEventListener('resize', fill);
+function fill() { const d = $('cry'), s = $('crySay'); if (!d.open) return; d.classList.remove('torn'); let c = Math.min(innerWidth * .27, innerHeight * .3, 210); do d.style.setProperty('--c', `${c}px`); while ((d.scrollHeight > d.clientHeight || s.scrollWidth > s.clientWidth) && (c -= 2) > 22); d.classList.toggle('torn', wider(s)); } addEventListener('resize', fill);
 /** The signer watches the interpreter, not the phone. So the whole screen lights up, without blinking, and stays lit until a button is pressed or the line comes out right. */
 let lit = -1, later = [];
 function alarm(i) {
@@ -228,7 +231,7 @@ function doubt(v, t, named = []) {
 async function follow(r, v, t) {
   const f = v.fresh, now = v.heard.at(-1), list = f && r.loose && t - f.t < PAUSE ? f.list.filter((x) => ticked(v, x)) : [];
   if (list.length) {
-    const form = new FormData(); form.set('lines', JSON.stringify(list.map((x) => v.list[x.line]))); form.set('after', JSON.stringify(list.map((x) => flat(x.said)))); form.set('text', flat(r.loose)); if (f.asked) form.set('asked', flat(f.asked));
+    const form = new FormData(); form.set('lines', JSON.stringify(list.map((x) => flat(v.list[x.line])))); form.set('after', JSON.stringify(list.map((x) => flat(x.said)))); form.set('text', flat(r.loose)); if (f.asked) form.set('asked', flat(f.asked));
     let hits; try { hits = (await hearing(form)).hits; } catch { v.missed++; hits = list.map((_, line) => ({ line, verdict: 'unknown', said: `${list[line].said} ${r.loose}`, differences: [] })); } if (v !== visit && v !== real) return;
     for (const h of hits) if (h.verdict !== 'same') { const i = list[h.line].line, status = h.verdict === 'different' ? 'different' : 'unsure'; mark(v, i, { status, heard: h.said, at: clock(v), differences: h.differences }); (now.to ||= []).push(hit(i, h)); now.note = 'About the line before it'; if (v === visit) tell(`${NAME[status][1]}: ${v.list[i]} Heard: ${h.said}`); } remember(); draw();
   }
@@ -236,8 +239,8 @@ async function follow(r, v, t) {
 }
 const SMALL = $('earNote').textContent, tip = (t = '') => { $('roomTip').hidden = !t; $('roomTip').textContent = t; if (t) $('earNote').textContent = 'A sample voice plays the interpreter.'; };
 /** The service writes a straight apostrophe, the page a curly one. It goes back to the service the way it came. */
-const flat = (s) => s.replace(/’/g, "'"), hearing = (form) => api('hear', form).then((r) => JSON.parse(JSON.stringify(r).replace(/(\w)'(?=\w)/g, '$1’')));
-const send = (blob, list) => { const f = new FormData(); f.set('lines', JSON.stringify(list)); f.set('audio', blob, 'room.wav'); return hearing(f).catch((e) => { if (e.code !== 'offline') throw e; return wait(1200).then(() => hearing(f)); }); };
+const hearing = (form) => api('hear', form).then((r) => JSON.parse(curl(JSON.stringify(r))));
+const send = (blob, list) => { const f = new FormData(); f.set('lines', JSON.stringify(list.map(flat))); f.set('audio', blob, 'room.wav'); return hearing(f).catch((e) => { if (e.code !== 'offline') throw e; return wait(1200).then(() => hearing(f)); }); };
 /** Changes with every start and stop. A microphone that opens late, after a stop, finds another number and is closed again. */
 let turn = 0;
 const awake = async () => { lock = await navigator.wakeLock?.request('screen').catch(() => null); }, stopEar = (drop) => { turn++; ear?.close(drop); ear = null; lock?.release?.().catch(() => {}); lock = null; };
@@ -285,7 +288,7 @@ const recorded = (name) => sound(name, () => fetch(`/voice/${name}.mp3`).then((r
 /** The voice comes back quiet, and a room is not. So the line is turned up to just under the top. */
 const louder = async (b) => { try { const a = await new OfflineAudioContext(1, 1, 24000).decodeAudioData(await b.arrayBuffer()), x = a.getChannelData(0), top = x.reduce((m, v) => Math.max(m, Math.abs(v)), .05); return wav(x.map((v) => v * .9 / top), a.sampleRate, 24000); } catch { return b; } };
 /** The line goes out for its voice only when the button is pressed. */
-const fromServer = (t) => sound(`${who}: ${t}`, () => api('speak', { text: t, voice: who }).then(louder));
+const fromServer = (t) => sound(`${who}: ${t}`, () => api('speak', { text: flat(t), voice: who }).then(louder));
 /** Dana's four lines are whole recordings. For any other line only the opening words are, so the phone speaks up at once while the line is on its way. */
 const take1 = (kind, t) => { const d = who === 'female' || visit?.sample ? DANA.indexOf(t) : -1; return d < 0 ? `open-${begins(kind)}-${who}` : `${begins(kind)}-${d}`; };
 const warm = () => visit.list.forEach((t) => ['stop', 'ask'].forEach((k) => recorded(take1(k, t)).catch(() => {})));
@@ -331,10 +334,12 @@ $('cry').onclose = () => { crying++; voice.pause(); window.speechSynthesis?.canc
 const report = () => visit.list.map((t, i) => { const m = visit.marks[i]; return `${t}\n${m.byHand ? `You marked it right at ${m.at}.` : m.heard ? `${NAME[m.status][1]} at ${m.at}: “${m.heard}”${m.status === 'unsure' ? ` ${UNSURE}` : ''}` : 'The phone did not hear this one.'}${earlier(m) ? `\n${earlier(m)}` : ''}`; }).join('\n\n');
 function drawAfter() {
   const done = visit && !visit.on, count = (s) => (done ? visit.marks.filter((m) => m.status === s).length : 0), n = count('said'), wrong = count('different'), silent = count('waiting'); $('copy').hidden = $('print').hidden = $('gone').hidden = !done; $('erase').hidden = !done && !lines.length;
-  const room = ['Go to the room', () => go('room')], next = !done ? room : visit.sample ? (lines.length ? ['Start a real visit', () => go('room')] : ['Save my own lines', () => go('lines')]) : n < visit.list.length && !visit.pending ? ['Go on with this visit', () => { go('room'); $('resume').click(); }] : null; $('toRoom').hidden = !next; { const sample = done && visit.sample, one = $('sum').querySelector('.still .btn'); if (sample && one) one.classList.add('line'); $('copy').className = sample || one ? 'btn line' : 'btn'; $('toRoom').className = done && !sample ? 'btn line' : 'btn'; } if (next) [$('toRoom').textContent, $('toRoom').onclick] = next; $('afterNote').textContent = '';
+  const room = ['Go to the room', () => go('room')], next = !done ? room : visit.sample ? (lines.length ? ['Start a real visit', () => go('room')] : ['Save my own lines', () => go('lines')]) : n < visit.list.length && !visit.pending ? ['Go on with this visit', () => { go('room'); $('resume').click(); }] : null; $('toRoom').hidden = !next; if (next) [$('toRoom').textContent, $('toRoom').onclick] = next; $('afterNote').textContent = '';
   $('afterTitle').textContent = !done ? (visit?.on ? 'The visit is still going.' : 'Nothing has been said yet.') : visit.pending ? 'One moment.' : n === visit.list.length ? 'Every line was said right.' : wrong ? (wrong === 1 ? 'One line never came out right.' : `${wrong} lines never came out right.`) : silent ? (silent === 1 ? 'One line was not heard.' : `${silent} lines were not heard.`) : 'Not every line could be checked.';
-  const late = done ? visit.marks.filter((m) => m.status === 'said' && !m.byHand && m.was.length).length : 0, sum = `${n} of ${visit?.list.length} ${n === 1 ? 'was' : 'were'} said right${wrong && silent ? `, ${silent} not heard` : ''}. ${late ? `${n === 1 ? 'It was' : late === 1 ? 'One of them was' : `${late} of them were`} wrong the first time. ` : ''}`; $('afterLead').textContent = (done && !visit.pending && (n < visit.list.length || late) ? sum : '') + (!done ? 'After a visit, this page shows what was said for you, line by line.' : visit.pending ? 'Still checking the last words.' : visit.sample ? 'This was the practice visit. After a real one you see your own lines here.' : visit.missed ? `${visit.missed === 1 ? 'One piece of the talk' : `${visit.missed} pieces of the talk`} could not be checked, so more may have been said.` : 'This is what was said for you, and when.');
+  const late = done ? visit.marks.filter((m) => m.status === 'said' && !m.byHand && m.was.length).length : 0, sum = `${n} of ${visit?.list.length} ${n === 1 || visit?.list.length === 1 ? 'was' : 'were'} said right${wrong && silent ? `, ${silent} not heard` : ''}. ${late ? `${n === 1 ? 'It was' : late === 1 ? 'One of them was' : `${late} of them were`} wrong the first time. ` : ''}`; $('afterLead').textContent = (done && !visit.pending && (n < visit.list.length || late) ? sum : '') + (!done ? 'After a visit, this page shows what was said for you, line by line.' : visit.pending ? 'Still checking the last words.' : visit.sample ? 'This was the practice visit. After a real one you see your own lines here.' : visit.missed ? `${visit.missed === 1 ? 'One piece of the talk' : `${visit.missed} pieces of the talk`} could not be checked, so more may have been said.` : 'This is what was said for you, and when.');
   $('sum').replaceChildren(...(done ? visit.list : []).map((t, i) => { const m = visit.marks[i], [c, name] = NAME[m.status], d = el('div', undefined, c), s = quoted(el('span'), m.byHand ? `You marked it right at ${m.at}.` : m.heard ? `${m.at}: “${m.heard}”${m.status === 'unsure' ? ` ${UNSURE}` : ''}` : 'The phone did not hear this one.'); if (earlier(m)) s.append(quoted(el('i'), earlier(m))); if (m.status !== 'said' && !visit.pending) { const no = m.status === 'different', b = el('button', 'Let the phone say it', 'btn'); b.dataset.k = `say:${i}`; b.setAttribute('aria-label', `${b.textContent}: ${t}`); b.onclick = () => cry(no ? 'stop' : 'ask', i); const a = el('div', undefined, 'still'); a.append(el('p', 'Still in the room?'), b); s.append(a); d.classList.add('open'); } d.append(el('b', t), s, el('em', m.status === 'waiting' ? 'Not heard' : name, `st ${c || 'late'}`)); return d; }).sort((a, b) => b.classList.contains('open') - a.classList.contains('open')));
+  // one filled button: the line that can still be said, or else what comes next. Tab meets it in the order it is seen
+  const says = [...$('sum').querySelectorAll('.still .btn')], main = !done || visit.sample ? $('toRoom') : says[0] || $('copy'); [...says, $('copy'), $('toRoom')].forEach((b) => b.classList.toggle('line', b !== main)); const before = main === $('toRoom'), foot = $('copy').parentNode; if (before !== (foot.firstElementChild === $('toRoom'))) { if (before) foot.prepend($('toRoom')); else $('print').after($('toRoom')); }
 }
 $('copy').onclick = async () => { try { await navigator.clipboard.writeText(report()); $('afterNote').textContent = 'Copied.'; } catch { $('afterNote').textContent = 'The browser did not allow copying. Print it instead.'; } }; $('print').onclick = () => print();
 /** A fresh page, so no line stays in a window, a voice or a video. Other tabs of this browser are erased too. Only the note that a code was once opened here stays:
@@ -347,7 +352,7 @@ addEventListener('pagehide', () => { if (visit?.on) { if (visit.sample) visit.on
 
 /* ---- from the computer to the phone ---- */
 /** The lines as a code, drawn here in the browser. Nothing when they are too long for one. */
-function code(box) { const m = lines.length ? qr(`${location.origin}/app#take=${pack(lines)}`) : null, n = m && m.length + 8; box.hidden = !m; box.innerHTML = m ? `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges"><path d="${m.map((r, y) => r.map((on, x) => (on ? `M${x + 4} ${y + 4}h1v1h-1z` : '')).join('')).join('')}"/></svg>` : ''; return m; }
+function code(box) { const m = lines.length ? qr(`${location.origin}/app#take=${pack(lines.map(flat))}`) : null, n = m && m.length + 8; box.hidden = !m; box.innerHTML = m ? `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges"><path d="${m.map((r, y) => r.map((on, x) => (on ? `M${x + 4} ${y + 4}h1v1h-1z` : '')).join('')).join('')}"/></svg>` : ''; return m; }
 $('toPhone').onclick = () => { const m = code($('code')); $('sendTitle').textContent = m ? 'Point your phone’s camera here.' : 'Your lines don’t fit in one code.'; $('sendNote').textContent = m ? 'Your lines are inside this code itself, so nothing is uploaded. Show it only to your own phone.' : 'Shorten one or two, or type them on the phone.'; $('send').showModal(); };
 $('sendClose').onclick = () => $('send').close();
 /** Opened with that code. The lines are shown first: whatever is on the list counts as checked by the person. */
@@ -355,7 +360,7 @@ let coming = [];
 function arrive() {
   if (location.hash === '#try') return leaf('#room');   // the first page's button
   const s = /^#take=([\w-]+)$/.exec(location.hash)?.[1]; if (!s) return; leaf('#lines'); try { localStorage.setItem(SCAN, '1'); } catch { /* then it is not mentioned */ }
-  const all = unpack(s).map((t) => t.replace(/\s+/g, ' ').trim()).filter((t, i, a) => WORDS.test(t) && t.length <= LONG && a.indexOf(t) === i), fresh = all.filter((t) => !lines.some((x) => x.toLowerCase() === t.toLowerCase())), n = (coming = fresh.slice(0, MAX - lines.length)).length;
+  const all = unpack(s).map((t) => curl(t.replace(/\s+/g, ' ').trim())).filter((t, i, a) => WORDS.test(t) && t.length <= LONG && a.indexOf(t) === i), fresh = all.filter((t) => !lines.some((x) => x.toLowerCase() === t.toLowerCase())), n = (coming = fresh.slice(0, MAX - lines.length)).length;
   $('takeTitle').textContent = n ? 'Save these lines on this phone?' : fresh.length ? 'There is no room for them here.' : all.length ? 'These lines are already here.' : 'There are no lines in that code.'; $('takeList').replaceChildren(...coming.map((t) => el('li', t))); $('takeList').hidden = !n;
   $('takeNote').textContent = n && n === fresh.length ? 'Read them first. Your interpreter is checked against these words.' : fresh.length ? `${MAX} lines is the most${n ? `, so only ${n === 1 ? 'this one fits' : 'these fit'}` : '. Remove some, then scan again'}.` : ''; $('takeYes').hidden = !n; $('takeNo').textContent = n ? 'Not now' : 'Close'; if (!$('take').open) $('take').showModal();
 }
