@@ -100,4 +100,4 @@ Without the two secrets the server answers 503 and the practice visit still play
 
 ASL and English only. It checks the lines you prepared and nothing else. It goes by the words and doesn't know voices, so it can't tell who said your line. A doctor's remark about the same thing can light up your screen. A correction in the middle of a sentence can leave a line marked until it is said again. It can mishear: it once heard "heart" as "Hark", which is why you see the words and not only a mark. It listens, so everyone in the room has to agree first.
 
-Code is under the [MIT license](LICENSE). The typeface is [Schibsted Grotesk](https://github.com/schibsted/schibsted-grotesk), under the SIL Open Font License. The people on the page and in the "Watch in ASL" films are Sign-Speak avatars.
+Code is under the [MIT license](LICENSE). The typefaces are [Source Serif 4](https://github.com/adobe-fonts/source-serif) and [Hanken Grotesk](https://github.com/marcologous/hanken-grotesk), under the [SIL Open Font License](site/fonts/OFL.txt). The people on the page and in the "Watch in ASL" films are Sign-Speak avatars.
