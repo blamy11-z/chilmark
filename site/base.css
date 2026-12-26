@@ -51,5 +51,5 @@ q{quotes:none;font-family:var(--serif);font-size:1.07em;letter-spacing:-.012em}
 .st.no{background:var(--lost);border-color:var(--lost);color:var(--on-lost)}.st.no::before{width:11px;height:9px;border-radius:0;box-shadow:none;background:repeating-linear-gradient(90deg,currentColor 0 1.5px,transparent 1.5px 4.500px)}
 .st.late{color:var(--ink);border-style:dashed;border-color:rgb(238 241 234/.42)}.st.wait::before{animation:hear 1.6s ease-in-out infinite}@keyframes hear{50%{opacity:.25}}
 @media(max-width:1100px){.top{gap:16px}.top nav{gap:20px}.top nav>:last-child{display:none}}
-@media(max-width:860px){:root{--gutter:20px}.top{height:62px;grid-template-columns:1fr auto;gap:10px}.bar{padding-inline:18px}.btn.small{min-height:44px}}
+@media(max-width:860px){:root{--gutter:20px}.top{height:62px;grid-template-columns:1fr auto;gap:10px}.bar{padding-inline:18px}.btn.small,.bar .again{min-height:44px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
