@@ -18,7 +18,7 @@ A Deaf person at a hospital or in court can't tell when an interpreter softens "
 | Left as "not heard yet" | 4 | 1 |
 | Marked as said right | **0** | 36 |
 
-We looked at these 80 while building. So before the last freeze we wrote 24 new bits of room talk: two facts in one breath, a greeting first, a doctor's question, a correction. They ran once, by voice, on code that was already frozen:
+We looked at these 80 while building. So we wrote 24 new bits of room talk: two facts in one breath, a greeting first, a doctor's question, a correction. They ran once, by voice, on code that was frozen first (tag `room-freeze-2`):
 
 - 20 of 24 came out exactly right, for all four lines at once
 - all 10 wrong lines were marked, none passed as right
@@ -33,7 +33,7 @@ The rules for every run were written first: [bench/RULES.md](bench/RULES.md). `n
 
 **Against the usual cheap way.** Counting shared words, on the same recordings, with its threshold tuned in its favor: on 20 lines it caught 0 wrong ones and flagged 5 right ones. Our comparison step alone caught 20 and flagged 2 on the same lines. Wrong lines share more words with the original than honest rephrasing does. Run it: `node bench/overlap.mjs`.
 
-**Why you confirm the lines at home.** Our first version read signing live during the visit and compared it straight away. It blamed a faithful interpreter in 11 of 20 lines, because a short signed line without context is hard to read. Moving the reading home, with your own yes on every word, brought that to 1 of the same 20.
+**Why you confirm the lines at home.** The first plan was to read signing live during the visit and compare it straight away. We measured that before building the app: it blamed a faithful interpreter in 11 of 20 lines, because a short signed line without context is hard to read. Moving the reading home, with your own yes on every word, brought that to 1 of the same 20.
 
 ## How Sign-Speak is used
 
@@ -62,7 +62,7 @@ Then plain code decides (`core/listen.js`, `core/compare.js`). Numbers and left 
 
 Your lines are saved only in your browser. What leaves it, and when:
 
-- **At home:** the camera picture goes to Sign-Speak while it reads you, and so does a line you want signed back. [Its policy](https://www.sign-speak.com/legal/privacy) lets it keep what it gets and train its own AI on it. A typed line isn't sent.
+- **At home:** the camera picture goes to Sign-Speak while it reads you, and so does a line you want signed back. [Its policy](https://www.sign-speak.com/legal/privacy) lets it keep what it gets and train its own AI on it. A typed line goes there only when you ask to see it signed or hear it said.
 - **In the room:** nothing is heard before you showed the card "Is it OK if my phone listens?" and pressed "They agreed". Then each bit of sound goes to the server together with your lines. Whisper and Llama run on Cloudflare Workers AI. What is said after a pause goes there once more with the line before it, to see whether it takes the line back.
 - **When you press "Let the phone say it":** that line goes to Sign-Speak for its voice, a woman's or a man's. The opening words you chose, "Please stop. That's not what I signed." or "One moment, please. That's not what I signed.", are already on the phone, so it speaks up at once and the line follows. Dana's four sample lines and the interpreter in the practice visit are recordings made with Gemini.
 
@@ -72,7 +72,7 @@ Our server stores and logs none of it. To stop abuse it counts uses per day unde
 
 ## The trial is small
 
-It runs on free quotas: 60 short pieces of speech a day for one internet connection, so people on the same Wi-Fi share them, and 150 for everybody together. The camera reads 8 lines a day for one connection and 22 for everybody, and signs back 8 and 50. The phone's voice speaks 25 lines a day for one connection and 120 for everybody. They start again at midnight UTC, 7 PM Eastern. When the speech runs out, the microphone goes off, the whole screen says so, and the practice visit still plays with recorded answers. When the camera runs out, a line can be typed. When the voice runs out, the phone uses its own built-in one, or shows the line in large letters. If the connection drops during a visit, the whole screen says that nothing is being checked, until it works again. A real service needs a paid quota.
+It runs on free quotas: 60 short pieces of speech a day for one internet connection, so people on the same Wi-Fi share them, and 150 for everybody together. The camera reads 8 lines a day for one connection and 22 for everybody, and signs back 8 and 50. Sign-Speak's voice says 25 lines a day for one connection and 120 for everybody. They start again at midnight UTC, 7 PM Eastern. When the speech runs out, the microphone goes off, the whole screen says so, and the practice visit still plays with recorded answers. When the camera runs out, a line can be typed. When the voice runs out, the phone uses its own built-in one, or shows the line in large letters. If the connection drops during a visit, the whole screen says that nothing is being checked, until it works again. A real service needs a paid quota.
 
 ## Run it
 

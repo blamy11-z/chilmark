@@ -27,7 +27,7 @@ show('reading the signing live instead of a confirmed line, 20 right lines, mark
 show('counting shared words, and our comparison step, on the same 20 pairs (README):', { shared_words: read('word-overlap.json').even, ours: read('even-confirmed-whisper.json').sum }); console.log();
 // The page, the app and the README must say what the results say. A number that no longer fits is named here.
 const text = (p) => fs.readFileSync(new URL('../' + p, import.meta.url), 'utf8').replace(/<[^>]+>/g, ''), wants = [
-  ['site/index.html', `It caught ${n(1, 2)} of 40 mistakes. And it lit up ${n(0, 2)} times for nothing.`], ['site/index.html', `The ${n(1, 0)} mistakes it missed stayed “not heard yet”. It never called a wrong line right.`],
+  ['site/index.html', `It caught ${n(1, 2)} of 40 mistakes. And it lit up ${n(0, 2)} times for nothing.`], ['site/index.html', `It never called a wrong line right: the ${n(1, 0)} it missed stayed “not heard yet”.`],
   ['site/app.html', `it missed ${40 - n(1, 2)} of 40 mistakes and lit up ${n(0, 2)} times for nothing`], ['README.md', `| Marked as different | ${n(1, 2)} | ${n(0, 2)} `], ['README.md', `| Left as "not heard yet" | ${n(1, 0)} | ${n(0, 0)} |`], ['README.md', `| Marked as said right | **${n(1, 1)}** | ${n(0, 1)} |`]];
 const off = wants.filter(([p, t]) => !text(p).includes(t)); off.forEach(([p, t]) => console.log(`DOES NOT FIT ${p}: should say "${t}"`)); if (off.length) process.exitCode = 1; else console.log(`the page, the app and the README say these numbers (${wants.length} places)\n`);
 console.log('right lines marked by mistake:', list.filter((c) => !c.w && c.s === 2).map((c) => `${c.id}: ${c.v} -> heard: ${c.h}`));
